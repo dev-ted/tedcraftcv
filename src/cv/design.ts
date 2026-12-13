@@ -8,6 +8,16 @@ export const FONTS = {
 } as const
 export type FontId = keyof typeof FONTS
 
+/** The closest font that Word has on both Windows and Mac. Word files use these. */
+export const WORD_FONTS: Record<FontId, string> = {
+  carlito: "Calibri",
+  "noto-sans": "Tahoma",
+  inter: "Arial",
+  "fira-sans": "Trebuchet MS",
+  lexend: "Verdana",
+  "charis-sil": "Georgia",
+}
+
 export type Design = {
   template: TemplateId
   font: FontId

@@ -42,9 +42,9 @@ test("only web addresses become links", () => {
 
 test("file names keep accents and lose anything unsafe", () => {
   const cv = newCv()
-  expect(fileName(cv)).toBe("CV.pdf")
+  expect(fileName(cv, "pdf")).toBe("CV.pdf")
   cv.person.fullName = " Ṱhohoyanḓou / O'Brien: "
-  expect(fileName(cv)).toBe("Ṱhohoyanḓou-O-Brien-CV.pdf")
+  expect(fileName(cv, "pdf")).toBe("Ṱhohoyanḓou-O-Brien-CV.pdf")
 })
 
 test("an opened but empty entry doesn't count as content", () => {

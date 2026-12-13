@@ -30,16 +30,20 @@ const QUESTIONS = [
     a: "Yes. Nothing asks you to choose a job from a list. Every heading can be renamed, and there are ready-made parts for licence numbers, trade papers, registrations, projects and referees. If yours isn't there, add a heading of your own.",
   },
   {
+    q: "Can I get it as a Word file?",
+    a: "Yes. Press Download and choose PDF or Word. The PDF looks exactly like your page. The Word file has the same words in one plain column, because that is what stays tidy when you or a recruiter edits it.",
+  },
+  {
     q: "Can I do it all on my phone?",
     a: "Yes. The whole thing works on a phone, including the download and sharing the PDF straight to WhatsApp or email.",
   },
   {
     q: "What happens if I change phones or clear my browser?",
-    a: "Your CVs live in this browser on this device, so they don't follow you to another one, and clearing the browser's data deletes them. Download the PDF when you finish, and keep it somewhere safe.",
+    a: "Your CVs live in this browser on this device, so they don't follow you to another one, and clearing the browser's data deletes them. Download your CV when you finish, and keep the file somewhere safe.",
   },
   {
     q: "Is it safe on a shared computer?",
-    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your PDF and then delete the CV from Your CVs before you go.",
+    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your CV, delete it from Your CVs, and remove the downloaded file before you go.",
   },
   {
     q: "Does AI write any of it?",
@@ -127,7 +131,8 @@ function Home() {
               <p>
                 A CV has your phone number, where you live and everyone you've
                 worked for. Ours has no server to put that on. It's saved in
-                your browser, and the PDF is made on your own phone or computer.
+                your browser, and the files are made on your own phone or
+                computer.
               </p>
               <p>
                 You don't have to take our word for it. The site tells your

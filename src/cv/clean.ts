@@ -1,0 +1,22 @@
+import type { Cv } from "./model"
+
+/** Runs every piece of text inside `value` through `change`. */
+export const mapText = <T>(value: T, change: (text: string) => string): T => {
+  if (typeof value === "string") return change(value) as T
+  if (Array.isArray(value)) return value.map((v) => mapText(v, change)) as T
+  if (value && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, mapText(v, change)])
+    ) as T
+  return value
+}
+
+/**
+ * Text as a file can hold it. Copying from a Mac often stores é as e plus an
+ * accent, which fonts draw badly. Control and invisible joining characters go
+ * too: one pasted control character is enough to stop Word opening the file.
+ */
+export const cleanCv = (cv: Cv) =>
+  mapText(cv, (text) =>
+    text.normalize("NFC").replace(/[^\P{C}\n\t]|\p{Variation_Selector}/gu, "")
+  )

@@ -13,6 +13,8 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 - `src/cv/design.ts`: the six layouts. Each is a set of design choices, so a new
   one is a new entry here. Then run `npm run templates` to redraw the pictures.
 - `src/pdf`: draws any design as a PDF, in a worker
+- `src/word`: writes the same CV as a Word file, always one column. Its library
+  loads only in the editor.
 - `src/components/editor`: the form, the design controls and the page view
 - `src/components/landing`: the landing page's working demos
 - `scripts/patch-textkit.mjs`: runs after install. It stops the PDF library

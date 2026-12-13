@@ -7,8 +7,6 @@ import {
   View,
 } from "@react-pdf/renderer"
 import type { Style } from "@react-pdf/types"
-import { contrast, mix, readable } from "@/cv/design"
-import type { Design } from "@/cv/design"
 import {
   formatDates,
   itemHasContent,
@@ -17,35 +15,10 @@ import {
   toUrl,
 } from "@/cv/model"
 import type { Credential, Cv, Entry, Referee, Section } from "@/cv/model"
+import { INK, MUTED, theme } from "@/cv/theme"
 
-const INK = "#171717"
-const MUTED = "#525252"
-const MARGINS = { narrow: 34, normal: 48, wide: 64 }
 const SIDE = "23%"
 
-/** Turns design choices into the measurements and colours every part shares. */
-function theme(design: Design) {
-  const { size, spacing } = design
-  const onAccent =
-    contrast(design.accent, "#ffffff") >= 4.5 ? "#ffffff" : "#171717"
-  return {
-    design: {
-      ...design,
-      // Two columns on the left would leave no room for the words.
-      dates:
-        design.headings === "side" && design.dates === "left"
-          ? ("under" as const)
-          : design.dates,
-    },
-    accent: readable(design.accent),
-    onAccent,
-    tint: mix(design.accent, "#ffffff", 0.9),
-    margin: MARGINS[design.margin],
-    /** A gap that grows with both the text and the spacing choice. */
-    gap: (ems: number) => ems * size * spacing,
-    em: (ems: number) => ems * size,
-  }
-}
 type Theme = ReturnType<typeof theme>
 
 const s = StyleSheet.create({

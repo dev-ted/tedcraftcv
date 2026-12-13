@@ -203,11 +203,11 @@ export function toUrl(link: string) {
     : undefined
 }
 
-export function fileName(cv: Cv) {
+export function fileName(cv: Cv, type: "pdf" | "docx") {
   const name = cv.person.fullName
     .normalize("NFC")
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80)
-  return `${name ? `${name}-` : ""}CV.pdf`
+  return `${name ? `${name}-` : ""}CV.${type}`
 }

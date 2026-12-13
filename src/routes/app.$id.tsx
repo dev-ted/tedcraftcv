@@ -4,11 +4,13 @@ import { Link, createFileRoute } from "@tanstack/react-router"
 import {
   ChevronLeftIcon,
   DownloadIcon,
+  FilePenLineIcon,
   FileTextIcon,
   PaletteIcon,
   PencilLineIcon,
   Share2Icon,
 } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
 import { cn } from "cn"
 import { ContentPanel } from "@/components/editor/content-panel"
 import type { Open } from "@/components/editor/content-panel"
@@ -18,7 +20,9 @@ import { Mark } from "@/components/logo"
 import { TabBar, tabClass } from "@/components/tab-bar"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Hint } from "@/components/ui/hint"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import { Segmented } from "@/components/ui/segmented"
+import { WORD_FONTS } from "@/cv/design"
 import { cvHasContent, fileName, sectionHasContent } from "@/cv/model"
 import type { Cv } from "@/cv/model"
 import { sampleCv } from "@/cv/samples"
@@ -121,13 +125,28 @@ function useExample({ person, sections, design }: Cv) {
 
 type Output = "idle" | "working" | "failed"
 
+const loadWord = () => import("@/word/document")
+
+async function makeFile(cv: Cv, type: "pdf" | "docx") {
+  const blob =
+    type === "pdf"
+      ? (await renderInWorker(cv)).blob
+      : await (await loadWord()).renderWord(cv)
+  return new File([blob], fileName(cv, type), { type: blob.type })
+}
+
 function useOutput(cv: Cv) {
   const [output, setOutput] = React.useState<Output>("idle")
-  const make = async (use: (file: File) => Promise<void> | void) => {
+  // Fetched ahead of time so a Word file can still be made offline.
+  React.useEffect(() => void loadWord().catch(() => {}), [])
+
+  const make = async (
+    type: "pdf" | "docx",
+    use: (file: File) => Promise<void> | void
+  ) => {
     setOutput("working")
     try {
-      const { blob } = await renderInWorker(cv)
-      await use(new File([blob], fileName(cv), { type: "application/pdf" }))
+      await use(await makeFile(cv, type))
       setOutput("idle")
     } catch (error) {
       // Closing the share sheet isn't a failure.
@@ -137,8 +156,8 @@ function useOutput(cv: Cv) {
   }
   return {
     output,
-    download: () =>
-      make((file) => {
+    download: (type: "pdf" | "docx") =>
+      make(type, (file) => {
         const url = URL.createObjectURL(file)
         const link = document.createElement("a")
         link.href = url
@@ -147,7 +166,7 @@ function useOutput(cv: Cv) {
         // Some phones read the file well after the click.
         window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
       }),
-    share: () => make((file) => navigator.share({ files: [file] })),
+    share: () => make("pdf", (file) => navigator.share({ files: [file] })),
   }
 }
 
@@ -238,16 +257,29 @@ function Editor({
               </Button>
             </Hint>
           )}
-          <Button
-            aria-label="Download PDF"
-            disabled={cannotExport}
-            onClick={download}
-          >
-            <DownloadIcon aria-hidden />
-            <span>
-              Download<span className="max-sm:hidden"> PDF</span>
-            </span>
-          </Button>
+          <Menu>
+            <MenuTrigger
+              disabled={cannotExport}
+              render={<Button focusableWhenDisabled />}
+            >
+              <DownloadIcon aria-hidden />
+              Download
+            </MenuTrigger>
+            <MenuContent align="end" className="w-72">
+              <FileChoice
+                name="PDF"
+                about="To send. Looks exactly like your page."
+                Icon={FileTextIcon}
+                onClick={() => download("pdf")}
+              />
+              <FileChoice
+                name="Word"
+                about={`To edit. One column, in ${WORD_FONTS[cv.design.font]}.`}
+                Icon={FilePenLineIcon}
+                onClick={() => download("docx")}
+              />
+            </MenuContent>
+          </Menu>
         </div>
       </header>
 
@@ -311,7 +343,7 @@ function Editor({
                 <p className="text-mist">
                   {isEmpty
                     ? "This is an example. Write your own and it goes."
-                    : "The rest is an example. Only what you write is in your PDF."}
+                    : "The rest is an example. Only what you write is in your download."}
                 </p>
                 <Button
                   variant="secondary"
@@ -350,6 +382,28 @@ function Editor({
 
       {undo && <UndoToast key={cv.updatedAt} undo={undo} update={update} />}
     </div>
+  )
+}
+
+function FileChoice({
+  name,
+  about,
+  Icon,
+  onClick,
+}: {
+  name: string
+  about: string
+  Icon: LucideIcon
+  onClick: () => void
+}) {
+  return (
+    <MenuItem onClick={onClick}>
+      <Icon aria-hidden className="shrink-0" />
+      <span className="py-2 leading-snug">
+        <span className="block font-medium">{name}</span>
+        <span className="block text-[13px] text-mist">{about}</span>
+      </span>
+    </MenuItem>
   )
 }
 
@@ -430,7 +484,7 @@ function Notices({
   const notices = [
     failed &&
       "The page couldn't be redrawn. Your text is safe; it tries again on your next change.",
-    outputFailed && "The PDF couldn't be made. Try again in a moment.",
+    outputFailed && "The file couldn't be made. Try again in a moment.",
     unprintable.length > 0 &&
       `No font here can print ${unprintable.slice(0, 8).join(" ")}, so ${unprintable.length === 1 ? "it is" : "they are"} left out of the PDF.`,
   ].filter((notice) => typeof notice === "string")

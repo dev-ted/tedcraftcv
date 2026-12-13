@@ -4,6 +4,7 @@
 import assert from "node:assert/strict"
 import { spawn } from "node:child_process"
 import { readFile } from "node:fs/promises"
+import { strFromU8, unzipSync } from "fflate"
 import { chromium } from "playwright-core"
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 
@@ -80,7 +81,8 @@ try {
   await page.getByLabel("Town or city").fill("Howick")
 
   const downloading = page.waitForEvent("download")
-  await page.getByRole("button", { name: "Download PDF" }).click()
+  await page.getByRole("button", { name: "Download", exact: true }).click()
+  await page.getByRole("menuitem", { name: "PDF" }).click()
   const download = await downloading
   assert.equal(download.suggestedFilename(), "Nobuhle-Dlamini-CV.pdf")
   const pdf = await getDocument({
@@ -93,6 +95,18 @@ try {
   assert.match(text, /Baked 400 croissants a day/)
   assert.match(text, /Howick/)
   assert.doesNotMatch(text, /Naledi/, "the example must never reach a PDF")
+
+  // Wait for the menu to finish closing, or the press lands on it.
+  await page.getByRole("menu").waitFor({ state: "detached" })
+  const makingWord = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Download", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Word" }).click()
+  const word = await makingWord
+  assert.equal(word.suggestedFilename(), "Nobuhle-Dlamini-CV.docx")
+  const files = unzipSync(new Uint8Array(await readFile(await word.path())))
+  const body = strFromU8(files["word/document.xml"])
+  assert.match(body, /Baked 400 croissants a day/)
+  assert.doesNotMatch(body, /Naledi/, "nor a Word file")
   await context.setOffline(false)
 
   assert.deepEqual(problems, [], "the app must run cleanly under the policy")

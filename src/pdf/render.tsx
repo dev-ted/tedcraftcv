@@ -1,4 +1,5 @@
 import { pdf } from "@react-pdf/renderer"
+import { cleanCv, mapText } from "@/cv/clean"
 import type { Cv } from "@/cv/model"
 import { prepareFonts } from "./fonts"
 import { CvDocument } from "./page"
@@ -51,16 +52,6 @@ function findRegions(layout: LayoutNode) {
   return regions
 }
 
-const mapText = <T,>(value: T, change: (text: string) => string): T => {
-  if (typeof value === "string") return change(value) as T
-  if (Array.isArray(value)) return value.map((v) => mapText(v, change)) as T
-  if (value && typeof value === "object")
-    return Object.fromEntries(
-      Object.entries(value).map(([k, v]) => [k, mapText(v, change)])
-    ) as T
-  return value
-}
-
 const textOf = (value: unknown): string =>
   typeof value === "string"
     ? value
@@ -72,11 +63,7 @@ export async function renderPdf(
   source: Cv,
   resolveUrl: (url: string) => string = (url) => url
 ): Promise<RenderedPdf> {
-  // Text copied from a Mac often stores é as e plus an accent, which fonts draw badly.
-  // The second replace drops control and invisible joining characters.
-  const cv = mapText(source, (text) =>
-    text.normalize("NFC").replace(/[^\P{C}\n\t]|\p{Variation_Selector}/gu, "")
-  )
+  const cv = cleanCv(source)
   const { families, unprintable } = await prepareFonts(
     cv.design.font,
     textOf([cv.person, cv.sections]),

@@ -182,6 +182,7 @@ function Editor({
                     size="icon-lg"
                     variant="ghost"
                     aria-label="Share PDF"
+                    focusableWhenDisabled
                     disabled={empty || output === "working"}
                     onClick={share}
                     className="text-white hover:bg-white/15 hover:text-white"

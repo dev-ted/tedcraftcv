@@ -51,6 +51,7 @@ function ItemActions({
           variant="ghost"
           size="icon"
           aria-label={`Move ${name} up`}
+          focusableWhenDisabled
           disabled={index === 0}
           onClick={() => onMove(-1)}
         >
@@ -62,6 +63,7 @@ function ItemActions({
           variant="ghost"
           size="icon"
           aria-label={`Move ${name} down`}
+          focusableWhenDisabled
           disabled={index === count - 1}
           onClick={() => onMove(1)}
         >

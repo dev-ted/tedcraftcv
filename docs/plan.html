@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV builder plan</title>
+<meta name="claude:search" content="Product plan for a free CV builder that runs on the person's own device. Covers test results, name ideas, design direction with a working sketch, templates, tips without AI, security, storage advice, features and build order. Teal field with a white CV sheet and margin notes. Also known as a product brief or proposal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#fafafa);--mist:light-dark(#666,#a3a3a3);--line:light-dark(#e5e5e5,#333);--sub:light-dark(#f5f5f5,#171717);--teal:light-dark(#0f766e,#2dd4bf);--field:light-dark(#0f766e,#0b4f4a);--coral:#f25f5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.field{background:var(--field);color:#fff}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin:0 0 18px;max-width:17ch;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 16px;max-width:26ch;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:28px 0 6px;font-weight:600}
+p,li{max-width:68ch}p{margin:0 0 14px}ul,ol{padding-left:20px;margin:0 0 14px}li{margin:6px 0}
+a{color:inherit;text-underline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 56px}
+nav{border-bottom:1px solid var(--line);background:var(--bg);display:flex;gap:22px;overflow-x:auto;padding:14px max(5vw,16px);font-size:15px}nav a{flex:none;text-decoration:none;padding:6px 0}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 16px}th,td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}th{color:var(--mist);font-weight:500}
+.scroll,pre{overflow-x:auto}pre{background:var(--sub);padding:18px;border-radius:10px;font:13.5px/1.6 "JetBrains Mono",monospace}
+.small{font-size:14px;color:var(--mist)}.field .small{color:#d5ebe8}
+/* the sketch */
+.pick{display:flex;flex-wrap:wrap;gap:6px 20px;margin:26px 0 18px}
+.pick button{font:inherit;color:#fff;background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;min-height:44px;cursor:pointer;opacity:.8}
+.pick button[aria-pressed=true]{border-color:#fff;opacity:1;font-weight:600}
+:focus-visible{outline:2px solid #14b8a6;outline-offset:3px}.field :focus-visible{outline-color:#fff}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+.sheet{background:#fff;color:#171717;padding:clamp(22px,5vw,52px);font:15px/1.45 Carlito,Calibri,sans-serif;box-shadow:0 18px 50px rgb(0 0 0/.22)}
+.sheet b.n{display:block;font-size:31px;line-height:1.1}.sheet h4{font-size:17px;color:#0f766e;margin:16px 0 4px}.sheet .r{display:flex;justify-content:space-between;gap:12px;font-weight:700}.sheet .r span:last-child{font-weight:400;flex:none}.sheet ul{margin:2px 0 10px;padding-left:16px}.sheet li{margin:1px 0}.sheet p{margin:0}
+mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
+.note{border-top:2px solid var(--coral);padding:10px 0 18px;font-size:15px;line-height:1.5}.note q{quotes:none;font-weight:600;display:block}
+@media(max-width:820px){.desk{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:130px 1fr 48px;gap:12px;align-items:center;font-size:15px;margin:7px 0}.bar i{display:block;height:14px;background:var(--teal)}.bar.bad i{background:var(--coral)}.bar div{background:var(--sub)}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.phone{width:min(100%,290px);margin:0 auto;border:8px solid #171717;border-radius:38px;background:#e7efee;color:#171717;overflow:hidden;font-size:13px}
+.phone .s{background:#fff;margin:18px 14px 0;padding:16px;font:12px/1.4 Carlito,Calibri,sans-serif;height:215px;overflow:hidden}.phone .q{background:#fff;border-top:2px solid var(--coral);padding:14px 16px;font-size:14px}.phone .t{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e5e5e5;text-align:center;padding:12px 4px 18px}.phone .t b{color:#0f766e}
+.ask li{margin:16px 0}.ask strong{display:block;font-size:18px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+</style></head><body>
+<header class="band field"><div class="in">
+<h1>A CV builder that gives you the file, every time</h1>
+<p>Free, no account, and the CV never leaves the person's phone or laptop. The plan holds up: the risky parts worked in testing, with limits listed below. The app is scaffolded and runs. Nothing else gets built until you choose.</p>
+<p><a href="#decide">Go to the five decisions</a></p>
+<div class="pick" id="pick" role="group" aria-label="Sample CV"></div>
+<div class="desk"><div class="sheet" id="sheet"></div><div id="notes" aria-live="polite"></div></div>
+<p class="small" style="margin-top:18px">Sketch of the proposed editor. People, employers and figures are made up.</p>
+</div></header>
+<nav aria-label="Sections"><a href="#found">Findings</a><a href="#name">Name</a><a href="#design">Design</a><a href="#templates">Templates</a><a href="#notes-how">Tips</a><a href="#security">Security</a><a href="#storage">Storage</a><a href="#features">Features</a><a href="#order">Build order</a><a href="#decide">Decisions</a></nav>
+
+<section class="band" id="found"><div class="in">
+<h2>The gap is real, but we are not the first free builder</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Product</th><th>What people get free</th><th>Where it falls short</th></tr></thead><tbody>
+<tr><td>resume.io</td><td><a href="https://help.resume.io/article/30-how-can-i-use-resume-io-for-free">A TXT file, or a PDF in one template</a></td><td>One review site lists a <a href="https://pitchmeai.com/blog/is-resume-io-legit-or-scam">$2.95 trial that renews at $24.95 every four weeks</a>, and Trustpilot reviewers report <a href="https://www.trustpilot.com/review/resume.io?page=6">trouble cancelling</a>. resume.io says the terms are shown at checkout.</td></tr>
+<tr><td>Reactive Resume</td><td><a href="https://github.com/AmruthPillai/Reactive-Resume">Everything, open source, with PDF, JSON and Word export</a></td><td>Its strongest privacy story is running your own server. I could not confirm what the hosted version stores.</td></tr>
+<tr><td>OpenResume</td><td><a href="https://www.github.com/xitanggg/open-resume">Everything, open source</a>, reported to run in the browser</td><td>Its importer is <a href="https://www.positioniseverything.net/tools/openresume/">built for single-column English CVs</a>. I found no Word export.</td></tr>
+</tbody></table></div>
+<p>So "free and private" is not enough on its own. Our position is free and private, <em>plus</em> Word files that survive editing, import, and real help for a nurse, a mechanic or a cashier, not only office staff.</p>
+<p>The privacy reason is strong. LiveCareer, a CV builder, left <a href="https://www.teiss.co.uk/news/data-breach-exposes-over-5-million-resumes-on-popular-job-platform-livecareer-16061">more than 5 million files, mostly CVs, in an open storage container</a>.</p>
+<div class="two"><div>
+<h3>What applicant tracking systems really do</h3>
+<ul><li>Two columns are not fatal. In one test of <a href="https://dev.to/resumap/we-ran-the-same-resume-through-4-real-ats-parsers-in-36-layouts-same-text-different-parses-3mfc">36 layouts through real parsers</a>, the order text was written into the file mattered more than the column count. A template seller ran it, on one CV.</li>
+<li>Plain section names, real text, and contact details in the body are <a href="https://help.rchilli.com/hc/en-us/articles/360011188234-What-are-th">what a parser vendor asks for</a>. Tables are a known risk.</li>
+<li>The "75% are rejected by robots" claim has no sound source. <a href="https://betanews.com/2025/11/10/study-debunks-viral-claim-that-ai-filters-out-most-job-applicants/">23 of 25 US recruiters</a> said their systems do not auto-reject on formatting; that study came from a CV company. We should never sell with that fear.</li></ul></div><div>
+<h3>What people read</h3>
+<ul><li>Recruiters' first look averaged <a href="https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/">7.4 seconds</a>, mostly on job titles. Titles, employers and dates must be findable at a glance.</li>
+<li>South African advice is split on ID numbers and photos. For government posts, <a href="https://shiftmate.co.za/resources/blog/cv-for-government-jobs-south-africa">the ID goes on the Z83 form, not the CV</a>. Default: both off, with a warning if an ID number is typed.</li>
+<li>Government adverts ask for a <a href="https://pmg.org.za/committee-question/41760/">signed Z83 plus a detailed CV</a>. That is a long format, so "keep it to one page" is wrong there.</li>
+<li>Germany often expects a photo and birth date; <a href="https://weforum.org/stories/2017/08/why-americans-would-be-shocked-by-common-resume-practices-in-germany">the US does not</a>.</li></ul></div></div>
+
+<h2 style="margin-top:56px">What I tested</h2>
+<div class="two"><div><p>Some attractive fonts break machine reading. Each bar is the share of words recovered from the same PDF text by the strictest of four text extractors. The other three scored 100% for every font.</p><div id="bars"></div><p class="small">pdftotext in raw mode, 9.5 pt, one sample, December 2026. Narrow spaces make "Trained 11 nurses" read as "Trained11nurses".</p></div><div>
+<ul><li><strong>Our brand font cannot be a CV font.</strong> Instrument Sans stays in the app. Inter, Carlito (same widths as Calibri) and Noto Sans passed, and also have every Tshivenḓa letter. Five more passed but lack ṱ or ḓ, so a name would lose letters silently. The app must check this.</li>
+<li><strong>PDF: react-pdf.</strong> Real text, right reading order, about 20 ms for a two-page CV after the first, on this Mac.</li>
+<li><strong>Word: the docx library.</strong> Opened in Microsoft Word without a repair prompt. I rewrote a bullet, saved and re-imported it: headings, bullets and dates held.</li>
+<li><strong>Import works on clean files only.</strong> Single-column files: all 6 jobs. A sidebar PDF: 5 of 6. A table-based Word CV: contact details and skills, but no jobs.</li>
+<li><strong>Typst was ruled out.</strong> Beautiful typesetting, but a 10.8 MB download is wrong for mobile data.</li></ul></div></div>
+<h3>Known limits</h3>
+<ul><li>react-pdf files carry no accessibility tags, so screen readers get text without headings. Chrome's own print does add them. I would offer "Print" as the tagged route and revisit this before launch.</li>
+<li>Very long unbroken text, such as a long web address, was cut off in the PDF. We need our own line-breaking rule.</li>
+<li>Word export should always be one column. A sidebar in Word needs tables or text boxes, the things that break when edited.</li>
+<li>Scanned CVs are pictures. Reading them needs text recognition, a large download. Not in the first version.</li>
+<li>Nothing here has been tested on a phone, in Safari or in Firefox yet.</li></ul>
+</div></section>
+
+<section class="band" id="name" style="background:var(--sub)"><div class="in"><h2>Name: I would call it Wasifu</h2>
+<p>"Faili" is Swahili for file. "Wasifu" is Swahili for a CV, or the story of a life. It is short, says what it does, and makes the two products a family.</p>
+<table><tbody><tr><td><strong>Wasifu</strong></td><td>My pick. wasifu.com is taken; wasifu.co.za and wasifu.app showed no DNS records, which suggests but does not prove they are free. One African CV tool already uses the word in its description.</td></tr><tr><td><strong>Ukurasa</strong></td><td>"Page". Lovely meaning, harder to spell from hearing it.</td></tr><tr><td><strong>Karatasi</strong></td><td>"Paper". Warm and easy to say, less clearly about CVs.</td></tr><tr><td><strong>Margin</strong></td><td>Fits the design idea below, but generic and hard to search for.</td></tr></tbody></table>
+<p class="small">No trademark search has been done. Ask a Swahili speaker to confirm the tone before we commit.</p></div></section>
+
+<section class="band" id="design"><div class="in"><h2>Design: one sheet of paper, and a good editor's pencil</h2><div class="two"><div>
+<p>faili is white with a teal glow, centred, built from rounded panels. This keeps the same colours and type and turns them around: a solid teal desk with one white page on it. No cards. The page is the only object.</p>
+<ul><li><strong>The page is the editor.</strong> Tap a line on the CV to edit that line. Forms exist for filling in fast, but you never hunt for where a field went.</li>
+<li><strong>Coral means one thing.</strong> It is the editor's pencil: an underline on your words and a note in the margin. It is never decoration.</li>
+<li><strong>Type.</strong> Instrument Sans for the app. JetBrains Mono only in the "what a machine reads" view.</li>
+<li><strong>Motion.</strong> When you switch template, your text moves to its new place, so you see nothing was lost. Typing never animates.</li>
+<li><strong>Landing page.</strong> It opens on a working CV you can type into. The first thing you do on the site is the product.</li></ul>
+<h3>Sample copy</h3><p>"Your CV has your phone number, your address and every job you've had. We'd rather not have it."</p><p>"The download button downloads."</p></div>
+<div><div class="phone" role="img" aria-label="Phone sketch: CV page at the top, a margin note below it, and four tabs: Write, Page, Notes, Send"><div class="s"><b style="font-size:19px">Sipho Maseko</b><br>Diesel mechanic, Witbank<br><br><b style="color:#0f766e">Trade papers</b><br>Red Seal, Diesel Mechanic<br><br><b style="color:#0f766e">Work</b><br><b>Diesel mechanic, Kopano Haulage</b><br>• <mark>Responsible for servicing trucks</mark><br>• Rebuilt 22 engines in 2025</div><div class="q">How many trucks, and how often? A fleet size tells a workshop manager what you can handle.</div><div class="t"><span>Write</span><span>Page</span><b>Notes</b><span>Send</span></div></div><p class="small" style="text-align:center;margin:14px auto">On phones, margin notes slide up from the bottom.</p></div></div></div></section>
+
+<section class="band" id="templates" style="background:var(--sub)"><div class="in"><h2>Six templates, chosen by what must be seen first</h2>
+<p>Industry labels are mostly marketing. What differs between jobs is the first thing an employer checks, so each template answers a different one. Any template works for any job.</p>
+<table class="stack"><thead><tr><th>Template</th><th>Leads with</th><th>Suits</th></tr></thead><tbody>
+<tr><td>Ledger</td><td>Job titles, dates on a clean right edge</td><td>Business analysts, admin, sales, most people</td></tr>
+<tr><td>Register</td><td>Registrations, with number and expiry</td><td>Nurses, teachers, security officers</td></tr>
+<tr><td>Workshop</td><td>Trade papers, licence codes, equipment</td><td>Mechanics, electricians, drivers</td></tr>
+<tr><td>First Shift</td><td>Strengths, availability, school and unpaid work</td><td>Cashiers, first jobs, returning to work</td></tr>
+<tr><td>Build</td><td>Projects and tools, with a sidebar</td><td>Developers, designers</td></tr>
+<tr><td>Dossier</td><td>Full record over many pages, name and page number on each</td><td>Doctors, academics, government posts</td></tr></tbody></table>
+<p>People can change the accent colour (checked for contrast), font, size, spacing, margins, heading style, date format, section order and names, columns, photo, and A4 or Letter. Their own sections are allowed anywhere. Every setting has limits that keep the page printable.</p>
+<h3>Proposed data model</h3><pre>type Cv = {
+  id: string
+  schema: 1                 // lets old saved CVs be upgraded safely
+  name: string              // "Harbour View application"
+  occupation?: string       // picks the tips pack
+  country: "ZA" | "GB" | "US" | "DE" | "other"
+  person: { fullName; headline; email; phone; place; links; photo? }
+  sections: Section[]       // array order = order on the page
+  design: { template; accent; font; size; spacing; paper; ... }
+  advert?: string           // pasted job advert, stays on the device
+  dismissedNotes: string[]
+  updatedAt: number
+}
+type Section = { id; title; hidden } &amp; (
+  | { kind: "text"; body }
+  | { kind: "entries"; items: Entry[] }        // work, study, projects
+  | { kind: "credentials"; items: Credential[] } // body, number, expiry
+  | { kind: "list"; items: string[] }
+  | { kind: "referees"; items: Referee[] }
+)</pre><p>Templates never own content. One CV feeds both the PDF and Word writers, and the preview shows the real PDF, so it cannot differ from the download.</p></div></section>
+
+<section class="band" id="notes-how"><div class="in"><h2>Tips without AI: rules that quote your own words back</h2><div class="two"><div>
+<p>Each tip is a small, tested function that looks at the CV and speaks only when it finds something. It names the line, says why it matters, and shows what to add. Try the four sample CVs at the top.</p>
+<ul><li><strong>Writing checks.</strong> Vague openings, repeated openings, duties without a number, past jobs written in the present tense.</li><li><strong>Timeline checks.</strong> Gaps, overlaps, end dates before start dates. Gaps matter: in a study of about 12,000 CVs, <a href="https://www.nber.org/papers/w18387.pdf">callbacks fell about 25%</a> between one and eight months out of work.</li><li><strong>Occupation packs.</strong> For each kind of work: the papers employers check, and the things worth counting. Trucks for a mechanic, tills for a cashier, beds for a nurse.</li><li><strong>Safety checks.</strong> An ID number, bank details or a referee's home address on the page.</li></ul></div><div><h3>Rules for the rules</h3><ul><li>Three notes at most at a time, the most useful first.</li><li>Dismiss one and it stays gone.</li><li>No score out of 100. It would be invented.</li><li>Every claim has a source in the code. No source, no claim.</li><li>If a rule cannot be specific, it stays silent.</li></ul><p>The hard part is content, not code. Occupation packs need checking by someone who hires in that field. My research did not confirm trade-test and driving-permit details, so those need a proper source first.</p></div></div></div></section>
+
+<section class="band field" id="security"><div class="in"><h2>Security: make an accidental leak very hard</h2><div class="two"><div><h3>What we build in from the first slice</h3><ul>
+<li><strong>The browser enforces the promise.</strong> A strict content security policy blocks connections to any other site. I tested it: the PDF was made and a deliberate call to an outside site was refused. It needs one exception, for WebAssembly.</li>
+<li><strong>No place to send a CV.</strong> Our server hands out static files. No upload route, analytics, outside fonts or outside scripts.</li>
+<li><strong>Imported files are treated as hostile.</strong> Size limits, read away from the main page, plain text only, never inserted as HTML.</li>
+<li><strong>Few dependencies, pinned and audited.</strong> A poisoned package is our most realistic threat.</li></ul></div><div><h3>What follows soon after</h3><ul>
+<li><strong>Shared-computer mode.</strong> For internet cafés and libraries: nothing is saved, and it is gone when the tab closes.</li>
+<li><strong>Optional passcode.</strong> Encrypts saved CVs with the browser's own cryptography. Forget it and nobody can recover them, us included.</li>
+<li><strong>Backup file.</strong> No server means no recovery. Safari can also clear a site's storage after <a href="https://bugs.webkit.org/show_bug.cgi?id=209501">seven days of use without a visit</a>, though installed apps are treated differently. The app must say so and make backups easy.</li></ul></div></div>
+<h3>What we cannot promise</h3><p>We cannot protect a CV from malware, a nosy browser extension, or someone holding the unlocked phone. Once it is emailed to an employer it is out of our hands. We say that plainly.</p>
+<h3>POPIA: you are mostly right, with a catch</h3><p>The duties fall on whoever <a href="https://popia.co.za/section-1-definitions/">decides the purpose and means of processing</a>, and the security duty covers information <a href="https://popia.co.za/section-19-security-measures-on-integrity-and-confidentiality-of-personal-information/">in your possession or under your control</a>. If CVs never reach you, those duties probably do not attach to them. But the Act does not address this case directly, and "online identifiers" count as personal information. Host access logs and any email people send you could still fall under it. Publish a short privacy notice and have an attorney confirm. This is my reading, not legal advice.</p></div></section>
+
+<section class="band" id="storage"><div class="in"><h2>Keep templates in the code, not in Convex</h2><div class="two"><div><p>I tested the earlier view and agree with it. Templates are public, change when we ship, and must match the PDF and Word code exactly. In the repo they are typed, reviewed, versioned, work offline and cost nothing.</p></div><div><p>Convex would add a live connection, so the security rule would need a hole in it, and "nothing is sent anywhere" would become harder to prove. Consider it only if people can submit templates, and then on a separate site.</p></div></div></div></section>
+
+<section class="band" id="features" style="background:var(--sub)"><div class="in"><h2>Ideas worth building, and ones to refuse</h2><table class="stack"><thead><tr><th>Idea</th><th>Why</th><th>When</th></tr></thead><tbody>
+<tr><td>What a machine reads</td><td>We reopen the finished PDF, read it as software would, and show the result. If a word went missing, we say so before you send it. My favourite: proof, where others show a score.</td><td>Launch</td></tr>
+<tr><td>Advert check</td><td>Paste a job advert. It lists what the advert asks for that your CV never mentions, with no invented percentage.</td><td>Launch</td></tr>
+<tr><td>Public copy</td><td>One tap makes a version without address, ID and referees, for job boards.</td><td>Launch</td></tr>
+<tr><td>Fit to the page</td><td>Two lines over? Tightens spacing within safe limits, then shows which lines to cut.</td><td>Launch</td></tr>
+<tr><td>Country switch</td><td>Changes paper, photo, dates and which personal details to leave out.</td><td>Later</td></tr>
+<tr><td>Sent log and matching cover letter</td><td>Remembers which version went to which employer.</td><td>Later</td></tr>
+<tr><td>Editable data hidden in the PDF</td><td>It would make re-import perfect, but could send employers details you had hidden.</td><td>No</td></tr>
+<tr><td>Skill bars, CV scores, accounts, cloud sync</td><td>Bars and scores mean nothing. Accounts and sync undo the point of the product.</td><td>No</td></tr></tbody></table></div></section>
+
+<section class="band" id="order"><div class="in"><h2>Build order: start with one CV, done properly</h2><ol>
+<li><strong>First slice.</strong> Type a CV on a phone or laptop, see the real page, close the tab, come back to it, download a correct PDF. Ledger template, three fonts, strict security policy, automatic text check in tests. I would stop and test it on a real iPhone and Android phone here, because the live preview is the biggest unknown.</li>
+<li><strong>Word export and backup file.</strong></li><li><strong>Design controls</strong>, with Register and Workshop.</li><li><strong>Margin notes</strong>, general rules plus nurse, mechanic and cashier packs.</li><li><strong>Import</strong>, with a review screen. Anything we could not place is shown beside the form. Nothing is dropped silently.</li><li><strong>Machine view, advert check, public copy, fit to the page.</strong></li><li><strong>Shared-computer mode and passcode.</strong></li><li><strong>Install and offline use.</strong></li><li><strong>The other three templates and more occupations.</strong></li><li><strong>Landing page</strong>, once there is a real product to show.</li></ol></div></section>
+
+<section class="band field ask" id="decide"><div class="in"><h2>Five decisions for you</h2><ol>
+<li><strong>What do we build first?</strong>I recommend the first slice above. The alternative is import first, which shows off more but rests on an editor that does not exist yet.</li>
+<li><strong>Is it Wasifu?</strong>The name can wait until the landing page, but the logo and install icon need it.</li>
+<li><strong>Does the teal desk with margin notes feel right?</strong>If not, say what is off before I build screens on it.</li>
+<li><strong>Is one-column Word export acceptable?</strong>I recommend yes. It is what keeps the file from breaking.</li>
+<li><strong>Templates in the repo, no Convex?</strong>I recommend yes.</li></ol></div></section>
+<script>{
+const $=i=>document.getElementById(i);
+const cvs={
+Nurse:{n:"Nomfundo Dlamini",t:"Registered professional nurse, Durban",a:"Registration",al:["<mark>South African Nursing Council</mark>"],w:[["Senior nurse, Harbour View Hospital","2024 – now",["Supervised 14 nurses across two shifts in a 32-bed trauma unit","Triaged about 60 walk-in patients a shift"]],["Theatre nurse, Ridge Medical Centre","2019 – <mark>Feb 2023</mark>",["Prepared theatre for 8 to 10 operations a day"]]],x:[["South African Nursing Council","Add your registration number and the year on your practising certificate. A hospital needs the number to confirm you are registered."],["Feb 2023 to 2024","About a year is missing here. If you were studying or caring for family, one line saying so answers the question."]]},
+Mechanic:{n:"Sipho Maseko",t:"Diesel mechanic, Witbank",a:"Trade papers",al:["Red Seal, Diesel Mechanic, 2017","Driver's licence, Code 14"],w:[["Diesel mechanic, Kopano Haulage","2020 – now",["<mark>Responsible for servicing trucks</mark>","Rebuilt 22 engines in 2025, with 1 return"]],["Apprentice, Highveld Diesel","2014 – 2017",["<mark>Doing</mark> brakes, clutches and gearboxes"]]],x:[["Responsible for servicing trucks","How many trucks, and how often? Your next line does this well: 22 engines, 1 return."],["Doing brakes, clutches and gearboxes","This job ended in 2017, so write it in the past: \"Repaired brakes, clutches and gearboxes\"."]]},
+Cashier:{n:"Lerato Mokoena",t:"Cashier, Soweto",a:"Available",al:["Weekends and late shifts","Can start immediately"],w:[["Cashier, Thandi's Supermarket","2023 – now",["<mark>Worked on the tills</mark>","Trained 4 new cashiers on refunds and returns"]],["Volunteer, church food stall","2021 – 2023",["Handled cash and counted stock every Sunday"]]],x:[["Worked on the tills","Add customers per shift, or how often your cash-up balanced. Both show you can be trusted with money."]]},
+Developer:{n:"Thabo Nkosi",t:"Software developer, Cape Town",a:"Tools",al:["TypeScript, React, PostgreSQL, <mark>Kubernetes</mark>"],w:[["Developer, Baobab Payments","2022 – now",["Cut checkout time from 4.1 to 1.6 seconds","Moved 11 services to one deploy process"]],["Junior developer, Fynbos Digital","2020 – 2022",["<mark>Built features for client websites</mark>"]]],x:[["Kubernetes","You list it under tools, but no job or project mentions it. Show where you used it, or take it out."],["Built features for client websites","Name one feature and what changed because of it. Your checkout line is the model."]]}};
+const show=k=>{const c=cvs[k];$("pick").innerHTML=Object.keys(cvs).map(x=>`<button type="button" id="p-${x}" aria-pressed="${x===k}">${x}</button>`).join("");
+$("sheet").innerHTML=`<b class="n">${c.n}</b><p>${c.t}</p><h4>${c.a}</h4>${c.al.map(l=>`<p>${l}</p>`).join("")}<h4>Work</h4>${c.w.map(j=>`<div class="r"><span>${j[0]}</span><span>${j[1]}</span></div><ul>${j[2].map(b=>`<li>${b}</li>`).join("")}</ul>`).join("")}`;
+$("notes").innerHTML=c.x.map(n=>`<div class="note"><q>${n[0]}</q>${n[1]}</div>`).join("")};
+$("pick").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const k=b.textContent;show(k);$("p-"+k).focus()}});show("Nurse");
+$("bars").innerHTML=[["Inter",100],["Carlito",100],["Noto Sans",100],["Open Sans",86],["Roboto",84],["EB Garamond",41],["Instrument Sans",34],["Lato",0]].map(([n,v])=>`<div class="bar${v<100?" bad":""}"><span>${n}</span><div><i style="width:${v}%"></i></div><b>${v}%</b></div>`).join("");
+}</script></body></html>

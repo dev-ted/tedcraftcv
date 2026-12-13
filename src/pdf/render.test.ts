@@ -1,7 +1,9 @@
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs"
 import { expect, test } from "vitest"
+import { FONTS, TEMPLATE_IDS, contrast, designFor, readable } from "@/cv/design"
+import type { FontId, TemplateId } from "@/cv/design"
 import { newCv, newItem, newSection } from "@/cv/model"
-import type { Cv, FontId } from "@/cv/model"
+import type { Cv } from "@/cv/model"
 import { renderPdf } from "./render"
 
 const render = (cv: Cv) => renderPdf(cv, (url) => `.${url}`)
@@ -68,7 +70,7 @@ function sample(font: FontId = "carlito") {
   return cv
 }
 
-test.each<FontId>(["carlito", "inter", "noto-sans"])(
+test.each<FontId>(Object.keys(FONTS) as FontId[])(
   "every word survives in the PDF, in reading order (%s)",
   async (font) => {
     const { blob, unprintable } = await render(sample(font))
@@ -85,7 +87,7 @@ test.each<FontId>(["carlito", "inter", "noto-sans"])(
       "Thandi’s Supermarket",
       "Trained 11 cashiers",
       "Stock takes",
-      "Number: AB 123",
+      "Number AB 123",
       "Ayanda Nkosi, Store manager",
       "+27 15 555 0100",
     ]) {
@@ -128,8 +130,8 @@ test("long unbroken text wraps whole, with no hyphen added", async () => {
   expect(text.replaceAll(" ", "")).toContain(address)
 })
 
-test("very long CVs keep every entry and bullet", async () => {
-  const cv = newCv()
+function longCv() {
+  const cv = sample()
   const work = cv.sections[1]
   if (work.kind !== "entries") throw new Error("expected entries")
   for (let i = 0; i < 40; i++)
@@ -137,6 +139,7 @@ test("very long CVs keep every entry and bullet", async () => {
       ...newItem("entries"),
       title: `Role${i}x`,
       place: `Place ${i}`,
+      from: { month: "1", year: "2001" },
       details: `Bullet${i}x did a fair amount of work\n`.repeat(4),
     })
   work.items.push({
@@ -144,14 +147,37 @@ test("very long CVs keep every entry and bullet", async () => {
     title: "Endless",
     details: "word ".repeat(3000) + "finish",
   })
-  const { pages, text } = await read((await render(cv)).blob)
-  expect(pages.length).toBeGreaterThan(5)
-  for (let i = 0; i < 40; i++) {
-    expect(text).toContain(`Role${i}x`)
-    expect(text.split(`Bullet${i}x`).length - 1).toBe(4)
-  }
-  expect(text).toContain("finish")
-})
+  return cv
+}
+
+// Page breaks are where layouts lose text or never finish, so try every mix.
+const MIXES = (["left", "centre", "split", "band"] as const).flatMap((header) =>
+  (["plain", "rule", "bar", "side"] as const).flatMap((headings) =>
+    (["right", "left", "under"] as const).map((dates, i) => ({
+      header,
+      headings,
+      dates,
+      lists: (["bullets", "columns", "line"] as const)[i],
+    }))
+  )
+)
+test.each(MIXES)(
+  "a very long CV survives $header/$headings/$dates/$lists",
+  async (mix) => {
+    const cv = longCv()
+    cv.design = { ...cv.design, ...mix }
+    const { pages, text } = await read((await render(cv)).blob)
+    expect(pages.length).toBeGreaterThan(5)
+    expect(pages.length).toBeLessThan(40)
+    for (let i = 0; i < 40; i++) {
+      expect(text).toContain(`Role${i}x`)
+      expect(text.split(`Bullet${i}x`).length - 1).toBe(4)
+    }
+    expect(text).toContain("finish")
+    expect(text).toContain("Ayanda Nkosi")
+  },
+  15_000
+)
 
 test("regions land where the text is", async () => {
   const cv = sample()
@@ -177,4 +203,54 @@ test("regions land where the text is", async () => {
 
 test("an empty CV still makes one page", async () => {
   expect((await read((await render(newCv())).blob)).pages).toHaveLength(1)
+})
+
+// Every layout has to keep every word, in the order a person would read it.
+test.each<TemplateId>(TEMPLATE_IDS)("%s keeps it all in order", async (id) => {
+  const cv = sample()
+  cv.design = designFor(id)
+  const { text } = await read((await render(cv)).blob)
+  let at = -1
+  for (const part of [
+    "Ṱhohoyanḓou Łukasz Dvořák",
+    "Officially certified",
+    "Thandi’s Supermarket",
+    "Trained 11 cashiers",
+    "Stock takes",
+    "AB 123",
+    "Ayanda Nkosi",
+  ]) {
+    const next = text.indexOf(part, at)
+    expect(next, part).toBeGreaterThan(at)
+    at = next
+  }
+  expect(text).toContain("Mar 2021 – Present")
+})
+
+test("pale accent colours are darkened until they can be read", () => {
+  for (const pale of ["#ffff00", "#ffffff", "#a7f3d0"])
+    expect(contrast(readable(pale), "#ffffff")).toBeGreaterThanOrEqual(4.5)
+  expect(readable("#0f766e")).toBe("#0f766e")
+})
+
+// Squeezed spaces make strict extractors join words: see scripts/patch-textkit.mjs.
+test("spaces keep their full width", async () => {
+  const cv = newCv()
+  const [profile] = cv.sections
+  if (profile.kind !== "text") throw new Error("expected text")
+  profile.body =
+    "Fault finding on medium voltage motors and standby power. ".repeat(12)
+  const { blob } = await render(cv)
+  const doc = await getDocument({
+    data: new Uint8Array(await blob.arrayBuffer()),
+    verbosity: 0,
+  }).promise
+  const { items } = await (await doc.getPage(1)).getTextContent()
+  const right = Math.max(
+    ...items.map((i) => ("width" in i ? i.transform[4] + i.width : 0))
+  )
+  expect(right).toBeLessThanOrEqual(595.28 - 48 + 0.5)
+  expect(
+    items.filter((i) => "str" in i && i.str.includes("standby power")).length
+  ).toBeGreaterThan(3)
 })

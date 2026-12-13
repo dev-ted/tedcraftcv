@@ -1,5 +1,7 @@
 import { cvHasContent, newCv } from "./model"
-import type { Cv } from "./model"
+import type { Cv, Person } from "./model"
+import { designFor } from "./design"
+import type { TemplateId } from "./design"
 
 const DB = "tedcraftcv"
 const STORE = "cvs"
@@ -38,8 +40,16 @@ async function run<T>(
   })
 }
 
-export const loadCv = (id: string) =>
-  run<Cv | undefined>("readonly", (store) => store.get(id))
+/** Gives a CV saved by an older version the design choices it lacks. */
+const upgrade = (cv: Cv): Cv => ({
+  ...cv,
+  design: { ...designFor("ledger"), ...cv.design },
+})
+
+export async function loadCv(id: string) {
+  const cv = await run<Cv | undefined>("readonly", (store) => store.get(id))
+  return cv && upgrade(cv)
+}
 
 export const saveCv = (cv: Cv) => run("readwrite", (store) => store.put(cv))
 
@@ -47,15 +57,15 @@ export const deleteCv = (id: string) =>
   run("readwrite", (store) => store.delete(id))
 
 export const listCvs = async () =>
-  (await run<Cv[]>("readonly", (store) => store.getAll())).sort(
-    (a, b) => b.updatedAt - a.updatedAt
-  )
+  (await run<Cv[]>("readonly", (store) => store.getAll()))
+    .map(upgrade)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
 
-/** Reuses a CV nobody has typed in yet, so "New CV" doesn't pile up empty ones. */
-export async function createCv() {
-  const untouched = (await listCvs()).find((cv) => !cvHasContent(cv))
-  if (untouched) return untouched
-  const cv = newCv()
+/** Saves a new CV, and clears out any that were opened but never typed in. */
+export async function createCv(template: TemplateId, person?: Partial<Person>) {
+  for (const cv of await listCvs()) if (!cvHasContent(cv)) await deleteCv(cv.id)
+  const cv = newCv(template)
+  cv.person = { ...cv.person, ...person }
   await saveCv(cv)
   return cv
 }

@@ -10,7 +10,12 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 ```
 
 - `src/cv`: the CV model, storage and autosave
-- `src/pdf`: the template and PDF maker, run in a worker
-- `src/components/editor`: the form and the page view
+- `src/cv/design.ts`: the six layouts. Each is a set of design choices, so a new
+  one is a new entry here. Then run `npm run templates` to redraw the pictures.
+- `src/pdf`: draws any design as a PDF, in a worker
+- `src/components/editor`: the form, the design controls and the page view
+- `src/components/landing`: the landing page's working demos
+- `scripts/patch-textkit.mjs`: runs after install. It stops the PDF library
+  squeezing spaces, which made CV-reading software join words together.
 - `src/lib/security.ts`: the browser rules that block sending data out. They
   must cover `/assets` too, because workers take their rules from their own file.

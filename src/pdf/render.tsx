@@ -1,7 +1,7 @@
 import { pdf } from "@react-pdf/renderer"
 import type { Cv } from "@/cv/model"
 import { prepareFonts } from "./fonts"
-import { Ledger } from "./ledger"
+import { CvDocument } from "./page"
 
 /** Where a piece of the CV landed, as fractions of its page. */
 export type Region = {
@@ -16,6 +16,7 @@ export type Region = {
 export type RenderedPdf = {
   blob: Blob
   regions: Region[]
+  pages: number
   /** Characters left out because no font can print them. */
   unprintable: string[]
 }
@@ -87,7 +88,7 @@ export async function renderPdf(
     : cv
 
   let layout: LayoutNode = {}
-  const document = Ledger({ cv: printable, families })
+  const document = CvDocument({ cv: printable, families })
   const blob = await pdf({
     ...document,
     props: {
@@ -98,5 +99,10 @@ export async function renderPdf(
       },
     },
   }).toBlob()
-  return { blob, regions: findRegions(layout), unprintable }
+  return {
+    blob,
+    regions: findRegions(layout),
+    pages: layout.children?.length ?? 1,
+    unprintable,
+  }
 }

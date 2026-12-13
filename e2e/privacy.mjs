@@ -58,9 +58,10 @@ try {
   )
 
   await page.getByRole("link", { name: "Write your CV" }).click()
-  await page.getByRole("button", { name: "New CV" }).click()
+  await page.getByRole("button", { name: /with Ledger/ }).click()
   await page.getByLabel("Full name").fill("Nobuhle Dlamini")
   await page.getByLabel("Your work, in a few words").fill("Pastry chef")
+  await page.getByRole("button", { name: /^Work/ }).click()
   await page.getByRole("button", { name: "Add a job" }).click()
   await page.getByLabel("Job title").fill("Pastry chef")
   await page.getByLabel("Details").fill("Baked 400 croissants a day")
@@ -72,6 +73,11 @@ try {
     await page.getByLabel("Full name").inputValue(),
     "Nobuhle Dlamini"
   )
+
+  // The landing page says an open CV can be written and downloaded offline.
+  await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
+  await context.setOffline(true)
+  await page.getByLabel("Town or city").fill("Howick")
 
   const downloading = page.waitForEvent("download")
   await page.getByRole("button", { name: "Download PDF" }).click()
@@ -85,6 +91,9 @@ try {
   const text = items.map((i) => i.str).join(" ")
   assert.match(text, /Nobuhle Dlamini/)
   assert.match(text, /Baked 400 croissants a day/)
+  assert.match(text, /Howick/)
+  assert.doesNotMatch(text, /Naledi/, "the example must never reach a PDF")
+  await context.setOffline(false)
 
   assert.deepEqual(problems, [], "the app must run cleanly under the policy")
   assert.deepEqual(outside, [], "nothing may be requested from another site")

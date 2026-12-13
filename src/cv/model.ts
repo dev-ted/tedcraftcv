@@ -1,3 +1,6 @@
+import { designFor } from "./design"
+import type { Design, TemplateId } from "./design"
+
 export type Moment = { month: string; year: string }
 
 export type Entry = {
@@ -51,20 +54,13 @@ export type Person = {
   link: string
 }
 
-export const FONTS = {
-  carlito: "Carlito",
-  inter: "Inter",
-  "noto-sans": "Noto Sans",
-} as const
-export type FontId = keyof typeof FONTS
-
 export type Cv = {
   id: string
   schema: 1
   person: Person
   /** Array order is the order on the page. */
   sections: Section[]
-  design: { font: FontId; paper: "A4" | "LETTER" }
+  design: Design
   updatedAt: number
 }
 
@@ -124,7 +120,7 @@ export function newSection({ title, kind, topic = "other" }: Preset): Section {
   }
 }
 
-export function newCv(): Cv {
+export function newCv(template: TemplateId = "ledger"): Cv {
   return {
     id: id(),
     schema: 1,
@@ -137,7 +133,7 @@ export function newCv(): Cv {
       link: "",
     },
     sections: PRESETS.slice(0, 4).map(newSection),
-    design: { font: "carlito", paper: "A4" },
+    design: designFor(template),
     updatedAt: Date.now(),
   }
 }

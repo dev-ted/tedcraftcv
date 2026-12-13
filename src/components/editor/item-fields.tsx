@@ -1,5 +1,4 @@
 import { Checkbox } from "@/components/ui/checkbox"
-import { Field, FieldLabel } from "@/components/ui/field"
 import type {
   Credential,
   Entry,
@@ -82,7 +81,7 @@ function EntryFields({
           />
         )}
       </div>
-      <Field orientation="horizontal" className="min-h-8 gap-2.5">
+      <div className="flex min-h-8 items-center gap-2.5">
         <Checkbox
           id={`${item.id}-current`}
           checked={item.current}
@@ -90,10 +89,10 @@ function EntryFields({
             onChange({ ...item, current: checked === true })
           }
         />
-        <FieldLabel htmlFor={`${item.id}-current`} className="font-normal">
+        <label htmlFor={`${item.id}-current`} className="text-[15px]">
           {words.current}
-        </FieldLabel>
-      </Field>
+        </label>
+      </div>
       <TextAreaField
         id={`${item.id}-details`}
         label="Details"
@@ -167,7 +166,7 @@ function RefereeFields({ item, onChange }: ItemProps<Referee>) {
         value={item.email}
         onChange={(email) => onChange({ ...item, email })}
       />
-      <p className="text-[13px] text-muted-foreground">
+      <p className="text-sm text-mist">
         Ask them first. Their number will be on every copy you send.
       </p>
     </>

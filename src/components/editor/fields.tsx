@@ -1,70 +1,63 @@
 import type * as React from "react"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
-import { Textarea } from "@/components/ui/textarea"
+import { cn } from "cn"
 import { MONTHS } from "@/cv/model"
 import type { Moment } from "@/cv/model"
 
-export function TextField({
-  id,
-  label,
-  value,
-  onChange,
-  ...input
-}: {
+type Props<T> = {
   id: string
   label: string
   value: string
   onChange: (value: string) => void
-} & Omit<React.ComponentProps<typeof Input>, "onChange" | "value" | "id">) {
+} & Omit<T, "id" | "value" | "onChange">
+
+const labelClass = "mb-1.5 block text-sm font-medium"
+
+export function TextField({
+  id,
+  label,
+  onChange,
+  ...input
+}: Props<React.ComponentProps<"input">>) {
   return (
-    <Field className="gap-1.5">
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Input
+    <div>
+      <label htmlFor={id} className={labelClass}>
+        {label}
+      </label>
+      <input
         id={id}
-        value={value}
+        className="field"
         onChange={(event) => onChange(event.target.value)}
         {...input}
       />
-    </Field>
+    </div>
   )
 }
 
 export function TextAreaField({
   id,
   label,
-  hideLabel,
   hint,
-  value,
   onChange,
   ...textarea
-}: {
-  id: string
-  label: string
-  hideLabel?: boolean
-  hint?: string
-  value: string
-  onChange: (value: string) => void
-} & Omit<React.ComponentProps<typeof Textarea>, "onChange" | "value" | "id">) {
+}: Props<React.ComponentProps<"textarea">> & { hint?: string }) {
   return (
-    <Field className="gap-1.5">
-      <FieldLabel htmlFor={id} className={hideLabel ? "sr-only" : undefined}>
+    <div>
+      <label htmlFor={id} className={labelClass}>
         {label}
-      </FieldLabel>
-      <Textarea
+      </label>
+      <textarea
         id={id}
-        value={value}
-        aria-describedby={hint ? `${id}-hint` : undefined}
+        aria-describedby={hint && `${id}-hint`}
+        className="field-sizing-content field min-h-28 resize-none leading-relaxed"
         onChange={(event) => onChange(event.target.value)}
         {...textarea}
       />
       {hint && (
-        <FieldDescription id={`${id}-hint`} className="text-[13px]">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-mist">
           {hint}
-        </FieldDescription>
+        </p>
       )}
-    </Field>
+    </div>
   )
 }
 
@@ -81,25 +74,26 @@ export function MomentField({
 }) {
   return (
     <fieldset>
-      <legend className="mb-1.5 text-sm font-medium">{label}</legend>
+      <legend className={labelClass}>{label}</legend>
       <div className="grid grid-cols-2 gap-2">
-        <NativeSelect
+        <select
           id={`${id}-month`}
           aria-label={`${label}, month`}
-          className="w-full"
+          className={cn("field", !value.month && "text-mist")}
           value={value.month}
           onChange={(e) => onChange({ ...value, month: e.target.value })}
         >
-          <NativeSelectOption value="">Month</NativeSelectOption>
+          <option value="">Month</option>
           {MONTHS.map((month, i) => (
-            <NativeSelectOption key={month} value={String(i + 1)}>
+            <option key={month} value={String(i + 1)}>
               {month}
-            </NativeSelectOption>
+            </option>
           ))}
-        </NativeSelect>
-        <Input
+        </select>
+        <input
           id={`${id}-year`}
           aria-label={`${label}, year`}
+          className="field tabular-nums"
           inputMode="numeric"
           maxLength={4}
           placeholder="Year"

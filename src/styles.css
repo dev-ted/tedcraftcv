@@ -1,98 +1,132 @@
 @import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
 
-/* Interflect colours, shared with faili. shadcn's names map onto them. */
+/* Follows data-color-scheme on <html>, falling back to the device. */
+@custom-variant dark {
+  &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-color-scheme="light"]),
+      :root:not([data-color-scheme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+/* Interflect tokens, the same ones faili uses. light-dark() follows color-scheme. */
 :root {
   color-scheme: light dark;
   --ink: light-dark(#171717, #fafafa);
-  --paper: light-dark(#ffffff, #0f0f0f);
-  --raised: light-dark(#ffffff, #1c1c1c);
-  --subtle: light-dark(#f5f5f5, #212121);
-  --mist: light-dark(#666666, #a3a3a3);
-  --line: light-dark(#e5e5e5, #333333);
+  --paper: light-dark(#ffffff, #0a0a0a);
+  --surface: light-dark(#ffffff, #171717);
+  --subtle: light-dark(#f5f5f5, #262626);
+  --mist: light-dark(#6b6b6b, #a3a3a3);
+  --line: light-dark(#e5e5e5, rgb(255 255 255 / 0.1));
+  --teal: light-dark(#14b8a6, #2dd4bf);
   --teal-ink: light-dark(#0f766e, #2dd4bf);
-  --danger: light-dark(#c81e1e, #f87171);
-  /* Coral is the editor's pencil: it marks something to look at, never decoration. */
-  --coral: #f25f5c;
-  --desk: light-dark(#0f766e, #0b4f4a);
-  --on-desk-muted: #d5ebe8;
-
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --popover: var(--raised);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--subtle);
-  --secondary-foreground: var(--ink);
-  --muted: var(--subtle);
-  --muted-foreground: var(--mist);
-  --accent: var(--subtle);
-  --accent-foreground: var(--ink);
-  --destructive: var(--danger);
-  --border: var(--line);
-  --input: light-dark(#8a8a8a, #737373);
-  --ring: light-dark(#0d9488, #2dd4bf);
-
-  --radius: 0.5rem;
+  --coral: light-dark(#f25f5c, #ff7a78);
+  --danger: light-dark(#dc2626, #f87171);
+  /* Where a CV lies while it is being worked on. */
+  --canvas: light-dark(#f5f5f5, #101010);
+  --shadow-card:
+    0 1px 2px light-dark(rgb(0 0 0 / 0.04), transparent),
+    0 4px 16px light-dark(rgb(0 0 0 / 0.04), transparent);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Answers and panels open by height where the browser can. */
+  interpolate-size: allow-keywords;
+}
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
-  --font-heading: var(--font-sans);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-mist: var(--mist);
+  --color-line: var(--line);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-coral: var(--coral);
+  --color-danger: var(--danger);
+  --color-canvas: var(--canvas);
+
+  /* The names shadcn components expect. */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-secondary: var(--subtle);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--subtle);
+  --color-muted-foreground: var(--mist);
+  --color-accent: var(--subtle);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--teal);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-float: 0 8px 32px rgb(0 0 0 / 0.12);
   --ease-out: var(--ease-out);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.25);
-  --radius-2xl: var(--radius);
-  --radius-3xl: calc(var(--radius) * 1.5);
-  --radius-4xl: calc(var(--radius) * 1.75);
+  --ease-in-out: var(--ease-in-out);
+
+  --radius-field: 10px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   html {
     @apply font-sans;
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
   h1,
-  h2 {
+  h2,
+  h3 {
     text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--teal) 35%, transparent);
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [role="menuitem"]:not([aria-disabled="true"]),
-  select:not(:disabled) {
+  select:not(:disabled),
+  summary,
+  input[type="color"] {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--teal);
     outline-offset: 2px;
   }
   [hidden] {
@@ -100,27 +134,56 @@
   }
 }
 
-/* The teal surface everything sits on. Its page is always white, in either theme. */
-@utility desk {
-  background: var(--desk);
-  color: #fff;
-  --ring: #fff;
-}
-
-@utility sheet {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.12),
-    0 14px 40px rgb(0 0 0 / 0.18);
-}
-
-@utility on-desk {
-  & select {
-    border-color: rgb(255 255 255 / 0.55);
-    background: transparent;
-    color: #fff;
+@utility pressable {
+  transition: transform 160ms var(--ease-out);
+  &:active:not(:disabled) {
+    transform: scale(0.97);
   }
-  & svg {
-    color: #fff;
+}
+
+/* A sheet of paper. It stays white in the dark, because that is how it prints. */
+@utility sheet {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 12px 32px rgb(0 0 0 / 0.1);
+}
+
+/* A text box, select or text area. */
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid light-dark(#d4d4d4, rgb(255 255 255 / 0.18));
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  padding: 0.5rem 0.75rem;
+  /* Under 16px, iPhones zoom the page when a field is tapped. */
+  font-size: 1rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+  &::placeholder {
+    color: var(--mist);
+  }
+  select& {
+    appearance: none;
+    padding-right: 2.25rem;
+    background: var(--surface)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 0.65rem center / 1rem;
+  }
+  &:hover {
+    border-color: light-dark(#a3a3a3, rgb(255 255 255 / 0.32));
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--teal) 25%, transparent);
+  }
+  @media (pointer: fine) {
+    min-height: 2.5rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -129,45 +192,54 @@
   margin: -3px -6px;
   padding: 3px 6px;
   box-sizing: content-box;
-  border-radius: 3px;
-  transition: background-color 120ms ease;
+  border-radius: 4px;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
   &:focus-visible {
     outline: 2px solid #0f766e;
     outline-offset: 0;
   }
   &:active {
-    background: rgb(15 118 110 / 0.16);
+    background: rgb(20 184 166 / 0.18);
   }
   @media (hover: hover) {
     &:hover {
-      background: rgb(15 118 110 / 0.08);
+      background: rgb(20 184 166 / 0.1);
+      box-shadow: 0 0 0 1px rgb(20 184 166 / 0.45);
     }
   }
 }
 
-@utility pressable {
-  transition: scale 140ms var(--ease-out);
-  &:active:not(:disabled) {
-    scale: 0.98;
-  }
-}
-
-@utility caret {
-  animation: caret 1.1s step-end 6;
-}
-@keyframes caret {
-  50% {
-    opacity: 0;
-  }
-}
-
-@utility undo {
+@utility rise {
   transition:
-    opacity 180ms var(--ease-out),
-    translate 180ms var(--ease-out);
+    opacity 200ms var(--ease-out),
+    translate 200ms var(--ease-out);
   @starting-style {
     opacity: 0;
     translate: 0 8px;
+  }
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 250ms var(--ease-out),
+    content-visibility 250ms allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(14%, 18%) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(-18%, 10%) scale(0.9);
   }
 }
 
@@ -175,7 +247,8 @@
   *,
   *::before,
   *::after {
-    animation-duration: 1ms !important;
-    transition-property: opacity, color, background-color !important;
+    transition-property:
+      opacity, color, background-color, border-color !important;
+    animation: none !important;
   }
 }

@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Product plan for a free CV builder that runs on the person's own device. Covers test results, name ideas, design direction with a working sketch, templates, tips without AI, security, storage advice, features and build order. Teal field with a white CV sheet and margin notes. Also known as a product brief or proposal.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#fafafa);--mist:light-dark(#666,#a3a3a3);--line:light-dark(#e5e5e5,#333);--sub:light-dark(#f5f5f5,#171717);--teal:light-dark(#0f766e,#2dd4bf);--field:light-dark(#0f766e,#0b4f4a);--coral:#f25f5c}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#fafafa);--mist:light-dark(#666,#a3a3a3);--line:light-dark(#e5e5e5,#333);--sub:light-dark(#f5f5f5,#171717);--teal:light-dark(#0f766e,#2dd4bf);--field:light-dark(#171717,#171717);--coral:#f25f5c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -42,11 +42,11 @@ mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
 </style></head><body>
 <header class="band field"><div class="in">
 <h1>A CV builder that gives you the file, every time</h1>
-<p>Free, no account, and the CV never leaves the person's phone or laptop. The plan holds up: the risky parts worked in testing, with limits listed below. The app is scaffolded and runs. Nothing else gets built until you choose.</p>
-<p><a href="#decide">Go to the five decisions</a></p>
+<p>Free, no account, and the CV never leaves the person's phone or laptop. The plan holds up: the risky parts worked in testing, with limits listed below. The editor, six layouts, design controls and landing page are built.</p>
+<p><a href="#decide">Go to the decisions</a></p>
 <div class="pick" id="pick" role="group" aria-label="Sample CV"></div>
 <div class="desk"><div class="sheet" id="sheet"></div><div id="notes" aria-live="polite"></div></div>
-<p class="small" style="margin-top:18px">Sketch of the proposed editor. People, employers and figures are made up.</p>
+<p class="small" style="margin-top:18px">An early sketch of the margin notes idea, not how the app looks now. People, employers and figures are made up.</p>
 </div></header>
 <nav aria-label="Sections"><a href="#found">Findings</a><a href="#name">Name</a><a href="#design">Design</a><a href="#templates">Templates</a><a href="#notes-how">Tips</a><a href="#security">Security</a><a href="#storage">Storage</a><a href="#features">Features</a><a href="#order">Build order</a><a href="#decide">Decisions</a></nav>
 
@@ -87,26 +87,25 @@ mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
 
 <section class="band" id="name" style="background:var(--sub)"><div class="in"><h2>Name: tedcraftcv</h2><p>Decided. It puts the CV builder in the tedcraft family next to Faili.</p></div></section>
 
-<section class="band" id="design"><div class="in"><h2>Design: one sheet of paper, and a good editor's pencil</h2><div class="two"><div>
-<p>faili is white with a teal glow, centred, built from rounded panels. This keeps the same colours and type and turns them around: a solid teal desk with one white page on it. No cards. The page is the only object.</p>
-<ul><li><strong>The page is the editor.</strong> Tap a line on the CV to edit that line. Forms exist for filling in fast, but you never hunt for where a field went.</li>
-<li><strong>Coral means one thing.</strong> It is the editor's pencil: an underline on your words and a note in the margin. It is never decoration.</li>
-<li><strong>Type.</strong> Instrument Sans for the app. JetBrains Mono only in the "what a machine reads" view.</li>
-<li><strong>Motion.</strong> When you switch template, your text moves to its new place, so you see nothing was lost. Typing never animates.</li>
-<li><strong>Landing page.</strong> It opens on a working CV you can type into. The first thing you do on the site is the product.</li></ul>
-<h3>Sample copy</h3><p>"Your CV has your phone number, your address and every job you've had. We'd rather not have it."</p><p>"The download button downloads."</p></div>
-<div><div class="phone" role="img" aria-label="Phone sketch: CV page at the top, a margin note below it, and four tabs: Write, Page, Notes, Send"><div class="s"><b style="font-size:19px">Sipho Maseko</b><br>Diesel mechanic, Witbank<br><br><b style="color:#0f766e">Trade papers</b><br>Red Seal, Diesel Mechanic<br><br><b style="color:#0f766e">Work</b><br><b>Diesel mechanic, Kopano Haulage</b><br>• <mark>Responsible for servicing trucks</mark><br>• Rebuilt 22 engines in 2025</div><div class="q">How many trucks, and how often? A fleet size tells a workshop manager what you can handle.</div><div class="t"><span>Write</span><span>Page</span><b>Notes</b><span>Send</span></div></div><p class="small" style="text-align:center;margin:14px auto">On phones, margin notes slide up from the bottom.</p></div></div></div></section>
+<section class="band" id="design"><div class="in"><h2>Design: Faili's family, around a real page</h2><div class="two"><div>
+<p>The first version put the page on a solid teal desk. You rejected it on 13 December 2026, so it is gone. tedcraftcv now uses Faili's own colours, type, buttons and spacing: white or near-black surfaces, ink buttons, and teal only as an accent.</p>
+<ul><li><strong>The logo</strong> is Faili's folded page, drawn as a CV: a person, their work in teal, a line about them.</li>
+<li><strong>The page is the editor.</strong> Press a line on the CV to edit that line. The form beside it is for filling in fast.</li>
+<li><strong>Examples, not blank pages.</strong> A new CV shows its layout filled in until you write your first section. The example never reaches your PDF unless you choose to edit it.</li></ul></div><div><ul>
+<li><strong>Type.</strong> Instrument Sans for the app. JetBrains Mono only where the site shows what a machine reads.</li>
+<li><strong>Motion.</strong> It answers something you did. Typing never animates.</li>
+<li><strong>Landing page.</strong> It opens on a working CV. Type your name and it lands on the page.</li></ul></div></div></div></section>
 
-<section class="band" id="templates" style="background:var(--sub)"><div class="in"><h2>Six templates, chosen by what must be seen first</h2>
-<p>Industry labels are mostly marketing. What differs between jobs is the first thing an employer checks, so each template answers a different one. Any template works for any job.</p>
-<table class="stack"><thead><tr><th>Template</th><th>Leads with</th><th>Suits</th></tr></thead><tbody>
-<tr><td>Ledger</td><td>Job titles, dates on a clean right edge</td><td>Business analysts, admin, sales, most people</td></tr>
-<tr><td>Register</td><td>Registrations, with number and expiry</td><td>Nurses, teachers, security officers</td></tr>
-<tr><td>Workshop</td><td>Trade papers, licence codes, equipment</td><td>Mechanics, electricians, drivers</td></tr>
-<tr><td>First Shift</td><td>Strengths, availability, school and unpaid work</td><td>Cashiers, first jobs, returning to work</td></tr>
-<tr><td>Build</td><td>Projects and tools, with a sidebar</td><td>Developers, designers</td></tr>
-<tr><td>Dossier</td><td>Full record over many pages, name and page number on each</td><td>Doctors, academics, government posts</td></tr></tbody></table>
-<p>People can change the accent colour (checked for contrast), font, size, spacing, margins, heading style, date format, section order and names, columns, photo, and A4 or Letter. Their own sections are allowed anywhere. Every setting has limits that keep the page printable.</p>
+<section class="band" id="templates" style="background:var(--sub)"><div class="in"><h2>Six layouts, any job</h2>
+<p>All six are built. A layout is a starting point, not a box: each one is a set of design choices you can change one at a time, and your words stay when you switch.</p>
+<table class="stack"><thead><tr><th>Layout</th><th>What it looks like</th></tr></thead><tbody>
+<tr><td>Ledger</td><td>Ruled headings, dates on the right</td></tr>
+<tr><td>Banner</td><td>Your name on a band of colour</td></tr>
+<tr><td>Register</td><td>Centred and formal, in a serif</td></tr>
+<tr><td>Margin</td><td>Headings in the left margin</td></tr>
+<tr><td>Timeline</td><td>Dates down the left</td></tr>
+<tr><td>Compact</td><td>Small type and shaded headings, for a long history</td></tr></tbody></table>
+<p>People can change the colour (checked for contrast), font, text size, spacing, margins, where the name sits, heading style, where dates go, how lists look, section order and names, and A4 or Letter. Every setting has limits that keep the page readable. A photo and date formats are not built.</p>
 <h3>Proposed data model</h3><pre>type Cv = {
   id: string
   schema: 1                 // lets old saved CVs be upgraded safely
@@ -156,13 +155,13 @@ type Section = { id; title; hidden } &amp; (
 <tr><td>Skill bars, CV scores, accounts, cloud sync</td><td>Bars and scores mean nothing. Accounts and sync undo the point of the product.</td><td>No</td></tr></tbody></table></div></section>
 
 <section class="band" id="order"><div class="in"><h2>Build order: start with one CV, done properly</h2><ol>
-<li><strong>First slice.</strong> Type a CV on a phone or laptop, see the real page, close the tab, come back to it, download a correct PDF. Ledger template, three fonts, strict security policy, automatic text check in tests. I would stop and test it on a real iPhone and Android phone here, because the live preview is the biggest unknown.</li>
-<li><strong>Word export and backup file.</strong></li><li><strong>Design controls</strong>, with Register and Workshop.</li><li><strong>Margin notes</strong>, with rules that work for any job.</li><li><strong>Import</strong>, with a review screen. Anything we could not place is shown beside the form. Nothing is dropped silently.</li><li><strong>Machine view, advert check, public copy, fit to the page.</strong></li><li><strong>Shared-computer mode and passcode.</strong></li><li><strong>Install and offline use.</strong></li><li><strong>The other three templates.</strong></li><li><strong>Landing page</strong>, once there is a real product to show.</li></ol></div></section>
+<li><strong>Built.</strong> Write a CV on a phone or laptop, see the real page, come back to it later, download a PDF. Six layouts, six fonts, design controls, landing page, strict security rules, automatic checks on the text inside the PDF. It still needs a try on a real iPhone and Android phone.</li>
+<li><strong>Word export and backup file.</strong></li><li><strong>Margin notes</strong>, with rules that work for any job.</li><li><strong>Import</strong>, with a review screen. Anything we could not place is shown beside the form. Nothing is dropped silently.</li><li><strong>Machine view, advert check, public copy, fit to the page.</strong></li><li><strong>Shared-computer mode and passcode.</strong></li><li><strong>Install and offline use.</strong></li></ol></div></section>
 
 <section class="band field ask" id="decide"><div class="in"><h2>What you decided</h2><ol>
-<li><strong>Build the first slice first.</strong>Built. It still needs a try on a real iPhone and Android phone.</li>
+<li><strong>Build the first slice first.</strong>Built, then redesigned. It still needs a try on a real iPhone and Android phone.</li>
 <li><strong>The name is tedcraftcv.</strong></li>
-<li><strong>The look: teal desk, one white page, tips as margin notes.</strong></li>
+<li><strong>The look follows Faili.</strong>The teal desk was rejected. Tips will still be notes in the margin.</li>
 <li><strong>Word export is always one column.</strong></li>
 <li><strong>Templates stay in the code.</strong></li>
 <li><strong>It is for any kind of work.</strong>The nurse, mechanic and cashier on this page are only examples.</li></ol></div></section>

@@ -4,6 +4,9 @@ import {
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router"
+import { Mark } from "@/components/logo"
+import { themeScript } from "@/components/theme-toggle"
+import { buttonVariants } from "@/components/ui/button"
 import appCss from "../styles.css?url"
 
 export const Route = createRootRoute({
@@ -14,26 +17,41 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      { title: "tedcraftcv | A free CV builder that stays on your device" },
+      { title: "Free CV builder, no account, no upload | tedcraftcv" },
       {
         name: "description",
         content:
-          "Write your CV and download it as a PDF. Free, no account, and what you type never leaves your phone or computer.",
+          "Pick a layout, write your CV and download the PDF. Free, with no account, and what you write never leaves your phone or computer.",
       },
-      { name: "theme-color", content: "#0f766e" },
+      { property: "og:site_name", content: "tedcraftcv" },
+      { property: "og:title", content: "Your working life, on one good page" },
+      {
+        property: "og:description",
+        content:
+          "A free CV builder with no account. What you write never leaves your device.",
+      },
+      { name: "apple-mobile-web-app-title", content: "tedcraftcv" },
+      { name: "format-detection", content: "telephone=no" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.json" },
     ],
+    scripts: [{ children: themeScript }],
   }),
   notFoundComponent: () => (
-    <main className="grid min-h-svh place-items-center p-6 desk">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+    <main className="grid min-h-svh place-items-center p-6 text-center">
+      <div className="flex flex-col items-center">
+        <Mark className="size-14" />
+        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
           There's no page here
         </h1>
-        <Link to="/app" className="mt-4 block underline underline-offset-4">
+        <p className="mt-2 text-mist">
+          The link may be old, or missing a letter.
+        </p>
+        <Link to="/app" className={buttonVariants({ className: "mt-6" })}>
           Go to your CVs
         </Link>
       </div>
@@ -44,9 +62,20 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-ZA">
+    <html lang="en-ZA" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* Written here, not in head(): the router keeps one meta per name. */}
+        <meta
+          name="theme-color"
+          content="#ffffff"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#0a0a0a"
+          media="(prefers-color-scheme: dark)"
+        />
       </head>
       <body>
         {children}

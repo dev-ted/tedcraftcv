@@ -1,44 +1,293 @@
 import { Link, createFileRoute } from "@tanstack/react-router"
-import { Wordmark } from "@/components/wordmark"
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { ArrowUpIcon, ChevronDownIcon, MenuIcon } from "lucide-react"
+import { Mesh } from "@/components/landing/backdrop"
+import extracted from "@/components/landing/extracted.txt?raw"
+import { Hero } from "@/components/landing/hero"
+import { PressDemo } from "@/components/landing/press-demo"
+import { Logo } from "@/components/logo"
+import { TemplateGallery, templateImage } from "@/components/template-gallery"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { Hint } from "@/components/ui/hint"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 
 export const Route = createFileRoute("/")({ component: Home })
 
-// The full landing page comes once there is more product to show.
+const LINKS = [
+  { href: "#layouts", label: "Layouts" },
+  { href: "#writing", label: "How it works" },
+  { href: "#privacy", label: "Privacy" },
+  { href: "#questions", label: "Questions" },
+]
+
+const QUESTIONS = [
+  {
+    q: "Is it really free?",
+    a: "Yes. Every layout, every change and every download. There is no trial, no watermark and nothing to unlock when you press Download.",
+  },
+  {
+    q: "Will it suit my kind of work?",
+    a: "Yes. Nothing asks you to choose a job from a list. Every heading can be renamed, and there are ready-made parts for licence numbers, trade papers, registrations, projects and referees. If yours isn't there, add a heading of your own.",
+  },
+  {
+    q: "Can I do it all on my phone?",
+    a: "Yes. The whole thing works on a phone, including the download and sharing the PDF straight to WhatsApp or email.",
+  },
+  {
+    q: "What happens if I change phones or clear my browser?",
+    a: "Your CVs live in this browser on this device, so they don't follow you to another one, and clearing the browser's data deletes them. Download the PDF when you finish, and keep it somewhere safe.",
+  },
+  {
+    q: "Is it safe on a shared computer?",
+    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your PDF and then delete the CV from Your CVs before you go.",
+  },
+  {
+    q: "Does AI write any of it?",
+    a: "No. There is no AI here reading or rewriting your CV. What you type is what prints.",
+  },
+]
+
+const heading =
+  "text-[34px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-5xl"
+const lede = "mt-4 max-w-[54ch] text-lg leading-relaxed text-mist"
+const section =
+  "mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-16 sm:px-6 sm:py-20"
+
 function Home() {
   return (
-    <div className="flex min-h-svh flex-col overflow-hidden px-5 desk sm:px-10">
-      <header className="flex h-16 items-center">
-        <Wordmark />
-      </header>
-      <main className="grid flex-1 gap-14 pt-[9svh] lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-        <div>
-          <h1 className="max-w-[15ch] text-[clamp(38px,6vw,76px)] leading-[1.02] font-semibold tracking-[-0.04em]">
-            Your CV knows a lot about you. We’d rather not.
-          </h1>
-          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-(--on-desk-muted)">
-            Write it here and download the PDF. It’s free, there’s no account,
-            and what you type stays on your own phone or computer.
+    <div className="overflow-x-clip">
+      <Header />
+      <main>
+        <Hero />
+
+        <section id="layouts" className={section}>
+          <h2 className={heading}>Six layouts. Change anything.</h2>
+          <p className={lede}>
+            Change the colour, the font, the spacing, where the dates go and how
+            your name sits. Switch layout halfway through and every word comes
+            with you.
           </p>
-          <Link
-            to="/app"
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "mt-8 h-12 bg-white px-6 text-base text-[#171717] hover:bg-white/90"
-            )}
-          >
+          <TemplateGallery className="mt-12" />
+        </section>
+
+        <section id="writing" className={section}>
+          <h2 className={heading}>See a mistake? Press it.</h2>
+          <p className={lede}>
+            You write beside the real page, not a sketch of it. Press any line
+            to change it. Try it here.
+          </p>
+          <div className="mt-12">
+            <PressDemo />
+          </div>
+        </section>
+
+        <section className={section}>
+          <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="lg:sticky lg:top-28">
+              <h2 className={heading}>Software reads it before people do</h2>
+              <p className={lede}>
+                Many employers run CVs through a program first. Sidebars and
+                text boxes can reach it in the wrong order, or not at all.
+              </p>
+              <p className={lede}>
+                These pages are built in one reading order, from real text. This
+                is Lina's page, and exactly what a plain text reader gets out of
+                it.
+              </p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="overflow-hidden rounded-[24px] bg-canvas p-5">
+                <img
+                  src={templateImage("margin")}
+                  alt="A CV with its headings in the margin, for Lina Haddad, graphic designer"
+                  width={1100}
+                  height={1556}
+                  loading="lazy"
+                  className="h-auto w-full rounded-[3px] sheet"
+                />
+              </div>
+              <pre
+                tabIndex={0}
+                aria-label="The text a program reads from that page"
+                className="h-[420px] overflow-y-auto rounded-[24px] border border-line bg-surface p-6 font-mono text-[12.5px] leading-[1.75] whitespace-pre-wrap sm:h-0 sm:min-h-full"
+              >
+                {extracted}
+              </pre>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" className={section}>
+          <div className="relative isolate overflow-hidden rounded-[28px] border border-line px-6 py-12 sm:px-12 sm:py-16">
+            <Mesh />
+            <h2 className={`${heading} max-w-[16ch]`}>
+              We can't lose what we never had
+            </h2>
+            <div className="mt-10 grid gap-x-14 gap-y-8 text-lg leading-relaxed lg:grid-cols-2">
+              <p>
+                A CV has your phone number, where you live and everyone you've
+                worked for. Ours has no server to put that on. It's saved in
+                your browser, and the PDF is made on your own phone or computer.
+              </p>
+              <p>
+                You don't have to take our word for it. The site tells your
+                browser to refuse any connection to anyone else, so it couldn't
+                send your CV away if it tried. Open a CV, turn off your
+                internet, and you can still write it and download it.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="questions"
+          className={`${section} grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]`}
+        >
+          <h2 className={heading}>Fair questions</h2>
+          <div className="border-t border-line">
+            {QUESTIONS.map(({ q, a }) => (
+              <details key={q} className="group border-b border-line">
+                <summary className="flex list-none items-center justify-between gap-6 py-5 text-lg font-medium tracking-[-0.01em] select-none [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <ChevronDownIcon
+                    aria-hidden
+                    className="size-5 shrink-0 text-mist transition-transform duration-200 ease-out group-open:rotate-180"
+                  />
+                </summary>
+                <p className="max-w-[62ch] pb-6 leading-relaxed text-mist">
+                  {a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
+      <div className="absolute inset-0 -z-10 bg-paper/80 [mask-image:linear-gradient(to_bottom,black_60%,transparent)] backdrop-blur-md" />
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-2 px-4 sm:px-6">
+        <Link to="/" aria-label="tedcraftcv home" className="rounded-md">
+          <Logo />
+        </Link>
+        <nav
+          aria-label="Page"
+          className="ml-auto flex items-center gap-7 pr-5 text-sm font-medium max-lg:hidden"
+        >
+          {LINKS.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className="underline-offset-4 hover:underline"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2 max-lg:ml-auto">
+          <span className="max-sm:hidden">
+            <ThemeToggle />
+          </span>
+          <Link to="/app" className={buttonVariants({ size: "sm" })}>
             Write your CV
           </Link>
+          <Menu>
+            <Hint label="On this page">
+              <MenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="On this page"
+                    className="-mr-2 lg:hidden"
+                  />
+                }
+              >
+                <MenuIcon />
+              </MenuTrigger>
+            </Hint>
+            <MenuContent align="end">
+              {LINKS.map(({ href, label }) => (
+                <MenuItem
+                  key={href}
+                  onClick={() =>
+                    document
+                      .querySelector(href)
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  {label}
+                </MenuItem>
+              ))}
+            </MenuContent>
+          </Menu>
         </div>
-        {/* The page you are about to fill, running off the edge of the desk. */}
-        <div
-          aria-hidden
-          className="min-h-44 w-full max-w-[560px] justify-self-center bg-white px-[9%] pt-[9%] sheet lg:mt-2 lg:-mb-1"
+      </div>
+    </header>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="mt-8 border-t border-line bg-subtle/70 dark:bg-surface/50">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div>
+          <p className="max-w-[12ch] text-5xl leading-none font-semibold tracking-[-0.05em] sm:text-7xl">
+            Go on, put it in writing.
+          </p>
+          <a
+            href="#hero-name"
+            className={buttonVariants({ size: "lg", className: "mt-9" })}
+          >
+            Start my CV
+            <ArrowUpIcon aria-hidden />
+          </a>
+        </div>
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 content-start gap-x-14 gap-y-8 text-sm md:justify-self-end"
         >
-          <span className="block h-[clamp(30px,4vw,46px)] w-[3px] caret bg-[#171717]" />
+          <div className="flex flex-col gap-3">
+            <p className="text-mist">Write</p>
+            <Link
+              to="/app"
+              className="w-fit underline-offset-4 hover:underline"
+            >
+              Your CVs
+            </Link>
+            <Link
+              to="/app/layouts"
+              className="w-fit underline-offset-4 hover:underline"
+            >
+              Layouts
+            </Link>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="text-mist">This page</p>
+            {LINKS.slice(1).map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className="w-fit underline-offset-4 hover:underline"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-4 py-6 text-sm text-mist sm:px-6">
+          <Logo />
+          <p>Your CV never leaves your device.</p>
+          <ThemeToggle />
         </div>
-      </main>
-    </div>
+      </div>
+    </footer>
   )
 }

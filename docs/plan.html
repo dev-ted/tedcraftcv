@@ -57,7 +57,7 @@ mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
 <tr><td>Reactive Resume</td><td><a href="https://github.com/AmruthPillai/Reactive-Resume">Everything, open source, with PDF, JSON and Word export</a></td><td>Its strongest privacy story is running your own server. I could not confirm what the hosted version stores.</td></tr>
 <tr><td>OpenResume</td><td><a href="https://www.github.com/xitanggg/open-resume">Everything, open source</a>, reported to run in the browser</td><td>Its importer is <a href="https://www.positioniseverything.net/tools/openresume/">built for single-column English CVs</a>. I found no Word export.</td></tr>
 </tbody></table></div>
-<p>So "free and private" is not enough on its own. Our position is free and private, <em>plus</em> Word files that survive editing, import, and real help for a nurse, a mechanic or a cashier, not only office staff.</p>
+<p>So "free and private" is not enough on its own. Our position is free and private, <em>plus</em> Word files that survive editing, import, and real help for any kind of work, not only office jobs.</p>
 <p>The privacy reason is strong. LiveCareer, a CV builder, left <a href="https://www.teiss.co.uk/news/data-breach-exposes-over-5-million-resumes-on-popular-job-platform-livecareer-16061">more than 5 million files, mostly CVs, in an open storage container</a>.</p>
 <div class="two"><div>
 <h3>What applicant tracking systems really do</h3>
@@ -85,10 +85,7 @@ mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
 <li>Nothing here has been tested on a phone, in Safari or in Firefox yet.</li></ul>
 </div></section>
 
-<section class="band" id="name" style="background:var(--sub)"><div class="in"><h2>Name: I would call it Wasifu</h2>
-<p>"Faili" is Swahili for file. "Wasifu" is Swahili for a CV, or the story of a life. It is short, says what it does, and makes the two products a family.</p>
-<table><tbody><tr><td><strong>Wasifu</strong></td><td>My pick. wasifu.com is taken; wasifu.co.za and wasifu.app showed no DNS records, which suggests but does not prove they are free. One African CV tool already uses the word in its description.</td></tr><tr><td><strong>Ukurasa</strong></td><td>"Page". Lovely meaning, harder to spell from hearing it.</td></tr><tr><td><strong>Karatasi</strong></td><td>"Paper". Warm and easy to say, less clearly about CVs.</td></tr><tr><td><strong>Margin</strong></td><td>Fits the design idea below, but generic and hard to search for.</td></tr></tbody></table>
-<p class="small">No trademark search has been done. Ask a Swahili speaker to confirm the tone before we commit.</p></div></section>
+<section class="band" id="name" style="background:var(--sub)"><div class="in"><h2>Name: tedcraftcv</h2><p>Decided. It puts the CV builder in the tedcraft family next to Faili.</p></div></section>
 
 <section class="band" id="design"><div class="in"><h2>Design: one sheet of paper, and a good editor's pencil</h2><div class="two"><div>
 <p>faili is white with a teal glow, centred, built from rounded panels. This keeps the same colours and type and turns them around: a solid teal desk with one white page on it. No cards. The page is the only object.</p>
@@ -114,7 +111,7 @@ mark{background:none;color:inherit;border-bottom:2px solid var(--coral)}
   id: string
   schema: 1                 // lets old saved CVs be upgraded safely
   name: string              // "Harbour View application"
-  occupation?: string       // picks the tips pack
+  person.headline           // free text: any kind of work
   country: "ZA" | "GB" | "US" | "DE" | "other"
   person: { fullName; headline; email; phone; place; links; photo? }
   sections: Section[]       // array order = order on the page
@@ -133,7 +130,7 @@ type Section = { id; title; hidden } &amp; (
 
 <section class="band" id="notes-how"><div class="in"><h2>Tips without AI: rules that quote your own words back</h2><div class="two"><div>
 <p>Each tip is a small, tested function that looks at the CV and speaks only when it finds something. It names the line, says why it matters, and shows what to add. Try the four sample CVs at the top.</p>
-<ul><li><strong>Writing checks.</strong> Vague openings, repeated openings, duties without a number, past jobs written in the present tense.</li><li><strong>Timeline checks.</strong> Gaps, overlaps, end dates before start dates. Gaps matter: in a study of about 12,000 CVs, <a href="https://www.nber.org/papers/w18387.pdf">callbacks fell about 25%</a> between one and eight months out of work.</li><li><strong>Occupation packs.</strong> For each kind of work: the papers employers check, and the things worth counting. Trucks for a mechanic, tills for a cashier, beds for a nurse.</li><li><strong>Safety checks.</strong> An ID number, bank details or a referee's home address on the page.</li></ul></div><div><h3>Rules for the rules</h3><ul><li>Three notes at most at a time, the most useful first.</li><li>Dismiss one and it stays gone.</li><li>No score out of 100. It would be invented.</li><li>Every claim has a source in the code. No source, no claim.</li><li>If a rule cannot be specific, it stays silent.</li></ul><p>The hard part is content, not code. Occupation packs need checking by someone who hires in that field. My research did not confirm trade-test and driving-permit details, so those need a proper source first.</p></div></div></div></section>
+<ul><li><strong>Writing checks.</strong> Vague openings, repeated openings, duties without a number, past jobs written in the present tense.</li><li><strong>Timeline checks.</strong> Gaps, overlaps, end dates before start dates. Gaps matter: in a study of about 12,000 CVs, <a href="https://www.nber.org/papers/w18387.pdf">callbacks fell about 25%</a> between one and eight months out of work.</li><li><strong>Any kind of work.</strong> There is no list of occupations to choose from. The rules look at what is written, whatever the job: what you did, how much, how often, and which licences or registrations are missing a number or date.</li><li><strong>Safety checks.</strong> An ID number, bank details or a referee's home address on the page.</li></ul></div><div><h3>Rules for the rules</h3><ul><li>Three notes at most at a time, the most useful first.</li><li>Dismiss one and it stays gone.</li><li>No score out of 100. It would be invented.</li><li>Every claim has a source in the code. No source, no claim.</li><li>If a rule cannot be specific, it stays silent.</li></ul><p>The hard part is content, not code. Advice that only suits one field goes in only with a proper source.</p></div></div></div></section>
 
 <section class="band field" id="security"><div class="in"><h2>Security: make an accidental leak very hard</h2><div class="two"><div><h3>What we build in from the first slice</h3><ul>
 <li><strong>The browser enforces the promise.</strong> A strict content security policy blocks connections to any other site. I tested it: the PDF was made and a deliberate call to an outside site was refused. It needs one exception, for WebAssembly.</li>
@@ -160,14 +157,15 @@ type Section = { id; title; hidden } &amp; (
 
 <section class="band" id="order"><div class="in"><h2>Build order: start with one CV, done properly</h2><ol>
 <li><strong>First slice.</strong> Type a CV on a phone or laptop, see the real page, close the tab, come back to it, download a correct PDF. Ledger template, three fonts, strict security policy, automatic text check in tests. I would stop and test it on a real iPhone and Android phone here, because the live preview is the biggest unknown.</li>
-<li><strong>Word export and backup file.</strong></li><li><strong>Design controls</strong>, with Register and Workshop.</li><li><strong>Margin notes</strong>, general rules plus nurse, mechanic and cashier packs.</li><li><strong>Import</strong>, with a review screen. Anything we could not place is shown beside the form. Nothing is dropped silently.</li><li><strong>Machine view, advert check, public copy, fit to the page.</strong></li><li><strong>Shared-computer mode and passcode.</strong></li><li><strong>Install and offline use.</strong></li><li><strong>The other three templates and more occupations.</strong></li><li><strong>Landing page</strong>, once there is a real product to show.</li></ol></div></section>
+<li><strong>Word export and backup file.</strong></li><li><strong>Design controls</strong>, with Register and Workshop.</li><li><strong>Margin notes</strong>, with rules that work for any job.</li><li><strong>Import</strong>, with a review screen. Anything we could not place is shown beside the form. Nothing is dropped silently.</li><li><strong>Machine view, advert check, public copy, fit to the page.</strong></li><li><strong>Shared-computer mode and passcode.</strong></li><li><strong>Install and offline use.</strong></li><li><strong>The other three templates.</strong></li><li><strong>Landing page</strong>, once there is a real product to show.</li></ol></div></section>
 
-<section class="band field ask" id="decide"><div class="in"><h2>Five decisions for you</h2><ol>
-<li><strong>What do we build first?</strong>I recommend the first slice above. The alternative is import first, which shows off more but rests on an editor that does not exist yet.</li>
-<li><strong>Is it Wasifu?</strong>The name can wait until the landing page, but the logo and install icon need it.</li>
-<li><strong>Does the teal desk with margin notes feel right?</strong>If not, say what is off before I build screens on it.</li>
-<li><strong>Is one-column Word export acceptable?</strong>I recommend yes. It is what keeps the file from breaking.</li>
-<li><strong>Templates in the repo, no Convex?</strong>I recommend yes.</li></ol></div></section>
+<section class="band field ask" id="decide"><div class="in"><h2>What you decided</h2><ol>
+<li><strong>Build the first slice first.</strong>Built. It still needs a try on a real iPhone and Android phone.</li>
+<li><strong>The name is tedcraftcv.</strong></li>
+<li><strong>The look: teal desk, one white page, tips as margin notes.</strong></li>
+<li><strong>Word export is always one column.</strong></li>
+<li><strong>Templates stay in the code.</strong></li>
+<li><strong>It is for any kind of work.</strong>The nurse, mechanic and cashier on this page are only examples.</li></ol></div></section>
 <script>{
 const $=i=>document.getElementById(i);
 const cvs={

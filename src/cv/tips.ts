@@ -169,10 +169,12 @@ const idNumber: Rule = (cv) =>
       }))
   )
 
+export const BANK_ACCOUNT =
+  /\b(?:bank|account|acc)\b[^\d\n]{0,24}(?<!\d)\d[\d ]{6,}\d/i
+
 const bankAccount: Rule = (cv) =>
   fieldsOf(cv).flatMap(({ text, ...place }) => {
-    const found =
-      /\b(?:bank|account|acc)\b[^\d\n]{0,24}(?<!\d)\d[\d ]{6,}\d/i.exec(text)
+    const found = BANK_ACCOUNT.exec(text)
     return found
       ? [
           {

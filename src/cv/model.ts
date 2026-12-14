@@ -209,11 +209,11 @@ export function toUrl(link: string) {
     : undefined
 }
 
-export function fileName(cv: Cv, type: "pdf" | "docx") {
+export function fileName(cv: Cv, type: "pdf" | "docx", isPublic = false) {
   const name = cv.person.fullName
     .normalize("NFC")
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80)
-  return `${name ? `${name}-` : ""}CV.${type}`
+  return `${name ? `${name}-` : ""}CV${isPublic ? "-public" : ""}.${type}`
 }

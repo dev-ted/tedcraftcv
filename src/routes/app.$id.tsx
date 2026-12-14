@@ -6,6 +6,7 @@ import {
   DownloadIcon,
   FilePenLineIcon,
   FileTextIcon,
+  GlobeIcon,
   PaletteIcon,
   MessageSquareTextIcon,
   PencilLineIcon,
@@ -20,6 +21,7 @@ import { DesignPanel } from "@/components/editor/design-panel"
 import { TipsContext, TipsPanel } from "@/components/editor/tips"
 import { useTips } from "@/components/editor/use-tips"
 import { FitNotice, useFit } from "@/components/editor/fit"
+import { PublicCopy } from "@/components/editor/public-copy"
 import { MachineView } from "@/components/editor/machine-view"
 import { PageView } from "@/components/editor/page-view"
 import { Mark } from "@/components/logo"
@@ -136,12 +138,12 @@ type Output = "idle" | "working" | "failed"
 
 const loadWord = () => import("@/word/document")
 
-async function makeFile(cv: Cv, type: "pdf" | "docx") {
+async function makeFile(cv: Cv, type: "pdf" | "docx", isPublic: boolean) {
   const blob =
     type === "pdf"
       ? (await renderInWorker(cv)).blob
       : await (await loadWord()).renderWord(cv)
-  return new File([blob], fileName(cv, type), { type: blob.type })
+  return new File([blob], fileName(cv, type, isPublic), { type: blob.type })
 }
 
 /** `onTrouble` is called when the file failed or has words software can't read. */
@@ -152,16 +154,18 @@ function useOutput(cv: Cv, onTrouble: () => void) {
 
   const make = async (
     type: "pdf" | "docx",
-    use: (file: File) => Promise<void> | void
+    use: (file: File) => Promise<void> | void,
+    publicCv?: Cv
   ) => {
+    const source = publicCv ?? cv
     setOutput("working")
     try {
-      const file = await makeFile(cv, type)
+      const file = await makeFile(source, type, publicCv !== undefined)
       await use(file)
       setOutput("idle")
       // The file is already made, so failing to check it changes nothing.
       if (type === "pdf")
-        void readBack(cv, file).then(
+        void readBack(source, file).then(
           ({ missing }) => missing.length && onTrouble(),
           () => {}
         )
@@ -174,7 +178,8 @@ function useOutput(cv: Cv, onTrouble: () => void) {
   }
   return {
     output,
-    download: (type: "pdf" | "docx") => make(type, saveFile),
+    download: (type: "pdf" | "docx", publicCv?: Cv) =>
+      make(type, saveFile, publicCv),
     share: () => make("pdf", (file) => navigator.share({ files: [file] })),
   }
 }
@@ -234,6 +239,7 @@ function Editor({
     cv,
     () => !isWide && setView("page")
   )
+  const [isMakingPublic, setIsMakingPublic] = React.useState(false)
   const cannotExport = isEmpty || output === "working"
 
   const all = useTips(
@@ -328,6 +334,12 @@ function Editor({
                   about={`To edit. One column, in ${WORD_FONTS[cv.design.font]}.`}
                   Icon={FilePenLineIcon}
                   onClick={() => download("docx")}
+                />
+                <FileChoice
+                  name="Public copy"
+                  about="To post online, minus private details."
+                  Icon={GlobeIcon}
+                  onClick={() => setIsMakingPublic(true)}
                 />
               </MenuContent>
             </Menu>
@@ -469,6 +481,15 @@ function Editor({
           ))}
         </TabBar>
 
+        <PublicCopy
+          cv={cv}
+          open={isMakingPublic}
+          onClose={() => setIsMakingPublic(false)}
+          onDownload={(type, copy) => {
+            setIsMakingPublic(false)
+            void download(type, copy)
+          }}
+        />
         {undo && <UndoToast key={cv.updatedAt} undo={undo} update={update} />}
       </div>
     </TipsContext>

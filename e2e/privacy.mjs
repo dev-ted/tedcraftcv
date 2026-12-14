@@ -127,6 +127,36 @@ try {
   const body = strFromU8(files["word/document.xml"])
   assert.match(body, /Baked 400 croissants a day/)
   assert.doesNotMatch(body, /Naledi/, "nor a Word file")
+
+  // A public copy holds none of what it says it leaves out, hidden or not.
+  await page.getByRole("menu").waitFor({ state: "detached" })
+  await page.getByRole("textbox", { name: "Email" }).fill("nobuhle@example.com")
+  await page.getByRole("textbox", { name: "Phone" }).fill("082 555 0147")
+  await page.getByLabel("Town or city").fill("14 Main Road, Howick")
+  await page.getByText("Saved on this device").waitFor()
+  for (const button of ["Download PDF", "Download Word"]) {
+    await page.getByRole("button", { name: "Download", exact: true }).click()
+    await page.getByRole("menuitem", { name: "Public copy" }).click()
+    const making = page.waitForEvent("download")
+    await page.getByRole("button", { name: button, exact: true }).click()
+    const copy = await making
+    assert.match(copy.suggestedFilename(), /^Nobuhle-Dlamini-CV-public\./)
+    const bytes = new Uint8Array(await readFile(await copy.path()))
+    let words
+    if (button === "Download Word")
+      words = Object.values(unzipSync(bytes)).map(strFromU8).join(" ")
+    else {
+      const file = await getDocument({ data: bytes, verbosity: 0 }).promise
+      const content = await (await file.getPage(1)).getTextContent()
+      words =
+        content.items.map((i) => i.str).join(" ") +
+        JSON.stringify(await file.getMetadata())
+    }
+    assert.match(words, /nobuhle@example\.com/)
+    assert.match(words, /Howick/)
+    assert.doesNotMatch(words, /Main Road|0147/)
+    await page.getByRole("dialog").waitFor({ state: "detached" })
+  }
   await context.setOffline(false)
 
   // A backup brings a deleted CV back, and neither step sends anything.

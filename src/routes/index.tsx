@@ -58,6 +58,10 @@ const QUESTIONS = [
     a: "It points out what it is sure about, and quotes your own words back: a job that ends before it starts, a long gap, a line that says “responsible for” and not what you did, an ID number on the page. You get three notes at most at a time, and no score. Dismiss a note and it stays gone.",
   },
   {
+    q: "Can I put it on a job board?",
+    a: "Press Download and choose Public copy. It leaves out your street address, ID number, birth date, phone number, licence numbers and referees. You see each thing first and can put any of it back. Your own CV stays as it is. It can miss something, so read the file before you post it.",
+  },
+  {
     q: "What if it runs a few lines onto a second page?",
     a: "Press “Fit to 1 page”. It takes out a little space, and only then makes the text smaller, never below a size that's comfortable on paper. If that isn't enough, it tells you about how many lines to cut. Two full pages are fine too, and some government jobs ask for more.",
   },

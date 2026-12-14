@@ -35,6 +35,7 @@ import { cvHasContent, fileName, sectionHasContent } from "@/cv/model"
 import type { Cv } from "@/cv/model"
 import { sampleCv } from "@/cv/samples"
 import { MOST_AT_ONCE, tipKey } from "@/cv/tips"
+import { isShared } from "@/cv/store"
 import { useCv } from "@/cv/use-cv"
 import type { UpdateCv } from "@/cv/use-cv"
 import { saveFile } from "@/lib/save-file"
@@ -587,7 +588,11 @@ function SaveStatus({
     )
   return (
     <p className="truncate text-xs text-mist">
-      {saving === "saving" ? "Saving" : "Saved on this device"}
+      {isShared()
+        ? "Not being saved"
+        : saving === "saving"
+          ? "Saving"
+          : "Saved on this device"}
     </p>
   )
 }

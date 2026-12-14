@@ -12,6 +12,9 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 - `src/cv`: the CV model, storage and autosave
 - `src/cv/backup.ts`: the backup file. It rebuilds each CV from known fields, so
   a field added to the model must be added here too or a backup will lose it.
+- `src/cv/vault.ts`: the passcode. CVs are encrypted with a random key, and the
+  passcode unlocks that key. `store.ts` decides where a CV goes: the browser's
+  storage, the same but encrypted, or only memory on a shared computer.
 - `src/cv/public.ts`: what a copy for posting online leaves out
 - `src/cv/tips.ts`: the tips. Each is a rule that stays silent unless it is sure,
   so a new one needs a test for what it must not flag as well as what it must.

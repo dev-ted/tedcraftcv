@@ -5,6 +5,7 @@ import {
   createRootRoute,
 } from "@tanstack/react-router"
 import { Mark } from "@/components/logo"
+import { IdleGuard } from "@/components/privacy"
 import { themeScript } from "@/components/theme-toggle"
 import { buttonVariants } from "@/components/ui/button"
 import appCss from "../styles.css?url"
@@ -79,6 +80,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <IdleGuard />
         <Scripts />
       </body>
     </html>

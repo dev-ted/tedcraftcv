@@ -156,6 +156,7 @@ function Choose({
           From an email, a website or a file we can't open.
         </p>
         <textarea
+          autoComplete="off"
           id="old-text"
           aria-describedby="old-text-hint"
           value={text}

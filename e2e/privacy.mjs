@@ -188,6 +188,84 @@ try {
     await page.getByRole("link", { name: "Your CVs" }).click()
   }
 
+  // With a passcode, what is stored can't be read, and a new visit must unlock it.
+  const stored = (from) =>
+    from.evaluate(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open("tedcraftcv")
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+      const records = await new Promise((resolve) => {
+        const request = db.transaction("cvs").objectStore("cvs").getAll()
+        request.onsuccess = () => resolve(request.result)
+      })
+      db.close()
+      const readable = (value) =>
+        value instanceof ArrayBuffer || ArrayBuffer.isView(value)
+          ? new TextDecoder("latin1").decode(value)
+          : value
+      return {
+        count: records.length,
+        text: JSON.stringify(records, (_, value) => readable(value)),
+        session: JSON.stringify({ ...sessionStorage }),
+        local: JSON.stringify({ ...localStorage }),
+      }
+    })
+  const PASSCODE = "three blue kettles"
+  assert.match((await stored(page)).text, /Nobuhle/)
+  await page.getByRole("button", { name: "Set a passcode" }).click()
+  await page.getByLabel("New passcode", { exact: true }).fill(PASSCODE)
+  await page.getByLabel("New passcode again").fill(PASSCODE)
+  await page.getByRole("button", { name: "Set passcode" }).click()
+  await page.getByText("Passcode set.").waitFor()
+  const locked = await stored(page)
+  assert.equal(locked.count, 3)
+  for (const secret of ["Nobuhle", "0147", "croissants", "kettles"])
+    for (const place of [locked.text, locked.session, locked.local])
+      assert(!place.includes(secret), `${secret} is stored in the open`)
+
+  await page.reload()
+  await page.getByRole("heading", { name: "Your CVs are locked" }).waitFor()
+  assert.doesNotMatch(await page.content(), /Nobuhle/)
+  await page.getByLabel("Passcode").fill("three red kettles")
+  await page.getByRole("button", { name: "Unlock" }).click()
+  await page.getByText("That isn't the passcode.").waitFor()
+  await page.getByLabel("Passcode").fill(PASSCODE)
+  await page.getByRole("button", { name: "Unlock" }).click()
+  await page.getByRole("link", { name: "Open Nobuhle Dlamini" }).first().click()
+  // An edit made while unlocked is stored locked too.
+  await page.getByLabel("Full name").fill("Zanele Khoza")
+  await page.getByText("Saved on this device").waitFor()
+  await page.getByRole("link", { name: "Your CVs" }).click()
+  await page.getByRole("link", { name: "Open Zanele Khoza" }).waitFor()
+  assert.doesNotMatch((await stored(page)).text, /Zanele|Nobuhle/)
+
+  // On a shared computer nothing is stored at all.
+  const cafe = await (await browser.newContext()).newPage()
+  cafe.on("pageerror", (error) => problems.push(String(error)))
+  await cafe.goto(`${origin}/app`)
+  await cafe.getByRole("button", { name: "This is a shared computer" }).click()
+  await cafe.getByText("Nothing is being saved.").waitFor()
+  await cafe.getByRole("button", { name: /with Ledger/ }).click()
+  await cafe.getByLabel("Full name").fill("Nobuhle Dlamini")
+  await cafe.getByText("Not being saved").waitFor()
+  await cafe.waitForTimeout(600)
+  const left = await stored(cafe)
+  assert.equal(left.count, 0)
+  for (const place of [left.session, left.local])
+    assert.doesNotMatch(place, /Nobuhle/)
+  await cafe.getByRole("link", { name: "Your CVs" }).click()
+  await cafe.getByRole("link", { name: "Open Nobuhle Dlamini" }).waitFor()
+  await cafe.getByRole("button", { name: "Finish" }).click()
+  await cafe.getByRole("button", { name: "Clear everything" }).click()
+  await cafe.waitForURL(`${origin}/`)
+  await cafe.goBack()
+  await cafe.waitForTimeout(600)
+  assert.doesNotMatch(await cafe.content(), /Nobuhle/)
+  assert.equal((await stored(cafe)).count, 0)
+  await cafe.context().close()
+
   assert.deepEqual(problems, [], "the app must run cleanly under the policy")
   assert.deepEqual(outside, [], "nothing may be requested from another site")
   assert.deepEqual(sent, [], "nothing may be sent, even to our own server")

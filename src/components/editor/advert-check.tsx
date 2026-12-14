@@ -53,6 +53,7 @@ export function AdvertCheck({
             printed.
           </p>
           <textarea
+            autoComplete="off"
             aria-labelledby="advert-heading"
             aria-describedby="advert-hint"
             value={draft}

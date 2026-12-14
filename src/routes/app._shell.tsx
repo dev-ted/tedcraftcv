@@ -1,12 +1,12 @@
 import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
 import { FilesIcon, LayoutTemplateIcon, ShieldCheckIcon } from "lucide-react"
-import { Logo, Mark } from "@/components/logo"
+import { Logo } from "@/components/logo"
+import { SharedBar } from "@/components/privacy"
 import { TabBar, tabClass } from "@/components/tab-bar"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export const Route = createFileRoute("/app/_shell")({
   component: Shell,
-  errorComponent: StorageBlocked,
 })
 
 const NAV = [
@@ -47,6 +47,7 @@ function Shell() {
           </div>
         </div>
       </header>
+      <SharedBar />
       <main className="mx-auto max-w-6xl px-4 py-8 max-lg:pb-[calc(env(safe-area-inset-bottom)+112px)] sm:px-6 sm:py-12">
         <Outlet />
       </main>
@@ -64,23 +65,5 @@ function Shell() {
         ))}
       </TabBar>
     </div>
-  )
-}
-
-function StorageBlocked() {
-  return (
-    <main className="grid min-h-svh place-items-center p-6 text-center">
-      <div className="flex max-w-md flex-col items-center">
-        <Mark className="size-14" />
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
-          This browser won't let us save
-        </h1>
-        <p className="mt-2 text-mist">
-          Your CVs are kept in the browser's own storage, and it is blocked or
-          full. Leave private browsing, or allow site data for this site, then
-          reload.
-        </p>
-      </div>
-    </main>
   )
 }

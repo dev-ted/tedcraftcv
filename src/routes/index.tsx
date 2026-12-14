@@ -51,7 +51,7 @@ const QUESTIONS = [
   },
   {
     q: "Is it safe on a shared computer?",
-    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your CV, delete it from Your CVs, and remove any files you downloaded before you go.",
+    a: "Press “This is a shared computer” on the Your CVs page before you write. Nothing is saved then, and it all goes when you press Finish, close the tab or leave it for 15 minutes. Files you download do stay on that computer, so send them to yourself and delete them. On your own phone or computer, set a passcode instead: your CVs are scrambled and only the passcode opens them. Nobody can reset it, so keep a backup.",
   },
   {
     q: "Will it tell me what to fix?",

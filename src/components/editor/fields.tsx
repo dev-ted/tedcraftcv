@@ -2,6 +2,7 @@ import type * as React from "react"
 import { cn } from "cn"
 import { MONTHS } from "@/cv/model"
 import type { Moment } from "@/cv/model"
+import { isShared } from "@/cv/store"
 import { FieldTip, useFieldTip } from "./tips"
 
 type Props<T> = {
@@ -10,6 +11,9 @@ type Props<T> = {
   value: string
   onChange: (value: string) => void
 } & Omit<T, "id" | "value" | "onChange">
+
+/** Browsers remember what is typed in a field, unless they are asked not to. */
+const typing = () => (isShared() ? { autoComplete: "off" } : undefined)
 
 const labelClass = "mb-1.5 block text-sm font-medium"
 
@@ -31,6 +35,7 @@ export function TextField({
         aria-describedby={tip && `${id}-tip`}
         onChange={(event) => onChange(event.target.value)}
         {...input}
+        {...typing()}
       />
       <FieldTip id={id} tip={tip} />
     </div>
@@ -58,6 +63,7 @@ export function TextAreaField({
         className="field-sizing-content field min-h-28 resize-none leading-relaxed"
         onChange={(event) => onChange(event.target.value)}
         {...textarea}
+        {...typing()}
       />
       {hint && (
         <p id={`${id}-hint`} className="mt-1 text-sm text-mist">

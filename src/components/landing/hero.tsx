@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { TEMPLATES, TEMPLATE_IDS } from "@/cv/design"
 import type { TemplateId } from "@/cv/design"
 import { sampleCv } from "@/cv/samples"
-import { createCv } from "@/cv/store"
+import { LockedError, createCv } from "@/cv/store"
 import { templateImage } from "@/components/template-gallery"
 import { HeroBackdrop } from "./backdrop"
 
@@ -51,8 +51,9 @@ export function Hero() {
     try {
       const { id } = await createCv(template, { fullName: name.trim() })
       await navigate({ to: "/app/$id", params: { id } })
-    } catch {
-      setFailed(true)
+    } catch (error) {
+      if (error instanceof LockedError) await navigate({ to: "/app" })
+      else setFailed(true)
     }
   }
 

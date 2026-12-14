@@ -10,6 +10,7 @@ import {
 import { cn } from "cn"
 import { BackupButtons } from "@/components/backup"
 import type { BackupNews } from "@/components/backup"
+import { PrivacyOptions } from "@/components/privacy"
 import { FirstPage } from "@/components/first-page"
 import { TemplateGallery } from "@/components/template-gallery"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -18,10 +19,19 @@ import { Hint } from "@/components/ui/hint"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import { cvHasContent } from "@/cv/model"
 import type { Cv } from "@/cv/model"
-import { deleteCv, duplicateCv, listCvs } from "@/cv/store"
+import {
+  deleteCv,
+  duplicateCv,
+  hasPasscode,
+  isShared,
+  listCvs,
+} from "@/cv/store"
 
 export const Route = createFileRoute("/app/_shell/")({
-  loader: listCvs,
+  loader: async () => ({
+    cvs: await listCvs(),
+    isPrivate: await hasPasscode(),
+  }),
   // Always read the device again: the editor changes what is listed here.
   staleTime: 0,
   gcTime: 0,
@@ -33,7 +43,7 @@ const edited = new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium" })
 const displayName = (cv: Cv) => cv.person.fullName.trim() || "Untitled CV"
 
 function CvList() {
-  const cvs = Route.useLoaderData()
+  const { cvs, isPrivate } = Route.useLoaderData()
   const router = useRouter()
   const [deleting, setDeleting] = React.useState<Cv>()
   const [confirming, setConfirming] = React.useState(false)
@@ -55,6 +65,15 @@ function CvList() {
       cvs={cvs.filter(cvHasContent)}
       onNews={(latest) => {
         setNews(latest)
+        void router.invalidate()
+      }}
+    />
+  )
+  const privacy = (
+    <PrivacyOptions
+      hasPasscode={isPrivate}
+      onNews={(text) => {
+        setNews({ text })
         void router.invalidate()
       }}
     />
@@ -91,6 +110,7 @@ function CvList() {
             here.
           </p>
         </div>
+        {privacy}
         {newsLine}
         <TemplateGallery className="mt-8 sm:mt-10" />
       </>
@@ -104,8 +124,9 @@ function CvList() {
             Your CVs
           </h1>
           <p className="mt-1 max-w-[56ch] text-mist sm:text-lg">
-            Kept in this browser only. Clearing its data deletes them, so keep a
-            backup.
+            {isShared()
+              ? "Nothing here is saved. Download what you need before you finish."
+              : "Kept in this browser only. Clearing its data deletes them, so keep a backup."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -113,6 +134,7 @@ function CvList() {
           {backup}
         </div>
       </div>
+      {privacy}
       {newsLine}
 
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
@@ -201,8 +223,8 @@ function CvList() {
           await router.invalidate()
         }}
       >
-        “{deleting && displayName(deleting)}” is saved only on this device. Once
-        it's deleted, only a backup you made can bring it back.
+        “{deleting && displayName(deleting)}” is only on this device. Once it's
+        deleted, only a backup you made can bring it back.
       </Confirm>
     </>
   )

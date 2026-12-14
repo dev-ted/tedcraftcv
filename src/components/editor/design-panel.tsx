@@ -18,6 +18,8 @@ import {
   TEMPLATE_IDS,
   contrast,
   designFor,
+  SIZE,
+  SPACING,
 } from "@/cv/design"
 import type { Design, FontId } from "@/cv/design"
 import type { UpdateCv } from "@/cv/use-cv"
@@ -418,18 +420,14 @@ export function DesignPanel({
           label="Text size"
           value={design.size}
           display={`${design.size} pt`}
-          min={8.5}
-          max={12}
-          step={0.5}
+          {...SIZE}
           onChange={(size) => set({ size })}
         />
         <Range
           label="Spacing"
           value={design.spacing}
           display={`${Math.round(design.spacing * 100)}%`}
-          min={0.7}
-          max={1.6}
-          step={0.05}
+          {...SPACING}
           onChange={(spacing) =>
             set({ spacing: Math.round(spacing * 100) / 100 })
           }

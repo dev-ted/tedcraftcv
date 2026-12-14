@@ -53,6 +53,12 @@ export async function loadCv(id: string) {
 
 export const saveCv = (cv: Cv) => run("readwrite", (store) => store.put(cv))
 
+/** Saves them all, or none if there isn't room. */
+export const saveCvs = async (cvs: Cv[]) => {
+  if (cvs.length)
+    await run("readwrite", (store) => cvs.map((cv) => store.put(cv))[0])
+}
+
 export const deleteCv = (id: string) =>
   run("readwrite", (store) => store.delete(id))
 

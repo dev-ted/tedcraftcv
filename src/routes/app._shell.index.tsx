@@ -1,12 +1,16 @@
 import * as React from "react"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
 import { CopyIcon, EllipsisIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { cn } from "cn"
+import { BackupButtons } from "@/components/backup"
+import type { BackupNews } from "@/components/backup"
 import { FirstPage } from "@/components/first-page"
 import { TemplateGallery } from "@/components/template-gallery"
 import { Button } from "@/components/ui/button"
 import { Confirm } from "@/components/ui/confirm"
 import { Hint } from "@/components/ui/hint"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
+import { cvHasContent } from "@/cv/model"
 import type { Cv } from "@/cv/model"
 import { deleteCv, duplicateCv, listCvs } from "@/cv/store"
 
@@ -28,6 +32,28 @@ function CvList() {
   const [deleting, setDeleting] = React.useState<Cv>()
   const [confirming, setConfirming] = React.useState(false)
 
+  const [news, setNews] = React.useState<BackupNews>()
+  const backup = (
+    <BackupButtons
+      cvs={cvs.filter(cvHasContent)}
+      onNews={(latest) => {
+        setNews(latest)
+        void router.invalidate()
+      }}
+    />
+  )
+  const newsLine = (
+    <p
+      role="status"
+      className={cn(
+        "max-w-[72ch] not-empty:mt-4",
+        news?.failed ? "text-danger" : "text-mist"
+      )}
+    >
+      {news?.text}
+    </p>
+  )
+
   if (!cvs.length)
     return (
       <>
@@ -38,18 +64,32 @@ function CvList() {
           Each one is a finished example. Put your own words in its place, and
           change the layout whenever you like.
         </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          {backup}
+          <p className="text-sm text-mist">
+            Been here before? Your backup file brings your CVs back.
+          </p>
+        </div>
+        {newsLine}
         <TemplateGallery className="mt-8 sm:mt-10" />
       </>
     )
 
   return (
     <>
-      <h1 className="text-[32px] leading-tight font-semibold tracking-[-0.04em] sm:text-[40px]">
-        Your CVs
-      </h1>
-      <p className="mt-1 max-w-[56ch] text-mist sm:text-lg">
-        Kept in this browser only. Clearing its data deletes them.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div>
+          <h1 className="text-[32px] leading-tight font-semibold tracking-[-0.04em] sm:text-[40px]">
+            Your CVs
+          </h1>
+          <p className="mt-1 max-w-[56ch] text-mist sm:text-lg">
+            Kept in this browser only. Clearing its data deletes them, so keep a
+            backup.
+          </p>
+        </div>
+        {backup}
+      </div>
+      {newsLine}
 
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
         <li className="flex flex-col">
@@ -138,7 +178,7 @@ function CvList() {
         }}
       >
         “{deleting && displayName(deleting)}” is saved only on this device. Once
-        it's deleted, nobody can bring it back, including us.
+        it's deleted, only a backup you made can bring it back.
       </Confirm>
     </>
   )

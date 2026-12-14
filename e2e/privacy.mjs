@@ -109,6 +109,21 @@ try {
   assert.doesNotMatch(body, /Naledi/, "nor a Word file")
   await context.setOffline(false)
 
+  // A backup brings a deleted CV back, and neither step sends anything.
+  await page.getByRole("link", { name: "Your CVs" }).click()
+  const backingUp = page.waitForEvent("download")
+  await page.getByRole("button", { name: "Back up" }).click()
+  const backup = await (await backingUp).path()
+  await page
+    .getByRole("button", { name: "Options for Nobuhle Dlamini" })
+    .click()
+  await page.getByRole("menuitem", { name: "Delete" }).click()
+  await page.getByRole("button", { name: "Delete CV" }).click()
+  await page.getByRole("heading", { name: "Pick a layout to start" }).waitFor()
+  await page.getByLabel("Backup file").setInputFiles(backup)
+  await page.getByText("1 CV restored.").waitFor()
+  await page.getByRole("link", { name: "Open Nobuhle Dlamini" }).waitFor()
+
   assert.deepEqual(problems, [], "the app must run cleanly under the policy")
   assert.deepEqual(outside, [], "nothing may be requested from another site")
   assert.deepEqual(sent, [], "nothing may be sent, even to our own server")

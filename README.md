@@ -10,6 +10,8 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 ```
 
 - `src/cv`: the CV model, storage and autosave
+- `src/cv/backup.ts`: the backup file. It rebuilds each CV from known fields, so
+  a field added to the model must be added here too or a backup will lose it.
 - `src/cv/design.ts`: the six layouts. Each is a set of design choices, so a new
   one is a new entry here. Then run `npm run templates` to redraw the pictures.
 - `src/pdf`: draws any design as a PDF, in a worker

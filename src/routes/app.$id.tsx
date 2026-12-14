@@ -28,6 +28,7 @@ import type { Cv } from "@/cv/model"
 import { sampleCv } from "@/cv/samples"
 import { useCv } from "@/cv/use-cv"
 import type { UpdateCv } from "@/cv/use-cv"
+import { saveFile } from "@/lib/save-file"
 import { useMediaQuery } from "@/lib/use-media-query"
 import { renderInWorker, usePdf } from "@/pdf/client"
 
@@ -156,16 +157,7 @@ function useOutput(cv: Cv) {
   }
   return {
     output,
-    download: (type: "pdf" | "docx") =>
-      make(type, (file) => {
-        const url = URL.createObjectURL(file)
-        const link = document.createElement("a")
-        link.href = url
-        link.download = file.name
-        link.click()
-        // Some phones read the file well after the click.
-        window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
-      }),
+    download: (type: "pdf" | "docx") => make(type, saveFile),
     share: () => make("pdf", (file) => navigator.share({ files: [file] })),
   }
 }

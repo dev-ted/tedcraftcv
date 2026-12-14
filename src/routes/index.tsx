@@ -39,11 +39,11 @@ const QUESTIONS = [
   },
   {
     q: "What happens if I change phones or clear my browser?",
-    a: "Your CVs live in this browser on this device, so they don't follow you to another one, and clearing the browser's data deletes them. Download your CV when you finish, and keep the file somewhere safe.",
+    a: "Your CVs live in this browser on this device, so they don't follow you, and clearing the browser's data deletes them. Press Back up on the Your CVs page to save them all to one file. Open that file with Restore, on this device or another, and they come back ready to edit.",
   },
   {
     q: "Is it safe on a shared computer?",
-    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your CV, delete it from Your CVs, and remove the downloaded file before you go.",
+    a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your CV, delete it from Your CVs, and remove any files you downloaded before you go.",
   },
   {
     q: "Does AI write any of it?",

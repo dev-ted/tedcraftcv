@@ -34,6 +34,10 @@ export type Design = {
   paper: "A4" | "LETTER"
 }
 
+/** How far text size and spacing can go before a page stops reading well. */
+export const SIZE = { min: 8.5, max: 12, step: 0.5 }
+export const SPACING = { min: 0.7, max: 1.6, step: 0.05 }
+
 type Look = Omit<Design, "template" | "paper">
 
 /** A template is a tuned starting point. Every part of it can be changed after. */
@@ -134,9 +138,6 @@ export type TemplateId =
   "ledger" | "banner" | "register" | "margin" | "timeline" | "compact"
 
 export const TEMPLATE_IDS = Object.keys(TEMPLATES) as TemplateId[]
-
-export const isTemplateId = (value: unknown): value is TemplateId =>
-  typeof value === "string" && value in TEMPLATES
 
 export const designFor = (
   template: TemplateId,

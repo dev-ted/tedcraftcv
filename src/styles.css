@@ -39,6 +39,7 @@
     0 4px 16px light-dark(rgb(0 0 0 / 0.04), transparent);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-mesh: cubic-bezier(0.45, 0, 0.55, 1);
   /* Answers and panels open by height where the browser can. */
   interpolate-size: allow-keywords;
 }
@@ -240,6 +241,133 @@ details::details-content {
 }
 details[open]::details-content {
   height: auto;
+}
+
+/*
+ * Colour moving behind the first page. Each patch is already soft, so only its
+ * transform changes and the graphics card does the work: no blur to redraw.
+ */
+.mesh {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(1250px, 150svh);
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Fades into the page at both ends. Cheaper to draw than a mask that moves. */
+.mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--canvas),
+    color-mix(in srgb, var(--canvas) 72%, transparent) 8%,
+    color-mix(in srgb, var(--canvas) 25%, transparent) 17%,
+    color-mix(in srgb, var(--canvas) 0%, transparent) 28%,
+    color-mix(in srgb, var(--canvas) 0%, transparent) 60%,
+    var(--canvas)
+  );
+}
+.mesh span {
+  --colour: var(--teal);
+  position: absolute;
+  width: max(70vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--colour) var(--strength, 55%), transparent),
+    color-mix(
+        in oklab,
+        var(--colour) calc(var(--strength, 55%) / 2.6),
+        transparent
+      )
+      48%,
+    transparent
+  );
+  animation: mesh-a 19s var(--ease-mesh) infinite alternate;
+  will-change: transform;
+}
+.mesh span:nth-child(1) {
+  top: 8%;
+  left: -22%;
+}
+.mesh span:nth-child(2) {
+  --colour: var(--coral);
+  --strength: 42%;
+  top: 22%;
+  right: -26%;
+  animation: mesh-b 23s var(--ease-mesh) infinite alternate;
+}
+.mesh span:nth-child(3) {
+  --colour: #5eead4;
+  --strength: 60%;
+  top: -18%;
+  left: 30%;
+  animation: mesh-c 17s var(--ease-mesh) infinite alternate;
+}
+.mesh span:nth-child(4) {
+  --colour: #fbbf77;
+  --strength: 45%;
+  top: 46%;
+  left: 12%;
+  animation: mesh-d 21s var(--ease-mesh) infinite alternate;
+}
+/* Teal keeps left and coral right: where they cross, they turn to mud. */
+@keyframes mesh-a {
+  from {
+    transform: translate(-8%, 20%) scale(0.9);
+  }
+  to {
+    transform: translate(22%, -16%) scale(1.15);
+  }
+}
+@keyframes mesh-b {
+  from {
+    transform: translate(6%, 22%) scale(1.1);
+  }
+  to {
+    transform: translate(-10%, -26%) scale(0.9);
+  }
+}
+@keyframes mesh-c {
+  from {
+    transform: translate(-46%, 4%) scale(0.85);
+  }
+  to {
+    transform: translate(2%, 16%) scale(1.1);
+  }
+}
+@keyframes mesh-d {
+  from {
+    transform: translate(40%, 6%) scale(0.8);
+  }
+  to {
+    transform: translate(78%, -30%) scale(1.05);
+  }
+}
+
+/* Two words of the headline. Both ends stay dark enough to read on the mesh. */
+.ink-gradient {
+  /* Room for the tails of g and p, which the gradient would otherwise cut. */
+  margin: -0.05em -0.06em -0.2em;
+  padding: 0.05em 0.06em 0.2em;
+  color: transparent;
+  /* The turn from teal to coral falls in the space between the words. */
+  background: linear-gradient(
+      100deg,
+      light-dark(#115e59, #2dd4bf),
+      light-dark(#0a8277, #99f6e4) 48%,
+      light-dark(#cf3a46, #ff8f8c) 56%,
+      light-dark(#d9572b, #ffc58a)
+    )
+    text;
+}
+@media (forced-colors: active) {
+  .ink-gradient {
+    color: CanvasText;
+  }
 }
 
 /* A line cut out of a printed page. --away runs from 1, loose, to 0, in place. */

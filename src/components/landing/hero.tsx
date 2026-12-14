@@ -53,19 +53,27 @@ export function Hero() {
   )
 
   return (
-    <section>
-      <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 sm:px-8 sm:pt-4">
-        <h1 className="text-[clamp(50px,16.2vw,84px)] leading-[0.9] font-semibold tracking-[-0.06em] sm:text-[clamp(84px,min(12.1vw,21svh),176px)]">
+    <section className="relative isolate">
+      <div aria-hidden className="mesh">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center px-4 pt-8 text-center sm:px-8 sm:pt-[clamp(1.5rem,6svh,4.5rem)]">
+        <h1 className="text-[clamp(44px,13.4vw,72px)] leading-[0.98] font-semibold tracking-[-0.05em] sm:text-[clamp(64px,min(7.4vw,13svh),104px)]">
           <span className="sm:block">Your working life,</span>{" "}
-          <span className="sm:block">on one good page</span>
+          <span className="sm:block sm:whitespace-nowrap">
+            on one <span className="ink-gradient">good page</span>
+          </span>
         </h1>
-        <div className="mt-7 flex flex-col gap-x-12 gap-y-5 sm:mt-9 md:flex-row md:items-center">
+        <div className="mt-8 flex w-full flex-col items-center gap-5 sm:mt-10">
           <form
             onSubmit={(event) => {
               event.preventDefault()
               void start(template, { fullName: name.trim() })
             }}
-            className="flex w-full max-w-[440px] shrink-0 gap-2 rounded-full border border-ink/15 bg-surface p-1.5 transition-shadow focus-within:border-teal focus-within:ring-4 focus-within:ring-teal/20"
+            className="flex w-full max-w-[460px] gap-2 rounded-full border border-ink/15 bg-surface p-1.5 text-left shadow-card transition-shadow focus-within:border-teal focus-within:ring-4 focus-within:ring-teal/20"
           >
             <label htmlFor="hero-name" className="sr-only">
               Your name
@@ -84,7 +92,7 @@ export function Hero() {
               Start my CV
             </Button>
           </form>
-          <div className="max-w-[46ch] text-lg leading-snug">
+          <div className="text-lg leading-snug text-balance">
             {problem || (
               <p>
                 Watch it land on the page below. It's free, with no account to
@@ -92,7 +100,7 @@ export function Hero() {
                 <br />
                 <Link
                   to="/app/import"
-                  className="underline decoration-teal decoration-2 underline-offset-4"
+                  className="mt-2 inline-block underline decoration-teal decoration-2 underline-offset-4"
                 >
                   I have a CV already
                 </Link>
@@ -102,7 +110,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="px-4 pt-8 sm:pt-10">
+      <div className="px-4 pt-10 sm:pt-14">
         <div
           role="img"
           aria-label={`An example CV for a ${PEOPLE[template].toLowerCase()}, put together line by line`}

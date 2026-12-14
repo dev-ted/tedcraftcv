@@ -75,3 +75,9 @@ test("only known fields get in, within their limits", async () => {
   expect(cv.design.size).toBe(12)
   expect(cv.updatedAt).toBeLessThanOrEqual(Date.now())
 })
+
+test("a job advert comes back with its CV", async () => {
+  const cv = { ...sampleCv("ledger"), advert: "Pastry chef wanted" }
+  const [restored] = await readBackup(makeBackup([cv]))
+  expect(restored.advert).toBe("Pastry chef wanted")
+})

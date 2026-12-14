@@ -58,6 +58,10 @@ const QUESTIONS = [
     a: "It points out what it is sure about, and quotes your own words back: a job that ends before it starts, a long gap, a line that says “responsible for” and not what you did, an ID number on the page. You get three notes at most at a time, and no score. Dismiss a note and it stays gone.",
   },
   {
+    q: "Can I check it against a job advert?",
+    a: "Yes. Paste the advert under Tips, and each line that asks for something your CV never mentions is listed with the words marked. It works by comparing words, for any job. You get no score, because only the employer knows how they choose.",
+  },
+  {
     q: "Does AI write any of it?",
     a: "No. There is no AI here. The notes come from fixed rules that run on your device, and nothing changes your words but you.",
   },

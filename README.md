@@ -17,6 +17,8 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 - `src/import`: reads an old CV. `pdf.ts` and `word.ts` turn a file into lines,
   `sort.ts` turns lines into parts. The sorting is guesswork, so the review page
   shows it beside the original and nothing is saved until the person says so.
+- `src/cv/advert.ts`: compares a pasted job advert with the CV, word by word. It
+  has no list of jobs or skills, only everyday words to ignore.
 - `src/cv/design.ts`: the six layouts. Each is a set of design choices, so a new
   one is a new entry here. Then run `npm run templates` to redraw the pictures.
 - `src/pdf`: draws any design as a PDF, in a worker

@@ -182,6 +182,7 @@ function readCv(value: unknown): Cv {
     sections: list(from.sections).map(readSection),
     design: readDesign(from.design),
     dismissed: list(from.dismissed ?? []).map(text),
+    advert: text(from.advert),
     // A date in the future would make every later edit look older, and go unsaved.
     updatedAt: between(from.updatedAt, 0, now, now),
   }

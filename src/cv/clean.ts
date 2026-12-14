@@ -1,3 +1,4 @@
+import { formatDates, itemHasContent, sectionHasContent } from "./model"
 import type { Cv } from "./model"
 
 /** Runs every piece of text inside `value` through `change`. */
@@ -26,3 +27,26 @@ export const cleanCv = (cv: Cv) =>
       )
       .replace(/[^\P{C}\n\t]|\p{Variation_Selector}/gu, "")
   )
+
+/** Everything a CV prints that somebody typed. */
+export function printedText(source: Cv) {
+  const { person, sections } = cleanCv(source)
+  return [
+    ...Object.values(person),
+    ...sections
+      .filter(sectionHasContent)
+      .flatMap((section) => [
+        section.title,
+        ...("items" in section
+          ? section.items
+              .filter(itemHasContent)
+              .flatMap((item) => [
+                ...Object.entries(item).flatMap(([key, value]) =>
+                  key !== "id" && typeof value === "string" ? value : []
+                ),
+                "from" in item ? formatDates(item) : "",
+              ])
+          : [section.body]),
+      ]),
+  ].join("\n")
+}

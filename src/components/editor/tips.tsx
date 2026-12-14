@@ -62,11 +62,13 @@ export function TipsPanel({
   more,
   isExample,
   onGo,
+  children,
 }: {
   /** How many are waiting behind the ones shown. */
   more: number
   isExample: boolean
   onGo: (place: Place) => void
+  children: React.ReactNode
 }) {
   const { tips, dismiss } = React.use(TipsContext)
   const heading = React.useRef<HTMLHeadingElement>(null)
@@ -131,8 +133,10 @@ export function TipsPanel({
         </p>
       )}
 
+      {children}
+
       <div className="mt-8 border-t border-line pt-5 text-sm">
-        <h3 className="font-medium">What gets checked</h3>
+        <h3 className="font-medium">What the tips look for</h3>
         <ul className="mt-2.5 flex flex-col gap-2 text-mist">
           {[
             "Dates that can't be right, and long gaps between jobs",

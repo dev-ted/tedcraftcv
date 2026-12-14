@@ -1,5 +1,4 @@
-import { cleanCv } from "@/cv/clean"
-import { formatDates, itemHasContent, sectionHasContent } from "@/cv/model"
+import { printedText } from "@/cv/clean"
 import type { Cv } from "@/cv/model"
 import { openPdf } from "./pdfjs"
 
@@ -23,29 +22,6 @@ export async function readText(blob: Blob) {
   } finally {
     void task.destroy()
   }
-}
-
-/** Everything a CV prints that somebody typed. */
-function printedText(source: Cv) {
-  const { person, sections } = cleanCv(source)
-  return [
-    ...Object.values(person),
-    ...sections
-      .filter(sectionHasContent)
-      .flatMap((section) => [
-        section.title,
-        ...("items" in section
-          ? section.items
-              .filter(itemHasContent)
-              .flatMap((item) => [
-                ...Object.entries(item).flatMap(([key, value]) =>
-                  key !== "id" && typeof value === "string" ? value : []
-                ),
-                "from" in item ? formatDates(item) : "",
-              ])
-          : [section.body]),
-      ]),
-  ].join("\n")
 }
 
 export type Reading = { text: string; missing: string[] }

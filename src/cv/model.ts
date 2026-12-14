@@ -63,6 +63,8 @@ export type Cv = {
   design: Design
   /** Tips somebody has turned away, by `tipKey`. */
   dismissed: string[]
+  /** The job advert this CV is for, as pasted. Never printed. */
+  advert: string
   updatedAt: number
 }
 
@@ -137,6 +139,7 @@ export function newCv(template: TemplateId = "ledger"): Cv {
     sections: PRESETS.slice(0, 4).map(newSection),
     design: designFor(template),
     dismissed: [],
+    advert: "",
     updatedAt: Date.now(),
   }
 }

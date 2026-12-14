@@ -44,6 +44,7 @@ async function run<T>(
 const upgrade = (cv: Cv): Cv => ({
   ...cv,
   dismissed: (cv as Partial<Cv>).dismissed ?? [],
+  advert: (cv as Partial<Cv>).advert ?? "",
   design: { ...designFor("ledger"), ...cv.design },
 })
 
@@ -70,7 +71,8 @@ export const listCvs = async () =>
 
 /** Saves a new CV, and clears out any that were opened but never typed in. */
 export async function createCv(template: TemplateId, person?: Partial<Person>) {
-  for (const cv of await listCvs()) if (!cvHasContent(cv)) await deleteCv(cv.id)
+  for (const cv of await listCvs())
+    if (!cvHasContent(cv) && !cv.advert) await deleteCv(cv.id)
   const cv = newCv(template)
   cv.person = { ...cv.person, ...person }
   await saveCv(cv)

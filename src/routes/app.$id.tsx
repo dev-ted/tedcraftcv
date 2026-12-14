@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { cn } from "cn"
+import { AdvertCheck } from "@/components/editor/advert-check"
 import { ContentPanel } from "@/components/editor/content-panel"
 import type { Open } from "@/components/editor/content-panel"
 import { DesignPanel } from "@/components/editor/design-panel"
@@ -366,7 +367,13 @@ function Editor({
                   more={all.length - tips.tips.length}
                   isExample={example !== undefined}
                   onGo={goTo}
-                />
+                >
+                  <AdvertCheck
+                    cv={cv}
+                    isExample={example !== undefined}
+                    update={update}
+                  />
+                </TipsPanel>
               ) : (
                 <ContentPanel
                   cv={cv}

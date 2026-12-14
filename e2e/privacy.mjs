@@ -92,6 +92,14 @@ try {
     .waitFor()
   await page.getByRole("radio", { name: "As people see it" }).click()
 
+  await page.getByRole("radio", { name: /^Tips/ }).click()
+  await page
+    .getByRole("textbox", { name: "Compare with a job advert" })
+    .fill("Requirements:\n- Pastry chef\n- HACCP certificate")
+  await page.getByRole("button", { name: "Compare", exact: true }).click()
+  await page.locator("mark", { hasText: "HACCP" }).waitFor()
+  await page.getByRole("radio", { name: "Write" }).click()
+
   const downloading = page.waitForEvent("download")
   await page.getByRole("button", { name: "Download", exact: true }).click()
   await page.getByRole("menuitem", { name: "PDF" }).click()

@@ -5,13 +5,15 @@ the person's own device and never sent anywhere. See [docs/plan.html](docs/plan.
 
 ```bash
 npm run dev            # http://localhost:3000
-npm test               # model and PDF text tests
+npm test               # the model, tips, backup, PDF and Word tests
 npm run test:privacy   # builds, then proves nothing can leave the site (needs Chrome)
 ```
 
 - `src/cv`: the CV model, storage and autosave
 - `src/cv/backup.ts`: the backup file. It rebuilds each CV from known fields, so
   a field added to the model must be added here too or a backup will lose it.
+- `src/cv/tips.ts`: the tips. Each is a rule that stays silent unless it is sure,
+  so a new one needs a test for what it must not flag as well as what it must.
 - `src/cv/design.ts`: the six layouts. Each is a set of design choices, so a new
   one is a new entry here. Then run `npm run templates` to redraw the pictures.
 - `src/pdf`: draws any design as a PDF, in a worker

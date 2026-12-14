@@ -189,6 +189,16 @@
 
 /* A line on the page that can be pressed to edit it. */
 @utility region {
+  /* An editor's pencil line in the margin, on the printed page's white. */
+  &[data-marked]::before {
+    content: "";
+    position: absolute;
+    inset-block: 2px;
+    left: -6px;
+    width: 3px;
+    border-radius: 2px;
+    background: #f25f5c;
+  }
   margin: -3px -6px;
   padding: 3px 6px;
   box-sizing: content-box;

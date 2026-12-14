@@ -181,6 +181,7 @@ function readCv(value: unknown): Cv {
     },
     sections: list(from.sections).map(readSection),
     design: readDesign(from.design),
+    dismissed: list(from.dismissed ?? []).map(text),
     // A date in the future would make every later edit look older, and go unsaved.
     updatedAt: between(from.updatedAt, 0, now, now),
   }
@@ -207,10 +208,10 @@ export async function readBackup(file: File): Promise<Cv[]> {
   return list(backup.cvs).map(readCv)
 }
 
-/** What a CV says and how it looks, leaving out ids and when it was edited. */
+/** What a CV says and how it looks, leaving out ids, edit times and hidden tips. */
 const essence = (cv: Cv) =>
   JSON.stringify(readCv(cv), (key, value: unknown) =>
-    key === "id" || key === "updatedAt" ? undefined : value
+    ["id", "updatedAt", "dismissed"].includes(key) ? undefined : value
   )
 
 /**

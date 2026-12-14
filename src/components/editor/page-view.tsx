@@ -24,10 +24,13 @@ function describe(field: string, cv: Cv) {
 export function PageView({
   pdf,
   cv,
+  marked,
   onEdit,
 }: {
   pdf?: RenderedPdf
   cv: Cv
+  /** Parts with a tip, marked in the margin. */
+  marked: Set<string>
   onEdit: (field: string) => void
 }) {
   const container = React.useRef<HTMLDivElement>(null)
@@ -99,9 +102,10 @@ export function PageView({
                 <button
                   key={region.field}
                   type="button"
-                  aria-label={describe(region.field, cv)}
+                  aria-label={`${describe(region.field, cv)}${marked.has(region.field) ? ", has a tip" : ""}`}
+                  data-marked={marked.has(region.field) || undefined}
                   onClick={() => onEdit(region.field)}
-                  className="absolute region"
+                  className="region absolute"
                   style={{
                     left: `${region.x * 100}%`,
                     top: `${region.y * 100}%`,

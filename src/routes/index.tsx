@@ -46,8 +46,12 @@ const QUESTIONS = [
     a: "Anyone who uses the same browser can open what you wrote. On a shared computer, download your CV, delete it from Your CVs, and remove any files you downloaded before you go.",
   },
   {
+    q: "Will it tell me what to fix?",
+    a: "It points out what it is sure about, and quotes your own words back: a job that ends before it starts, a long gap, a line that says “responsible for” and not what you did, an ID number on the page. You get three notes at most at a time, and no score. Dismiss a note and it stays gone.",
+  },
+  {
     q: "Does AI write any of it?",
-    a: "No. There is no AI here reading or rewriting your CV. What you type is what prints.",
+    a: "No. There is no AI here. The notes come from fixed rules that run on your device, and nothing changes your words but you.",
   },
 ]
 

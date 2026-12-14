@@ -40,9 +40,10 @@ async function run<T>(
   })
 }
 
-/** Gives a CV saved by an older version the design choices it lacks. */
+/** Gives a CV saved by an older version what it lacks. */
 const upgrade = (cv: Cv): Cv => ({
   ...cv,
+  dismissed: (cv as Partial<Cv>).dismissed ?? [],
   design: { ...designFor("ledger"), ...cv.design },
 })
 

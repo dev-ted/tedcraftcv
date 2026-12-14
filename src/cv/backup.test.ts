@@ -20,6 +20,13 @@ test("every CV comes back word for word", async () => {
   expect(back[0].person).toEqual(all[0].person)
 })
 
+test("hidden tips stay hidden, and don't make a CV count as different", async () => {
+  const cv = { ...all[0], dismissed: ["street: 1 Long Street"] }
+  const back = await readBackup(makeBackup([cv]))
+  expect(back[0].dismissed).toEqual(cv.dismissed)
+  expect(newToDevice(back, [all[0]])).toEqual([])
+})
+
 test("a CV edited since the backup is kept, and the old one comes in beside it", async () => {
   const back = await readBackup(makeBackup([all[0]]))
   const edited = { ...all[0], person: { ...all[0].person, phone: "new" } }

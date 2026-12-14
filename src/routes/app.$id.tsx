@@ -7,6 +7,7 @@ import {
   FilePenLineIcon,
   FileTextIcon,
   PaletteIcon,
+  MessageSquareTextIcon,
   PencilLineIcon,
   Share2Icon,
 } from "lucide-react"
@@ -15,6 +16,8 @@ import { cn } from "cn"
 import { ContentPanel } from "@/components/editor/content-panel"
 import type { Open } from "@/components/editor/content-panel"
 import { DesignPanel } from "@/components/editor/design-panel"
+import { TipsContext, TipsPanel } from "@/components/editor/tips"
+import { useTips } from "@/components/editor/use-tips"
 import { PageView } from "@/components/editor/page-view"
 import { Mark } from "@/components/logo"
 import { TabBar, tabClass } from "@/components/tab-bar"
@@ -26,6 +29,7 @@ import { WORD_FONTS } from "@/cv/design"
 import { cvHasContent, fileName, sectionHasContent } from "@/cv/model"
 import type { Cv } from "@/cv/model"
 import { sampleCv } from "@/cv/samples"
+import { MOST_AT_ONCE, tipKey } from "@/cv/tips"
 import { useCv } from "@/cv/use-cv"
 import type { UpdateCv } from "@/cv/use-cv"
 import { saveFile } from "@/lib/save-file"
@@ -171,6 +175,7 @@ const canShareFiles = () =>
 const VIEWS = [
   { value: "content", label: "Write", Icon: PencilLineIcon },
   { value: "design", label: "Design", Icon: PaletteIcon },
+  { value: "tips", label: "Tips", Icon: MessageSquareTextIcon },
   { value: "page", label: "Page", Icon: FileTextIcon },
 ] as const
 type View = (typeof VIEWS)[number]["value"]
@@ -196,12 +201,34 @@ function Editor({
   const isEmpty = !cvHasContent(cv)
   const example = useExample(cv)
   const shown = example ?? cv
-  const { pdf, failed } = usePdf(shown, isWide || view !== "content")
+  const { pdf, failed } = usePdf(
+    shown,
+    isWide || view === "design" || view === "page"
+  )
   const { output, download, share } = useOutput(cv)
   const cannotExport = isEmpty || output === "working"
 
-  const edit = (field: string) => {
-    const target = locate(cv, field, example)
+  const all = useTips(
+    cv,
+    view === "content" ? (open.item ?? open.panel) : undefined
+  )
+  const tips = React.useMemo(
+    () => ({
+      tips: all.slice(0, MOST_AT_ONCE),
+      dismiss: (tip: (typeof all)[number]) =>
+        update(
+          (current) => ({
+            ...current,
+            dismissed: [...current.dismissed, tipKey(tip)],
+          }),
+          "Tip hidden"
+        ),
+    }),
+    [all, update]
+  )
+  const marked = new Set(example ? [] : tips.tips.map((tip) => tip.region))
+
+  const goTo = (target: { open: Open; elementId: string }) => {
     // Phones only raise the keyboard if focus moves inside the tap itself.
     flushSync(() => {
       setView("content")
@@ -212,168 +239,197 @@ function Editor({
     element?.scrollIntoView({ block: isWide ? "center" : "start" })
   }
 
+  // What the panel beside the page shows. Phones give the page its own view.
+  const panel = view === "page" ? "content" : view
+
   return (
-    <div className="flex h-dvh flex-col overflow-hidden">
-      <header className="z-20 shrink-0 border-b border-line bg-paper pt-[env(safe-area-inset-top)]">
-        <div className="flex h-14 items-center gap-2 pr-3 pl-1.5 sm:pr-4 sm:pl-3">
-          <Hint label="Your CVs">
-            <Link
-              to="/app"
-              aria-label="Your CVs"
-              className={buttonVariants({
-                variant: "ghost",
-                className: "gap-0.5 pr-2.5 pl-1.5",
-              })}
-            >
-              <ChevronLeftIcon aria-hidden className="size-5" />
-              <Mark className="max-[359px]:hidden" />
-            </Link>
-          </Hint>
-          <div className="min-w-0 flex-1 leading-tight">
-            <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
-              {cv.person.fullName.trim() || "New CV"}
-            </h1>
-            <SaveStatus saving={saving} retry={retry} />
-          </div>
-          {shareable && (
-            <Hint label="Share PDF">
-              <Button
-                size="icon"
-                variant="ghost"
-                aria-label="Share PDF"
-                focusableWhenDisabled
-                disabled={cannotExport}
-                onClick={share}
+    <TipsContext value={tips}>
+      <div className="flex h-dvh flex-col overflow-hidden">
+        <header className="z-20 shrink-0 border-b border-line bg-paper pt-[env(safe-area-inset-top)]">
+          <div className="flex h-14 items-center gap-2 pr-3 pl-1.5 sm:pr-4 sm:pl-3">
+            <Hint label="Your CVs">
+              <Link
+                to="/app"
+                aria-label="Your CVs"
+                className={buttonVariants({
+                  variant: "ghost",
+                  className: "gap-0.5 pr-2.5 pl-1.5",
+                })}
               >
-                <Share2Icon />
-              </Button>
+                <ChevronLeftIcon aria-hidden className="size-5" />
+                <Mark className="max-[359px]:hidden" />
+              </Link>
             </Hint>
-          )}
-          <Menu>
-            <MenuTrigger
-              disabled={cannotExport}
-              render={<Button focusableWhenDisabled />}
-            >
-              <DownloadIcon aria-hidden />
-              Download
-            </MenuTrigger>
-            <MenuContent align="end" className="w-72">
-              <FileChoice
-                name="PDF"
-                about="To send. Looks exactly like your page."
-                Icon={FileTextIcon}
-                onClick={() => download("pdf")}
-              />
-              <FileChoice
-                name="Word"
-                about={`To edit. One column, in ${WORD_FONTS[cv.design.font]}.`}
-                Icon={FilePenLineIcon}
-                onClick={() => download("docx")}
-              />
-            </MenuContent>
-          </Menu>
-        </div>
-      </header>
-
-      <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(400px,460px)_1fr]">
-        <main
-          // Each panel opens at its top.
-          key={view === "design" ? "design" : "content"}
-          className={cn(
-            "relative min-h-0 flex-1 scroll-py-24 overflow-y-auto overscroll-contain bg-paper lg:border-r lg:border-line",
-            "max-lg:pb-[calc(env(safe-area-inset-bottom)+100px)]"
-          )}
-          hidden={!isWide && view === "page"}
-        >
-          <div className="sticky top-0 z-10 bg-paper/90 px-4 pt-4 pb-3 backdrop-blur-md max-lg:hidden">
-            <Segmented
-              label="What to change"
-              value={view === "design" ? "design" : "content"}
-              onChange={setView}
-              options={VIEWS.slice(0, 2).map(({ value, label, Icon }) => ({
-                value,
-                label: (
-                  <>
-                    <Icon aria-hidden className="size-4" />
-                    {label}
-                  </>
-                ),
-              }))}
-            />
-          </div>
-          <div className="px-4 pt-4 pb-8 lg:pt-1">
-            {view === "design" ? (
-              <DesignPanel design={cv.design} update={update} />
-            ) : (
-              <ContentPanel
-                cv={cv}
-                update={update}
-                open={open}
-                onOpen={setOpen}
-              />
-            )}
-          </div>
-        </main>
-
-        <div
-          className={cn(
-            "relative min-h-0 overflow-y-auto overscroll-contain bg-canvas max-lg:order-first",
-            view === "design"
-              ? "max-lg:h-[42%] max-lg:shrink-0 max-lg:border-b max-lg:border-line"
-              : "max-lg:flex-1 max-lg:pb-[calc(env(safe-area-inset-bottom)+92px)]"
-          )}
-          hidden={!isWide && view === "content"}
-        >
-          <div className="mx-auto w-full max-w-[860px] px-4 py-5 sm:px-10 sm:py-8">
-            <Notices
-              failed={failed}
-              outputFailed={output === "failed"}
-              unprintable={pdf?.unprintable ?? []}
-            />
-            {example && (
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
-                <p className="text-mist">
-                  {isEmpty
-                    ? "This is an example. Write your own and it goes."
-                    : "The rest is an example. Only what you write is in your download."}
-                </p>
+            <div className="min-w-0 flex-1 leading-tight">
+              <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
+                {cv.person.fullName.trim() || "New CV"}
+              </h1>
+              <SaveStatus saving={saving} retry={retry} />
+            </div>
+            {shareable && (
+              <Hint label="Share PDF">
                 <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    const { person, sections } = example
-                    update(
-                      (current) => ({ ...current, person, sections }),
-                      "Example copied into your CV"
-                    )
-                  }}
+                  size="icon"
+                  variant="ghost"
+                  aria-label="Share PDF"
+                  focusableWhenDisabled
+                  disabled={cannotExport}
+                  onClick={share}
                 >
-                  Edit this example
+                  <Share2Icon />
                 </Button>
-              </div>
+              </Hint>
             )}
-            <PageView pdf={pdf} cv={shown} onEdit={edit} />
+            <Menu>
+              <MenuTrigger
+                disabled={cannotExport}
+                render={<Button focusableWhenDisabled />}
+              >
+                <DownloadIcon aria-hidden />
+                Download
+              </MenuTrigger>
+              <MenuContent align="end" className="w-72">
+                <FileChoice
+                  name="PDF"
+                  about="To send. Looks exactly like your page."
+                  Icon={FileTextIcon}
+                  onClick={() => download("pdf")}
+                />
+                <FileChoice
+                  name="Word"
+                  about={`To edit. One column, in ${WORD_FONTS[cv.design.font]}.`}
+                  Icon={FilePenLineIcon}
+                  onClick={() => download("docx")}
+                />
+              </MenuContent>
+            </Menu>
+          </div>
+        </header>
+
+        <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(400px,460px)_1fr]">
+          <main
+            // Each panel opens at its top.
+            key={panel}
+            className={cn(
+              "relative min-h-0 flex-1 scroll-py-24 overflow-y-auto overscroll-contain bg-paper lg:border-r lg:border-line",
+              "max-lg:pb-[calc(env(safe-area-inset-bottom)+100px)]"
+            )}
+            hidden={!isWide && view === "page"}
+          >
+            <div className="sticky top-0 z-10 bg-paper/90 px-4 pt-4 pb-3 backdrop-blur-md max-lg:hidden">
+              <Segmented
+                label="What to change"
+                value={panel}
+                onChange={setView}
+                options={VIEWS.slice(0, 3).map(({ value, label, Icon }) => ({
+                  value,
+                  label: (
+                    <>
+                      <Icon aria-hidden className="size-4" />
+                      {label}
+                      {value === "tips" && <TipCount tips={tips.tips.length} />}
+                    </>
+                  ),
+                }))}
+              />
+            </div>
+            <div className="px-4 pt-4 pb-8 lg:pt-1">
+              {view === "design" ? (
+                <DesignPanel design={cv.design} update={update} />
+              ) : view === "tips" ? (
+                <TipsPanel
+                  more={all.length - tips.tips.length}
+                  isExample={example !== undefined}
+                  onGo={goTo}
+                />
+              ) : (
+                <ContentPanel
+                  cv={cv}
+                  update={update}
+                  open={open}
+                  onOpen={setOpen}
+                />
+              )}
+            </div>
+          </main>
+
+          <div
+            className={cn(
+              "relative min-h-0 overflow-y-auto overscroll-contain bg-canvas max-lg:order-first",
+              view === "design"
+                ? "max-lg:h-[42%] max-lg:shrink-0 max-lg:border-b max-lg:border-line"
+                : "max-lg:flex-1 max-lg:pb-[calc(env(safe-area-inset-bottom)+92px)]"
+            )}
+            hidden={!isWide && (view === "content" || view === "tips")}
+          >
+            <div className="mx-auto w-full max-w-[860px] px-4 py-5 sm:px-10 sm:py-8">
+              <Notices
+                failed={failed}
+                outputFailed={output === "failed"}
+                unprintable={pdf?.unprintable ?? []}
+              />
+              {example && (
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+                  <p className="text-mist">
+                    {isEmpty
+                      ? "This is an example. Write your own and it goes."
+                      : "The rest is an example. Only what you write is in your download."}
+                  </p>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const { person, sections } = example
+                      update(
+                        (current) => ({ ...current, person, sections }),
+                        "Example copied into your CV"
+                      )
+                    }}
+                  >
+                    Edit this example
+                  </Button>
+                </div>
+              )}
+              <PageView
+                pdf={pdf}
+                cv={shown}
+                marked={marked}
+                onEdit={(field) => goTo(locate(cv, field, example))}
+              />
+            </div>
           </div>
         </div>
+
+        <TabBar label="CV">
+          {VIEWS.map(({ value, label, Icon }) => (
+            <button
+              key={value}
+              type="button"
+              aria-current={view === value ? "page" : undefined}
+              onClick={() => setView(value)}
+              className={tabClass}
+            >
+              <Icon aria-hidden />
+              <span className="flex items-center gap-1">
+                {label}
+                {value === "tips" && <TipCount tips={tips.tips.length} />}
+              </span>
+            </button>
+          ))}
+        </TabBar>
+
+        {undo && <UndoToast key={cv.updatedAt} undo={undo} update={update} />}
       </div>
+    </TipsContext>
+  )
+}
 
-      <TabBar label="CV">
-        {VIEWS.map(({ value, label, Icon }) => (
-          <button
-            key={value}
-            type="button"
-            aria-current={view === value ? "page" : undefined}
-            onClick={() => setView(value)}
-            className={tabClass}
-          >
-            <Icon aria-hidden />
-            {label}
-          </button>
-        ))}
-      </TabBar>
-
-      {undo && <UndoToast key={cv.updatedAt} undo={undo} update={update} />}
-    </div>
+function TipCount({ tips }: { tips: number }) {
+  if (!tips) return null
+  return (
+    <span className="grid h-4 min-w-4 place-items-center rounded-full bg-coral px-1 text-[11px] leading-none font-semibold text-[#171717] tabular-nums">
+      {tips}
+    </span>
   )
 }
 

@@ -75,6 +75,10 @@ try {
     "Nobuhle Dlamini"
   )
 
+  await page.getByRole("radio", { name: /^Tips/ }).click()
+  await page.getByRole("button", { name: /^No phone or email/ }).click()
+  await page.getByRole("textbox", { name: "Phone" }).waitFor()
+
   // The landing page says an open CV can be written and downloaded offline.
   await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
   await context.setOffline(true)

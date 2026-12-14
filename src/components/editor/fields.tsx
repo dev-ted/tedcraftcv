@@ -2,6 +2,7 @@ import type * as React from "react"
 import { cn } from "cn"
 import { MONTHS } from "@/cv/model"
 import type { Moment } from "@/cv/model"
+import { FieldTip, useFieldTip } from "./tips"
 
 type Props<T> = {
   id: string
@@ -18,6 +19,7 @@ export function TextField({
   onChange,
   ...input
 }: Props<React.ComponentProps<"input">>) {
+  const tip = useFieldTip(id)
   return (
     <div>
       <label htmlFor={id} className={labelClass}>
@@ -26,9 +28,11 @@ export function TextField({
       <input
         id={id}
         className="field"
+        aria-describedby={tip && `${id}-tip`}
         onChange={(event) => onChange(event.target.value)}
         {...input}
       />
+      <FieldTip id={id} tip={tip} />
     </div>
   )
 }
@@ -40,6 +44,7 @@ export function TextAreaField({
   onChange,
   ...textarea
 }: Props<React.ComponentProps<"textarea">> & { hint?: string }) {
+  const tip = useFieldTip(id)
   return (
     <div>
       <label htmlFor={id} className={labelClass}>
@@ -47,7 +52,9 @@ export function TextAreaField({
       </label>
       <textarea
         id={id}
-        aria-describedby={hint && `${id}-hint`}
+        aria-describedby={
+          cn(hint && `${id}-hint`, tip && `${id}-tip`) || undefined
+        }
         className="field-sizing-content field min-h-28 resize-none leading-relaxed"
         onChange={(event) => onChange(event.target.value)}
         {...textarea}
@@ -57,6 +64,7 @@ export function TextAreaField({
           {hint}
         </p>
       )}
+      <FieldTip id={id} tip={tip} />
     </div>
   )
 }
@@ -72,12 +80,15 @@ export function MomentField({
   value: Moment
   onChange: (value: Moment) => void
 }) {
+  const monthTip = useFieldTip(`${id}-month`)
+  const yearTip = useFieldTip(`${id}-year`)
   return (
     <fieldset>
       <legend className={labelClass}>{label}</legend>
       <div className="grid grid-cols-2 gap-2">
         <select
           id={`${id}-month`}
+          aria-describedby={monthTip && `${id}-month-tip`}
           aria-label={`${label}, month`}
           className={cn("field", !value.month && "text-mist")}
           value={value.month}
@@ -92,6 +103,7 @@ export function MomentField({
         </select>
         <input
           id={`${id}-year`}
+          aria-describedby={yearTip && `${id}-year-tip`}
           aria-label={`${label}, year`}
           className="field tabular-nums"
           inputMode="numeric"
@@ -103,6 +115,8 @@ export function MomentField({
           }
         />
       </div>
+      <FieldTip id={`${id}-month`} tip={monthTip} />
+      <FieldTip id={`${id}-year`} tip={yearTip} />
     </fieldset>
   )
 }

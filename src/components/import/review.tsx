@@ -122,7 +122,7 @@ export function Review({
         {use}
         <p role={failed ? "alert" : undefined} className="text-mist">
           {failed
-            ? "This browser won't let us save it. Its storage may be blocked or full."
+            ? "This browser won't let us save it. It may be full, or a private window."
             : left
               ? `${left === 1 ? "1 line is" : `${left} lines are`} marked to be left out.`
               : "Every line has a place."}

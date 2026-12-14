@@ -29,9 +29,9 @@ function StorageBlocked() {
           This browser won't let us save
         </h1>
         <p className="mt-2 text-mist">
-          Your CVs are kept in the browser's own storage, and it is blocked or
-          full. Leave private browsing, or allow site data for this site, then
-          reload.
+          Your CVs are kept here in your browser, but it's full or won't allow
+          it. If this is a private window, open this page in a normal one and
+          try again.
         </p>
         <Button className="mt-6" variant="secondary" onClick={startShared}>
           Write without saving

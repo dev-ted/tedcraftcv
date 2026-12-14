@@ -43,8 +43,8 @@ export function PressDemo() {
   })
 
   return (
-    <div className="grid overflow-hidden rounded-[28px] border border-line lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="flex flex-col gap-4 bg-surface p-5 sm:p-8">
+    <div className="grid items-center lg:grid-cols-12">
+      <div className="z-10 flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-5 shadow-float max-lg:order-2 max-lg:mx-3 max-lg:-mt-8 sm:p-7 lg:col-span-5 lg:col-start-1 lg:row-start-1">
         <div>
           <label
             htmlFor="demo-title"
@@ -76,8 +76,8 @@ export function PressDemo() {
           />
         </div>
       </div>
-      <div className="flex items-end overflow-hidden border-line bg-canvas px-5 pt-8 max-lg:border-t sm:px-12 sm:pt-12 lg:border-l">
-        <div className="min-h-[300px] w-full rounded-t-[4px] px-7 pt-8 pb-10 text-[#171717] sheet sm:px-10 sm:pt-10">
+      <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1">
+        <div className="min-h-[300px] w-full rounded-[4px] px-6 pt-8 pb-16 text-[#171717] sheet sm:px-12 sm:pt-12 lg:min-h-[480px] lg:pt-16 lg:pl-40">
           <p className="border-b border-[#0f766e] pb-1 text-lg font-semibold text-[#0f766e]">
             Work
           </p>

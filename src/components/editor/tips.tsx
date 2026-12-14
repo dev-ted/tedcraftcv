@@ -154,8 +154,8 @@ export function TipsPanel({
           ))}
         </ul>
         <p className="mt-4 text-mist">
-          These are fixed rules, not AI. They run on your device and know
-          English best.
+          No AI here, just a list of things worth checking. It works best in
+          English.
         </p>
       </div>
     </section>

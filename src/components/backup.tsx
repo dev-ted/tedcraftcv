@@ -83,7 +83,7 @@ export function BackupButtons({
               text:
                 error instanceof BackupError
                   ? error.message
-                  : "The backup couldn't be saved here. This browser's storage may be full. Nothing was changed.",
+                  : "We couldn't put the backup here. This browser may be full. Nothing was changed.",
             })
           }
           // So that choosing the same file again still counts as a change.

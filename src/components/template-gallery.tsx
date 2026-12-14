@@ -1,35 +1,18 @@
-import * as React from "react"
-import { useNavigate } from "@tanstack/react-router"
 import { cn } from "cn"
 import { TEMPLATES, TEMPLATE_IDS } from "@/cv/design"
 import type { TemplateId } from "@/cv/design"
-import { createCv } from "@/cv/store"
+import { useStart } from "@/lib/use-start"
 
 export const templateImage = (id: TemplateId, size: "" | "-small" = "") =>
   `/templates/${id}${size}.webp`
 
 /** The layouts as real pages. Pressing one starts a CV with it. */
 export function TemplateGallery({ className }: { className?: string }) {
-  const navigate = useNavigate()
-  const [failed, setFailed] = React.useState(false)
-
-  const start = async (template: TemplateId) => {
-    try {
-      const { id } = await createCv(template)
-      await navigate({ to: "/app/$id", params: { id } })
-    } catch {
-      setFailed(true)
-    }
-  }
+  const { start, problem } = useStart()
 
   return (
     <>
-      {failed && (
-        <p role="alert" className="mb-6 text-danger">
-          This browser won't let us save a CV. Leave private browsing, or allow
-          site data for this site, and try again.
-        </p>
-      )}
+      {problem && <div className="mb-6">{problem}</div>}
       <ul
         className={cn(
           "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-10 md:grid-cols-3",

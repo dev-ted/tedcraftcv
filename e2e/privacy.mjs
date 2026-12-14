@@ -88,9 +88,9 @@ try {
   await page.getByLabel("Town or city").fill("Howick")
 
   // Reading the finished PDF back happens here too, offline like the rest.
-  await page.getByRole("radio", { name: "As software reads it" }).click()
+  await page.getByRole("radio", { name: "As a computer reads it" }).click()
   await page
-    .getByRole("region", { name: "As software reads it" })
+    .getByRole("region", { name: "As a computer reads it" })
     .getByText(/Every word came through[^]*Howick/)
     .waitFor()
   await page.getByRole("radio", { name: "As people see it" }).click()

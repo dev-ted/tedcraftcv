@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      { title: "Free CV builder, no account, no upload | tedcraftcv" },
+      { title: "Write your CV for free, no account | tedcraftcv" },
       {
         name: "description",
         content:
@@ -29,7 +29,7 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "A free CV builder with no account. What you write never leaves your device.",
+          "Write your CV for free, with no account. It stays on your phone or computer.",
       },
       { name: "apple-mobile-web-app-title", content: "tedcraftcv" },
       { name: "format-detection", content: "telephone=no" },

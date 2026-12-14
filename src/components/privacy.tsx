@@ -209,7 +209,7 @@ const WORDS: Record<
   set: {
     title: "Set a passcode",
     about:
-      "Your CVs are scrambled on this device and only the passcode opens them. If you forget it, nobody can get them back, and that includes us. Keep a backup somewhere private.",
+      "Only the passcode opens your CVs here. If you forget it, nobody can get them back, and that includes us. Keep a backup somewhere private.",
     action: "Set passcode",
     done: "Passcode set. You'll be asked for it each time you open this page, and after 15 minutes away.",
   },

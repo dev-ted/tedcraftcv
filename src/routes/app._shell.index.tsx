@@ -126,7 +126,7 @@ function CvList() {
           <p className="mt-1 max-w-[56ch] text-mist sm:text-lg">
             {isShared()
               ? "Nothing here is saved. Download what you need before you finish."
-              : "Kept in this browser only. Clearing its data deletes them, so keep a backup."}
+              : "They're only here, in this browser. Clear it and they're gone, so keep a backup."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

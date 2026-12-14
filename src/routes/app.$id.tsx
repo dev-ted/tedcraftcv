@@ -202,7 +202,7 @@ type View = (typeof VIEWS)[number]["value"]
 type Reader = "people" | "software"
 const READERS: { value: Reader; label: string }[] = [
   { value: "people", label: "As people see it" },
-  { value: "software", label: "As software reads it" },
+  { value: "software", label: "As a computer reads it" },
 ]
 
 function Editor({
@@ -580,7 +580,7 @@ function SaveStatus({
   if (saving === "failed")
     return (
       <p role="alert" className="text-xs text-danger">
-        Not saved: this browser's storage is blocked or full.{" "}
+        Not saved. This browser is full, or won't let us save.{" "}
         <button type="button" onClick={retry} className="underline">
           Try again
         </button>
@@ -619,7 +619,7 @@ function Notices({
     unprintable.length > 0 &&
       `No font here can print ${unprintable.slice(0, 8).join(" ")}, so ${unprintable.length === 1 ? "it is" : "they are"} left out of the PDF.`,
     unread.length > 0 &&
-      `Software can't read ${unread.slice(0, 5).join(", ")}${unread.length > 5 ? ` and ${unread.length - 5} more words` : ""} in this PDF. “As software reads it” shows what it gets.`,
+      `A computer can't read ${unread.slice(0, 5).join(", ")}${unread.length > 5 ? ` and ${unread.length - 5} more words` : ""} in this PDF. “As a computer reads it” shows what it gets.`,
   ].filter((notice) => typeof notice === "string")
   if (!notices.length) return null
   return (

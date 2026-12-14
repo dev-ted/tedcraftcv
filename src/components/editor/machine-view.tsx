@@ -7,10 +7,10 @@ export function MachineView({ reading }: { reading?: Reading }) {
   const { text = "", missing = [] } = reading ?? {}
   const Icon = missing.length ? TriangleAlertIcon : CheckIcon
   return (
-    <section aria-label="As software reads it" aria-busy={!reading}>
+    <section aria-label="As a computer reads it" aria-busy={!reading}>
       <p className="leading-relaxed text-mist">
-        Many job sites never see your layout. Their software opens your PDF and
-        takes only the words. This is your finished PDF, read back that way.
+        Many job sites only take the words from your PDF, not the design. This
+        is what they'd get from yours.
       </p>
       {reading && (
         <div className="mt-4 flex gap-2.5">

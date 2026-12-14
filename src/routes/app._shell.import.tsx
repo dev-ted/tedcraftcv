@@ -44,8 +44,8 @@ function Import() {
       <>
         <h1 className={title}>Bring in a CV you have</h1>
         <p className="mt-1 max-w-[60ch] text-mist sm:text-lg">
-          It is read here on your device and never uploaded. You check what we
-          found before it becomes a new CV.
+          It stays on your phone or computer. You check what we found before it
+          becomes a new CV.
         </p>
         <Choose
           isReading={status === "reading"}

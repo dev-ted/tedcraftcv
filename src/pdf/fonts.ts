@@ -3,13 +3,15 @@ import type { FontId } from "@/cv/design"
 
 // Chosen by testing which fonts survive strict text extractors with their words intact.
 const files = import.meta.glob<string>(
-  "/node_modules/@fontsource/{carlito,charis-sil,fira-sans,inter,lexend,noto-sans}/files/*-{latin,latin-ext,greek,cyrillic}-{400,700}-normal.woff",
+  "/node_modules/@fontsource/{carlito,charis-sil,fira-sans,inter,lexend,noto-sans}/files/*-{latin,latin-ext,vietnamese,greek,cyrillic}-{400,700}-normal.woff",
   { eager: true, query: "?url", import: "default" }
 )
 
 const SUBSETS = {
   latin: undefined,
   "latin-ext": undefined,
+  // Also holds the dotted letters of Yoruba and Igbo names.
+  vietnamese: undefined,
   greek: /\p{Script=Greek}/u,
   cyrillic: /\p{Script=Cyrillic}/u,
 }

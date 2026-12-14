@@ -233,7 +233,7 @@ test("pale accent colours are darkened until they can be read", () => {
   expect(readable("#0f766e")).toBe("#0f766e")
 })
 
-// Squeezed spaces make strict extractors join words: see scripts/patch-textkit.mjs.
+// Squeezed spaces make strict extractors join words: see scripts/patch-react-pdf.mjs.
 test("spaces keep their full width", async () => {
   const cv = newCv()
   const [profile] = cv.sections

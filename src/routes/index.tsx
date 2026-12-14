@@ -34,6 +34,10 @@ const QUESTIONS = [
     a: "No. Choose your PDF or Word file, or paste the words. It is read on your device and sorted into parts, and you check each part beside your old words before it becomes a new CV. Anything we couldn't place is shown to you. Photos stay behind, and a scan has no words we can read.",
   },
   {
+    q: "Will a job site's software be able to read it?",
+    a: "You can check. Above your page, choose “As software reads it”. Your finished PDF is opened and read back as plain words, in the order software gets them, and any word that didn't come through is named. No two job sites work alike, so nobody can promise you all of them.",
+  },
+  {
     q: "Can I get it as a Word file?",
     a: "Yes. Press Download and choose PDF or Word. The PDF looks exactly like your page. The Word file has the same words in one plain column, because that is what stays tidy when you or a recruiter edits it.",
   },

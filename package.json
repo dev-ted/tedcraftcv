@@ -14,7 +14,7 @@
     "test": "vitest run",
     "test:privacy": "vite build && node e2e/privacy.mjs",
     "templates": "node scripts/templates.mjs",
-    "postinstall": "node scripts/patch-textkit.mjs"
+    "postinstall": "node scripts/patch-react-pdf.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

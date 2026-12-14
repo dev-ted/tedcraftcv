@@ -18,6 +18,7 @@ import type { Open } from "@/components/editor/content-panel"
 import { DesignPanel } from "@/components/editor/design-panel"
 import { TipsContext, TipsPanel } from "@/components/editor/tips"
 import { useTips } from "@/components/editor/use-tips"
+import { MachineView } from "@/components/editor/machine-view"
 import { PageView } from "@/components/editor/page-view"
 import { Mark } from "@/components/logo"
 import { TabBar, tabClass } from "@/components/tab-bar"
@@ -34,7 +35,8 @@ import { useCv } from "@/cv/use-cv"
 import type { UpdateCv } from "@/cv/use-cv"
 import { saveFile } from "@/lib/save-file"
 import { useMediaQuery } from "@/lib/use-media-query"
-import { renderInWorker, usePdf } from "@/pdf/client"
+import { renderInWorker, usePdf, useReading } from "@/pdf/client"
+import { readBack } from "@/pdf/reading"
 
 export const Route = createFileRoute("/app/$id")({
   head: () => ({ meta: [{ title: "Edit CV | tedcraftcv" }] }),
@@ -140,7 +142,8 @@ async function makeFile(cv: Cv, type: "pdf" | "docx") {
   return new File([blob], fileName(cv, type), { type: blob.type })
 }
 
-function useOutput(cv: Cv) {
+/** `onTrouble` is called when the file failed or has words software can't read. */
+function useOutput(cv: Cv, onTrouble: () => void) {
   const [output, setOutput] = React.useState<Output>("idle")
   // Fetched ahead of time so a Word file can still be made offline.
   React.useEffect(() => void loadWord().catch(() => {}), [])
@@ -151,12 +154,20 @@ function useOutput(cv: Cv) {
   ) => {
     setOutput("working")
     try {
-      await use(await makeFile(cv, type))
+      const file = await makeFile(cv, type)
+      await use(file)
       setOutput("idle")
+      // The file is already made, so failing to check it changes nothing.
+      if (type === "pdf")
+        void readBack(cv, file).then(
+          ({ missing }) => missing.length && onTrouble(),
+          () => {}
+        )
     } catch (error) {
       // Closing the share sheet isn't a failure.
       const cancelled = error instanceof Error && error.name === "AbortError"
       setOutput(cancelled ? "idle" : "failed")
+      if (!cancelled) onTrouble()
     }
   }
   return {
@@ -180,6 +191,12 @@ const VIEWS = [
 ] as const
 type View = (typeof VIEWS)[number]["value"]
 
+type Reader = "people" | "software"
+const READERS: { value: Reader; label: string }[] = [
+  { value: "people", label: "As people see it" },
+  { value: "software", label: "As software reads it" },
+]
+
 function Editor({
   cv,
   undo,
@@ -201,11 +218,19 @@ function Editor({
   const isEmpty = !cvHasContent(cv)
   const example = useExample(cv)
   const shown = example ?? cv
-  const { pdf, failed } = usePdf(
+  const { pdf, source, failed } = usePdf(
     shown,
     isWide || view === "design" || view === "page"
   )
-  const { output, download, share } = useOutput(cv)
+  const reading = useReading(pdf, source)
+  // On phones the Design view shows a strip of the page, with no room for more.
+  const canSwitchReader = isWide || view !== "design"
+  const [reader, setReader] = React.useState<Reader>("people")
+  // Phones show notices on the page, so that's where they're taken.
+  const { output, download, share } = useOutput(
+    cv,
+    () => !isWide && setView("page")
+  )
   const cannotExport = isEmpty || output === "working"
 
   const all = useTips(
@@ -363,10 +388,20 @@ function Editor({
             hidden={!isWide && (view === "content" || view === "tips")}
           >
             <div className="mx-auto w-full max-w-[860px] px-4 py-5 sm:px-10 sm:py-8">
+              {canSwitchReader && (
+                <Segmented
+                  label="Show the page"
+                  value={reader}
+                  onChange={setReader}
+                  options={READERS}
+                  className="mx-auto mb-5 max-w-sm bg-ink/7"
+                />
+              )}
               <Notices
                 failed={failed}
                 outputFailed={output === "failed"}
                 unprintable={pdf?.unprintable ?? []}
+                missing={reader === "software" ? [] : (reading?.missing ?? [])}
               />
               {example && (
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
@@ -390,12 +425,16 @@ function Editor({
                   </Button>
                 </div>
               )}
-              <PageView
-                pdf={pdf}
-                cv={shown}
-                marked={marked}
-                onEdit={(field) => goTo(locate(cv, field, example))}
-              />
+              {reader === "software" && canSwitchReader ? (
+                <MachineView reading={reading} />
+              ) : (
+                <PageView
+                  pdf={pdf}
+                  cv={shown}
+                  marked={marked}
+                  onEdit={(field) => goTo(locate(cv, field, example))}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -524,17 +563,25 @@ function Notices({
   failed,
   outputFailed,
   unprintable,
+  missing,
 }: {
   failed: boolean
   outputFailed: boolean
   unprintable: string[]
+  missing: string[]
 }) {
+  // Words with a character nothing can print are covered by that notice.
+  const unread = missing.filter(
+    (word) => !unprintable.some((character) => word.includes(character))
+  )
   const notices = [
     failed &&
       "The page couldn't be redrawn. Your text is safe; it tries again on your next change.",
     outputFailed && "The file couldn't be made. Try again in a moment.",
     unprintable.length > 0 &&
       `No font here can print ${unprintable.slice(0, 8).join(" ")}, so ${unprintable.length === 1 ? "it is" : "they are"} left out of the PDF.`,
+    unread.length > 0 &&
+      `Software can't read ${unread.slice(0, 5).join(", ")}${unread.length > 5 ? ` and ${unread.length - 5} more words` : ""} in this PDF. “As software reads it” shows what it gets.`,
   ].filter((notice) => typeof notice === "string")
   if (!notices.length) return null
   return (
@@ -542,7 +589,7 @@ function Notices({
       {notices.map((notice) => (
         <p
           key={notice}
-          className="rounded-card border border-l-[3px] border-line border-l-coral bg-surface px-4 py-3 text-sm"
+          className="rounded-card border border-line bg-surface px-4 py-3 text-sm"
         >
           {notice}
         </p>

@@ -24,7 +24,9 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
   loads only in the editor.
 - `src/components/editor`: the form, the design controls and the page view
 - `src/components/landing`: the landing page's working demos
-- `scripts/patch-textkit.mjs`: runs after install. It stops the PDF library
-  squeezing spaces, which made CV-reading software join words together.
+- `scripts/patch-react-pdf.mjs`: runs after install. It fixes faults in
+  the PDF library that made CV-reading software join words or misread letters.
+- `src/pdf/reading.ts`: reads a finished PDF back and finds words that went
+  missing.
 - `src/lib/security.ts`: the browser rules that block sending data out. They
   must cover `/assets` too, because workers take their rules from their own file.

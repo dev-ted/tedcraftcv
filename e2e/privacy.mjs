@@ -84,6 +84,14 @@ try {
   await context.setOffline(true)
   await page.getByLabel("Town or city").fill("Howick")
 
+  // Reading the finished PDF back happens here too, offline like the rest.
+  await page.getByRole("radio", { name: "As software reads it" }).click()
+  await page
+    .getByRole("region", { name: "As software reads it" })
+    .getByText(/Every word came through[^]*Howick/)
+    .waitFor()
+  await page.getByRole("radio", { name: "As people see it" }).click()
+
   const downloading = page.waitForEvent("download")
   await page.getByRole("button", { name: "Download", exact: true }).click()
   await page.getByRole("menuitem", { name: "PDF" }).click()

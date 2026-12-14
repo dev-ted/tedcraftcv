@@ -13,10 +13,16 @@ export const mapText = <T>(value: T, change: (text: string) => string): T => {
 
 /**
  * Text as a file can hold it. Copying from a Mac often stores é as e plus an
- * accent, which fonts draw badly. Control and invisible joining characters go
+ * accent, which fonts draw badly, and copying from a PDF can store fi as one
+ * character that fonts and searches miss. Control and invisible joining characters go
  * too: one pasted control character is enough to stop Word opening the file.
  */
 export const cleanCv = (cv: Cv) =>
   mapText(cv, (text) =>
-    text.normalize("NFC").replace(/[^\P{C}\n\t]|\p{Variation_Selector}/gu, "")
+    text
+      .normalize("NFC")
+      .replace(/[\u01C4-\u01CC\uFB00-\uFB06]/g, (letters) =>
+        letters.normalize("NFKC")
+      )
+      .replace(/[^\P{C}\n\t]|\p{Variation_Selector}/gu, "")
   )

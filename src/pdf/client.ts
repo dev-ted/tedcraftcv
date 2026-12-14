@@ -1,5 +1,7 @@
 import * as React from "react"
 import type { Cv } from "@/cv/model"
+import { readBack } from "./reading"
+import type { Reading } from "./reading"
 import type { RenderedPdf } from "./render"
 import type { Reply } from "./worker"
 
@@ -45,6 +47,8 @@ export function renderInWorker(cv: Cv) {
 export function usePdf(cv: Cv, enabled: boolean) {
   const [state, setState] = React.useState<{
     pdf?: RenderedPdf
+    /** What `pdf` was drawn from. */
+    source?: Cv
     failed: boolean
   }>({ failed: false })
   const latest = React.useRef(cv)
@@ -60,7 +64,7 @@ export function usePdf(cv: Cv, enabled: boolean) {
         drawn = latest.current
         try {
           const pdf = await renderInWorker(drawn)
-          setState({ pdf, failed: false })
+          setState({ pdf, source: drawn, failed: false })
         } catch {
           setState((previous) => ({ ...previous, failed: true }))
         }
@@ -70,4 +74,27 @@ export function usePdf(cv: Cv, enabled: boolean) {
   }, [cv, enabled])
 
   return state
+}
+
+const PAUSE_IN_TYPING = 500
+
+/** The finished PDF read back as software would, once typing pauses. */
+export function useReading(pdf?: RenderedPdf, source?: Cv) {
+  const [reading, setReading] = React.useState<Reading>()
+  React.useEffect(() => {
+    if (!pdf || !source) return
+    let isStale = false
+    const timer = window.setTimeout(() => {
+      readBack(source, pdf.blob)
+        .then((next) => !isStale && setReading(next))
+        .catch((error: unknown) =>
+          console.error("Could not read the PDF back", error)
+        )
+    }, PAUSE_IN_TYPING)
+    return () => {
+      isStale = true
+      window.clearTimeout(timer)
+    }
+  }, [pdf, source])
+  return reading
 }

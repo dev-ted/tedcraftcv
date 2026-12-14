@@ -1,7 +1,4 @@
-import { pdfjs } from "./pdfjs"
-
-// One for the whole visit: starting another for every drawing is slow.
-let worker: InstanceType<typeof pdfjs.PDFWorker> | undefined
+import { openPdf } from "./pdfjs"
 
 /**
  * Draws a PDF's pages to canvases that aren't on screen yet, so what's on show
@@ -13,11 +10,9 @@ export async function drawPdf(
   signal: AbortSignal,
   maxPages = Infinity
 ) {
-  const data = new Uint8Array(await blob.arrayBuffer())
   const isAborted = () => signal.aborted
   if (isAborted()) return
-  worker ??= new pdfjs.PDFWorker()
-  const task = pdfjs.getDocument({ data, worker })
+  const task = await openPdf(blob)
   try {
     const doc = await task.promise
     const pages: HTMLCanvasElement[] = []

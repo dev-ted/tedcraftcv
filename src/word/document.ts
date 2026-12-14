@@ -106,47 +106,46 @@ function wordDocument(cv: Cv) {
         })
     )
 
-  /** The first line of an entry, with its date where the design puts dates. */
+  /** An entry's title, the line under it, and its date where the design puts dates. */
   const dated = (
     date: string,
     title: TextRun[],
+    under: TextRun | undefined,
     options: IParagraphOptions
   ) => {
-    if (inset)
-      return [
-        new Paragraph({
-          ...options,
-          indent: { left: inset, hanging: inset },
-          tabStops: [{ type: TabStopType.LEFT, position: inset }],
-          children: [
-            ...(date ? [muted(date)] : []),
-            new TextRun({ children: [new Tab()] }),
-            ...title,
-          ],
-        }),
-      ]
-    if (!date || design.dates === "under")
-      return [
-        new Paragraph({ ...options, children: title }),
-        ...(date
-          ? [
-              new Paragraph({
-                keepNext: options.keepNext,
-                children: [muted(date)],
-              }),
-            ]
-          : []),
-      ]
+    const tab = new TextRun({ children: [new Tab()] })
+    const keepNext = options.keepNext
+    const place = {
+      left: {
+        indent: { left: inset, hanging: inset },
+        tabStops: [{ type: TabStopType.LEFT, position: inset }],
+        children: [...(date ? [muted(date)] : []), tab, ...title],
+      },
+      right: {
+        tabStops: [{ type: TabStopType.RIGHT, position: textWidth }],
+        children: [...title, ...(date ? [tab, muted(date)] : [])],
+      },
+      under: { children: title },
+    }[design.dates]
+    const dateUnder = design.dates === "under" && date !== ""
     return [
       new Paragraph({
         ...options,
-        tabStops: [{ type: TabStopType.RIGHT, position: textWidth }],
-        children: [
-          ...title,
-          new TextRun({ children: [new Tab()] }),
-          muted(date),
-        ],
+        ...place,
+        keepNext: keepNext || under !== undefined || dateUnder,
       }),
+      ...(under
+        ? [
+            new Paragraph({
+              children: [under],
+              indent: { left: inset },
+              keepNext: keepNext || dateUnder,
+            }),
+          ]
+        : []),
+      ...(dateUnder
+        ? [new Paragraph({ children: [muted(date)], keepNext })]
+        : []),
     ]
   }
 
@@ -169,22 +168,13 @@ function wordDocument(cv: Cv) {
           const title = item.title.trim()
           const place = item.place.trim()
           const details = toLines(item.details)
-          const more = details.length > 0
           return [
-            ...dated(formatDates(item), [new TextRun(title || place)], {
-              style: "Heading2",
-              spacing,
-              keepNext: more || Boolean(title && place),
-            }),
-            ...(title && place
-              ? [
-                  new Paragraph({
-                    text: place,
-                    keepNext: more,
-                    indent: { left: inset },
-                  }),
-                ]
-              : []),
+            ...dated(
+              formatDates(item),
+              [new TextRun(title || place)],
+              title && place ? new TextRun(place) : undefined,
+              { style: "Heading2", spacing, keepNext: details.length > 0 }
+            ),
             ...list(details, inset),
           ]
         })
@@ -192,21 +182,12 @@ function wordDocument(cv: Cv) {
         return filled(section.items).flatMap(({ item, spacing }) => {
           const expires = item.expires.trim()
           const number = item.number.trim()
-          return [
-            ...dated(
-              expires && `Valid to ${expires}`,
-              boldThen(item.name.trim(), item.issuer.trim()),
-              { spacing, keepNext: number !== "" }
-            ),
-            ...(number
-              ? [
-                  new Paragraph({
-                    children: [muted(`Number ${number}`)],
-                    indent: { left: inset },
-                  }),
-                ]
-              : []),
-          ]
+          return dated(
+            expires && `Valid to ${expires}`,
+            boldThen(item.name.trim(), item.issuer.trim()),
+            number ? muted(`Number ${number}`) : undefined,
+            { spacing }
+          )
         })
       case "referees":
         return filled(section.items).flatMap(({ item, spacing }) => {
@@ -305,6 +286,10 @@ function wordDocument(cv: Cv) {
             font: WORD_FONTS[design.font],
             size: halves(design.size),
             color: hex(INK),
+            // Word checks spelling in this, instead of always American English.
+            ...(/^[a-z]{2,3}-[A-Z]{2}$/.test(navigator.language) && {
+              language: { value: navigator.language },
+            }),
           },
           paragraph: {
             spacing: { line: Math.round(240 * (1 + 0.08 * design.spacing)) },

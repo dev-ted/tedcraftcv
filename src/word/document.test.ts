@@ -49,6 +49,11 @@ test.each(TEMPLATE_IDS)(
   }
 )
 
+test("a date set below an entry comes after the employer, as on the page", async () => {
+  const { text } = await open(sampleCv("margin"))
+  expect(text).toMatch(/Senior designer\s+Studio Kloof, Cape Town\s+May 2020/)
+})
+
 test("pasted junk can't break the file or plant a link", async () => {
   const cv = newCv()
   cv.person.fullName = "A\u0000na <b>&\u000b \ud800 O'Neil"

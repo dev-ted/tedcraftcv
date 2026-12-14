@@ -1,10 +1,7 @@
-import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs"
-import pdfWorkerUrl from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"
-
-pdfjs.GlobalWorkerOptions.workerSrc = pdfWorkerUrl
+import { pdfjs } from "./pdfjs"
 
 // One for the whole visit: starting another for every drawing is slow.
-let worker: pdfjs.PDFWorker | undefined
+let worker: InstanceType<typeof pdfjs.PDFWorker> | undefined
 
 /**
  * Draws a PDF's pages to canvases that aren't on screen yet, so what's on show

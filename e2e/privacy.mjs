@@ -128,6 +128,20 @@ try {
   await page.getByText("1 CV restored.").waitFor()
   await page.getByRole("link", { name: "Open Nobuhle Dlamini" }).waitFor()
 
+  // Both downloads can be brought back in as if they were somebody's old CV.
+  for (const old of [await download.path(), await word.path()]) {
+    await page.getByRole("link", { name: "Bring in a CV" }).click()
+    await page.getByLabel("Your old CV").setInputFiles(old)
+    await page.getByRole("heading", { name: "Check what we found" }).waitFor()
+    assert.equal(
+      await page.getByLabel("Full name").inputValue(),
+      "Nobuhle Dlamini"
+    )
+    await page.getByRole("button", { name: "Make my CV" }).click()
+    await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
+    await page.getByRole("link", { name: "Your CVs" }).click()
+  }
+
   assert.deepEqual(problems, [], "the app must run cleanly under the policy")
   assert.deepEqual(outside, [], "nothing may be requested from another site")
   assert.deepEqual(sent, [], "nothing may be sent, even to our own server")

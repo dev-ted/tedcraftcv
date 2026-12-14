@@ -14,6 +14,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as AppIdRouteImport } from './routes/app.$id'
 import { Route as AppShellRouteImport } from './routes/app._shell'
 import { Route as AppShellIndexRouteImport } from './routes/app._shell.index'
+import { Route as AppShellImportRouteImport } from './routes/app._shell.import'
 import { Route as AppShellLayoutsRouteImport } from './routes/app._shell.layouts'
 
 const IndexRoute = IndexRouteImport.update({
@@ -40,6 +41,11 @@ const AppShellIndexRoute = AppShellIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppShellRoute,
 } as any)
+const AppShellImportRoute = AppShellImportRouteImport.update({
+  id: '/import',
+  path: '/import',
+  getParentRoute: () => AppShellRoute,
+} as any)
 const AppShellLayoutsRoute = AppShellLayoutsRouteImport.update({
   id: '/layouts',
   path: '/layouts',
@@ -50,6 +56,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/app/$id': typeof AppIdRoute
+  '/app/import': typeof AppShellImportRoute
   '/app/layouts': typeof AppShellLayoutsRoute
   '/app/': typeof AppShellIndexRoute
 }
@@ -57,6 +64,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/app': typeof AppShellIndexRoute
   '/app/$id': typeof AppIdRoute
+  '/app/import': typeof AppShellImportRoute
   '/app/layouts': typeof AppShellLayoutsRoute
 }
 export interface FileRoutesById {
@@ -65,20 +73,23 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/app/$id': typeof AppIdRoute
   '/app/_shell': typeof AppShellRouteWithChildren
+  '/app/_shell/import': typeof AppShellImportRoute
   '/app/_shell/layouts': typeof AppShellLayoutsRoute
   '/app/_shell/': typeof AppShellIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/app' | '/app/$id' | '/app/layouts' | '/app/'
+  fullPaths:
+    '/' | '/app' | '/app/$id' | '/app/import' | '/app/layouts' | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/app' | '/app/$id' | '/app/layouts'
+  to: '/' | '/app' | '/app/$id' | '/app/import' | '/app/layouts'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/app/$id'
     | '/app/_shell'
+    | '/app/_shell/import'
     | '/app/_shell/layouts'
     | '/app/_shell/'
   fileRoutesById: FileRoutesById
@@ -125,6 +136,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppShellIndexRouteImport
       parentRoute: typeof AppShellRoute
     }
+    '/app/_shell/import': {
+      id: '/app/_shell/import'
+      path: '/import'
+      fullPath: '/app/import'
+      preLoaderRoute: typeof AppShellImportRouteImport
+      parentRoute: typeof AppShellRoute
+    }
     '/app/_shell/layouts': {
       id: '/app/_shell/layouts'
       path: '/layouts'
@@ -136,11 +154,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppShellRouteChildren {
+  AppShellImportRoute: typeof AppShellImportRoute
   AppShellLayoutsRoute: typeof AppShellLayoutsRoute
   AppShellIndexRoute: typeof AppShellIndexRoute
 }
 
 const AppShellRouteChildren: AppShellRouteChildren = {
+  AppShellImportRoute: AppShellImportRoute,
   AppShellLayoutsRoute: AppShellLayoutsRoute,
   AppShellIndexRoute: AppShellIndexRoute,
 }

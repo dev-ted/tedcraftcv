@@ -1,12 +1,18 @@
 import * as React from "react"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
-import { CopyIcon, EllipsisIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import {
+  CopyIcon,
+  EllipsisIcon,
+  FileUpIcon,
+  PlusIcon,
+  Trash2Icon,
+} from "lucide-react"
 import { cn } from "cn"
 import { BackupButtons } from "@/components/backup"
 import type { BackupNews } from "@/components/backup"
 import { FirstPage } from "@/components/first-page"
 import { TemplateGallery } from "@/components/template-gallery"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Confirm } from "@/components/ui/confirm"
 import { Hint } from "@/components/ui/hint"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
@@ -33,6 +39,17 @@ function CvList() {
   const [confirming, setConfirming] = React.useState(false)
 
   const [news, setNews] = React.useState<BackupNews>()
+  const bringIn = (
+    <Link
+      to="/app/import"
+      className={buttonVariants({
+        variant: cvs.length ? "secondary" : "primary",
+      })}
+    >
+      <FileUpIcon aria-hidden />
+      Bring in a CV
+    </Link>
+  )
   const backup = (
     <BackupButtons
       cvs={cvs.filter(cvHasContent)}
@@ -64,10 +81,14 @@ function CvList() {
           Each one is a finished example. Put your own words in its place, and
           change the layout whenever you like.
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-          {backup}
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="flex flex-wrap gap-2">
+            {bringIn}
+            {backup}
+          </div>
           <p className="text-sm text-mist">
-            Been here before? Your backup file brings your CVs back.
+            Start from a PDF or Word CV you have, or from a backup you made
+            here.
           </p>
         </div>
         {newsLine}
@@ -87,7 +108,10 @@ function CvList() {
             backup.
           </p>
         </div>
-        {backup}
+        <div className="flex flex-wrap gap-2">
+          {bringIn}
+          {backup}
+        </div>
       </div>
       {newsLine}
 

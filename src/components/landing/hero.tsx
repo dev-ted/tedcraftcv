@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useNavigate } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { TEMPLATES, TEMPLATE_IDS } from "@/cv/design"
@@ -97,7 +97,14 @@ export function Hero() {
             </p>
           ) : (
             <p className="mt-3 px-2 text-sm text-mist">
-              It lands on the page as you type. Saved here, sent nowhere.
+              It lands on the page as you type. Got a CV already?{" "}
+              <Link
+                to="/app/import"
+                className="text-ink underline underline-offset-4"
+              >
+                Bring it in
+              </Link>
+              .
             </p>
           )}
         </div>

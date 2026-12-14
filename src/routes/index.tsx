@@ -30,6 +30,10 @@ const QUESTIONS = [
     a: "Yes. Nothing asks you to choose a job from a list. Every heading can be renamed, and there are ready-made parts for licence numbers, trade papers, registrations, projects and referees. If yours isn't there, add a heading of your own.",
   },
   {
+    q: "I have a CV already. Must I type it all again?",
+    a: "No. Choose your PDF or Word file, or paste the words. It is read on your device and sorted into parts, and you check each part beside your old words before it becomes a new CV. Anything we couldn't place is shown to you. Photos stay behind, and a scan has no words we can read.",
+  },
+  {
     q: "Can I get it as a Word file?",
     a: "Yes. Press Download and choose PDF or Word. The PDF looks exactly like your page. The Word file has the same words in one plain column, because that is what stays tidy when you or a recruiter edits it.",
   },

@@ -66,6 +66,11 @@ export type Cv = {
   /** The job advert this CV is for, as pasted. Never printed. */
   advert: string
   updatedAt: number
+  /**
+   * A small JPEG the person chose, as a data URL. Optional, and never inside
+   * `person` or `sections`, whose text is scanned for fonts.
+   */
+  photo?: string
 }
 
 export type Preset = { title: string; kind: Section["kind"]; topic?: Topic }

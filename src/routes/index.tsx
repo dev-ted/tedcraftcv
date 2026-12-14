@@ -122,6 +122,11 @@ function Home() {
             </p>
           </div>
           <Fan />
+          <div className="flex justify-center px-4 pb-16 sm:pb-20">
+            <Link to="/app/layouts" className={buttonVariants({ size: "sm" })}>
+              View more layouts
+            </Link>
+          </div>
         </section>
 
         <section id="writing" className={section}>

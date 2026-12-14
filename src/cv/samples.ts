@@ -456,6 +456,260 @@ const SAMPLES: Record<TemplateId, Sample> = {
       },
     ],
   },
+  placard: {
+    person: {
+      fullName: "Amina Yusuf",
+      headline: "Archivist",
+      phone: "+27 83 555 0162",
+      email: "amina.yusuf@example.com",
+      location: "Cape Town",
+      link: "archive.example.com/amina",
+    },
+    parts: [
+      {
+        profile:
+          "Archivist with eight years in public collections. I list what a building holds, say what may be shown, and keep the finding aids someone else can follow.",
+      },
+      {
+        entries: "Work",
+        topic: "work",
+        items: [
+          [
+            "Archivist",
+            "Harbour Museum, Cape Town",
+            "3/2019-",
+            [
+              "Catalogued 12,000 photographs from the dockyard and wrote the guide to them",
+              "Set the rules for who may see personnel files, and trained the front desk in them",
+              "Moved the reading-room requests onto a form, so nothing leaves without a record",
+            ],
+          ],
+          [
+            "Assistant archivist",
+            "City Library, Cape Town",
+            "6/2016-2/2019",
+            [
+              "Listed the council minutes from 1920 to 1960 and put the index online",
+            ],
+          ],
+        ],
+      },
+      {
+        entries: "Education",
+        topic: "study",
+        items: [["BA History", "University of Cape Town", "2012-2015"]],
+      },
+      {
+        list: "Skills",
+        items: ["Cataloguing", "Finding aids", "Preservation", "Enquiry desk"],
+      },
+    ],
+  },
+  selvedge: {
+    person: {
+      fullName: "Sello Pule",
+      headline: "Market gardener",
+      phone: "+27 72 555 0188",
+      email: "sello.pule@example.com",
+      location: "Polokwane",
+    },
+    parts: [
+      {
+        profile:
+          "I grow vegetables for two Saturday markets and a hotel kitchen. I plan the beds a season ahead and keep the books in a notebook anyone can read.",
+      },
+      {
+        entries: "Work",
+        topic: "work",
+        items: [
+          [
+            "Grower",
+            "Pule Beds, Polokwane",
+            "8/2018-",
+            [
+              "Supply a 40-seat kitchen with salad leaves six days a week",
+              "Cut water use by mulching, and kept the crop through two dry summers",
+              "Hire four pickers each harvest and pay them the same week",
+            ],
+          ],
+          [
+            "Farm hand",
+            "Mogale Orchards, Tzaneen",
+            "1/2015-7/2018",
+            ["Packed citrus for export and checked the cold room twice a day"],
+          ],
+        ],
+      },
+      {
+        list: "What I grow",
+        items: ["Spinach", "Tomatoes", "Herbs", "Green beans", "Pumpkins"],
+      },
+      {
+        entries: "Training",
+        topic: "study",
+        items: [["Short course in soil", "Tompi Seleka College", "6/2017-8/2017"]],
+      },
+    ],
+  },
+  stub: {
+    person: {
+      fullName: "Mei Chen",
+      headline: "Stage manager",
+      phone: "+27 61 555 0104",
+      email: "mei.chen@example.com",
+      location: "Durban",
+      link: "stage.example.com/mei",
+    },
+    parts: [
+      {
+        profile:
+          "Stage manager for touring shows and one resident theatre. I write the cue script, call the show, and keep the company to the clock.",
+      },
+      {
+        entries: "Work",
+        topic: "work",
+        items: [
+          [
+            "Stage manager",
+            "Playhouse, Durban",
+            "2/2021-",
+            [
+              "Called 140 performances of three productions without a missed cue",
+              "Wrote the tour book for a six-town run, including the truck and the hotels",
+              "Ran the understudy rehearsals when the lead was out for a week",
+            ],
+          ],
+          [
+            "Deputy stage manager",
+            "Artscape, Cape Town",
+            "4/2018-1/2021",
+            ["Prompted two musicals and kept the rehearsal reports"],
+          ],
+        ],
+      },
+      {
+        entries: "Shows",
+        items: [
+          [
+            "The last train",
+            "Playhouse, Durban",
+            "2/2024-11/2024",
+            ["A new play. I called it and managed a cast of nine"],
+          ],
+        ],
+      },
+      {
+        entries: "Training",
+        topic: "study",
+        items: [
+          [
+            "Diploma in theatre",
+            "Durban University of Technology",
+            "2014-2017",
+          ],
+        ],
+      },
+    ],
+  },
+  spine: {
+    person: {
+      fullName: "Farai Ndlovu",
+      headline: "Bookkeeper",
+      phone: "+27 84 555 0177",
+      email: "farai.ndlovu@example.com",
+      location: "Gqeberha",
+    },
+    parts: [
+      {
+        profile:
+          "Bookkeeper for small firms. I close the month on time, chase what is owed, and explain the numbers in plain words to the people who own the business.",
+      },
+      {
+        entries: "Work",
+        topic: "work",
+        items: [
+          [
+            "Bookkeeper",
+            "Ndlovu Ledgers, Gqeberha",
+            "5/2020-",
+            [
+              "Keep the books for 18 firms, from a bakery to a panel beater",
+              "Cut one client's debtor days from 64 to 31 by invoicing the day the work ends",
+              "Prepare the pack the accountant needs at year end",
+            ],
+          ],
+          [
+            "Accounts clerk",
+            "Bay Hardware, Gqeberha",
+            "1/2016-4/2020",
+            ["Reconciled the bank each week and paid 40 suppliers"],
+          ],
+        ],
+      },
+      {
+        list: "Tools",
+        items: ["Xero", "Excel", "VAT returns", "Payroll"],
+      },
+      {
+        entries: "Education",
+        topic: "study",
+        items: [
+          [
+            "National Diploma in Accounting",
+            "Nelson Mandela University",
+            "2013-2015",
+          ],
+        ],
+      },
+    ],
+  },
+  mast: {
+    person: {
+      fullName: "Inês Carvalho",
+      headline: "Translator",
+      phone: "+27 76 555 0190",
+      email: "ines.carvalho@example.com",
+      location: "Stellenbosch",
+      link: "words.example.com/ines",
+    },
+    parts: [
+      {
+        profile:
+          "I translate Portuguese and English for publishers and two universities. I keep the tone of the writer and the deadline of the editor.",
+      },
+      {
+        entries: "Work",
+        topic: "work",
+        items: [
+          [
+            "Freelance translator",
+            "Stellenbosch",
+            "9/2017-",
+            [
+              "Translated four novels and a book of essays from Portuguese to English",
+              "Turn around academic abstracts in two days for a university press",
+              "Keep a glossary for each client so names stay the same across a series",
+            ],
+          ],
+          [
+            "Project assistant",
+            "Page & Co, Lisbon",
+            "2/2015-8/2017",
+            ["Checked proofs and chased rights for a small poetry list"],
+          ],
+        ],
+      },
+      {
+        list: "Languages",
+        items: ["Portuguese", "English", "Spanish"],
+      },
+      {
+        entries: "Education",
+        topic: "study",
+        items: [["BA Languages", "University of Lisbon", "2011-2014"]],
+      },
+    ],
+  },
 }
 
 export function sampleCv(template: TemplateId): Cv {

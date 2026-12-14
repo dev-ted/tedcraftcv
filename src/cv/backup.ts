@@ -1,5 +1,6 @@
 import { FONTS, SIZE, SPACING, TEMPLATE_IDS, designFor } from "./design"
 import type { Design, FontId } from "./design"
+import { isStoredPhoto } from "./photo"
 import { MONTHS, cvHasContent } from "./model"
 import type { Cv, Section } from "./model"
 
@@ -94,7 +95,17 @@ function readDesign(value: unknown = {}): Design {
     margin: oneOf(from.margin, ["narrow", "normal", "wide"], base.margin),
     header: oneOf(
       from.header,
-      ["left", "centre", "split", "band"],
+      [
+        "left",
+        "centre",
+        "split",
+        "band",
+        "placard",
+        "selvedge",
+        "stub",
+        "spine",
+        "mast",
+      ],
       base.header
     ),
     headings: oneOf(
@@ -185,7 +196,14 @@ function readCv(value: unknown): Cv {
     advert: text(from.advert),
     // A date in the future would make every later edit look older, and go unsaved.
     updatedAt: between(from.updatedAt, 0, now, now),
+    photo: readPhoto(from.photo),
   }
+}
+
+function readPhoto(value: unknown) {
+  if (value === undefined) return undefined
+  if (!isStoredPhoto(value)) throw damaged()
+  return value
 }
 
 export async function readBackup(file: File): Promise<Cv[]> {

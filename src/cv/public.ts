@@ -15,6 +15,7 @@ export const PRIVATE = {
   people: "Other people's details",
   numbers: "Licence and registration numbers",
   phone: "Your phone number",
+  photo: "Your photo",
 } as const
 export type Private = keyof typeof PRIVATE
 export type Finding = { kind: Private; text: string }
@@ -125,6 +126,7 @@ export function publicCopy(cv: Cv, kept: readonly Finding[] = []) {
       ? town
       : person.location
   const phone = goes("phone", person.phone) ? "" : person.phone
+  const dropPhoto = cv.photo ? goes("photo", "Profile photo") : false
 
   const sections = cv.sections.flatMap((section): Section[] => {
     if (!sectionHasContent(section)) return []
@@ -150,6 +152,7 @@ export function publicCopy(cv: Cv, kept: readonly Finding[] = []) {
     found,
     cv: {
       ...cv,
+      photo: dropPhoto ? undefined : cv.photo,
       person: { ...person, headline: strip(person.headline), location, phone },
       sections,
     },

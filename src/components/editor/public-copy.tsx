@@ -110,7 +110,11 @@ function Choices({ cv, onDownload }: Props) {
           post it.
         </p>
       </div>
-      <div className="flex flex-wrap-reverse justify-end gap-2 border-t border-line p-4">
+      <p className="border-t border-line px-4 pt-4 text-sm leading-relaxed text-mist">
+        The Word file is one plain column. It leaves out the photo and the
+        page's shapes.
+      </p>
+      <div className="flex flex-wrap-reverse justify-end gap-2 p-4">
         <Button variant="secondary" onClick={() => onDownload("docx", copy)}>
           Download Word
         </Button>

@@ -7,7 +7,13 @@ export const templateImage = (id: TemplateId, size: "" | "-small" = "") =>
   `/templates/${id}${size}.webp`
 
 /** The layouts as real pages. Pressing one starts a CV with it. */
-export function TemplateGallery({ className }: { className?: string }) {
+export function TemplateGallery({
+  className,
+  ids = TEMPLATE_IDS,
+}: {
+  className?: string
+  ids?: readonly TemplateId[]
+}) {
   const { start, problem } = useStart()
 
   return (
@@ -19,7 +25,7 @@ export function TemplateGallery({ className }: { className?: string }) {
           className
         )}
       >
-        {TEMPLATE_IDS.map((id) => {
+        {ids.map((id) => {
           const { name, about } = TEMPLATES[id]
           return (
             <li key={id}>

@@ -5,6 +5,13 @@ export const INK = "#171717"
 export const MUTED = "#525252"
 const MARGINS = { narrow: 34, normal: 48, wide: 64 }
 
+/** The same hue, darkened only until a shape still shows on white. */
+function visible(hex: string) {
+  let colour = hex
+  while (contrast(colour, "#ffffff") < 3) colour = mix(colour, "#000000", 0.1)
+  return colour
+}
+
 /** Turns design choices into the measurements and colours every part shares. */
 export function theme(design: Design) {
   const { size, spacing } = design
@@ -21,6 +28,8 @@ export function theme(design: Design) {
     },
     accent: readable(design.accent),
     onAccent,
+    /** A shape, dark enough to see on white, including a pale accent. */
+    mark: visible(design.accent),
     tint: mix(design.accent, "#ffffff", 0.9),
     margin: MARGINS[design.margin],
     lineHeight: 1.22 + 0.16 * spacing,

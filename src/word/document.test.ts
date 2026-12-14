@@ -5,6 +5,7 @@ import { newCv, newItem } from "@/cv/model"
 import type { Cv } from "@/cv/model"
 import { sampleCv } from "@/cv/samples"
 import { renderWord } from "./document"
+import { SOLID_JPEG } from "@/cv/photo.test"
 
 async function open(cv: Cv) {
   const blob = await renderWord(cv)
@@ -48,6 +49,14 @@ test.each(TEMPLATE_IDS)(
     expect(body).toContain('w:val="Heading1"')
   }
 )
+
+test("a photo is left out of the Word file", async () => {
+  const cv = { ...sampleCv("placard"), photo: SOLID_JPEG }
+  const { body, text } = await open(cv)
+  expect(body).not.toMatch(/<w:(tbl|txbxContent|cols|drawing)\b/)
+  expect(text).not.toContain("data:image")
+  expect(text).toContain(cv.person.fullName)
+})
 
 test("a date set below an entry comes after the employer, as on the page", async () => {
   const { text } = await open(sampleCv("margin"))

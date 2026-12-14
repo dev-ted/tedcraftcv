@@ -19,6 +19,7 @@ import type { Open } from "@/components/editor/content-panel"
 import { DesignPanel } from "@/components/editor/design-panel"
 import { TipsContext, TipsPanel } from "@/components/editor/tips"
 import { useTips } from "@/components/editor/use-tips"
+import { FitNotice, useFit } from "@/components/editor/fit"
 import { MachineView } from "@/components/editor/machine-view"
 import { PageView } from "@/components/editor/page-view"
 import { Mark } from "@/components/logo"
@@ -224,6 +225,7 @@ function Editor({
     isWide || view === "design" || view === "page"
   )
   const reading = useReading(pdf, source)
+  const fit = useFit(cv, example ? undefined : pdf, update)
   // On phones the Design view shows a strip of the page, with no room for more.
   const canSwitchReader = isWide || view !== "design"
   const [reader, setReader] = React.useState<Reader>("people")
@@ -361,7 +363,7 @@ function Editor({
             </div>
             <div className="px-4 pt-4 pb-8 lg:pt-1">
               {view === "design" ? (
-                <DesignPanel design={cv.design} update={update} />
+                <DesignPanel design={cv.design} update={update} fit={fit} />
               ) : view === "tips" ? (
                 <TipsPanel
                   more={all.length - tips.tips.length}
@@ -410,6 +412,9 @@ function Editor({
                 unprintable={pdf?.unprintable ?? []}
                 missing={reader === "software" ? [] : (reading?.missing ?? [])}
               />
+              {view !== "design" && reader === "people" && (
+                <FitNotice fit={fit} />
+              )}
               {example && (
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
                   <p className="text-mist">
@@ -530,8 +535,8 @@ function UndoToast({
       <span className="min-w-0 truncate">{undo.label}</span>
       <Button
         ref={button}
-        // A removed entry takes keyboard focus with it, so it lands here.
-        autoFocus={undo.label.startsWith("Removed")}
+        // What was pressed is gone, and keyboard focus with it, so it lands here.
+        autoFocus={/^(?:Removed|Fitted)/.test(undo.label)}
         size="sm"
         variant="ghost"
         className="bg-paper/15 text-paper hover:bg-paper/25"

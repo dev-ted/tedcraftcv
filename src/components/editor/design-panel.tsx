@@ -8,6 +8,8 @@ import "@fontsource/inter/latin-400.css"
 import "@fontsource/lexend/latin-400.css"
 import "@fontsource/noto-sans/latin-400.css"
 import { templateImage } from "@/components/template-gallery"
+import { FitButton } from "./fit"
+import type { Fit } from "./fit"
 import { Button } from "@/components/ui/button"
 import { Range } from "@/components/ui/range"
 import { Segmented } from "@/components/ui/segmented"
@@ -285,9 +287,11 @@ const Bar = ({ at, opacity }: { at: Stroke; opacity: number }) => (
 export function DesignPanel({
   design,
   update,
+  fit,
 }: {
   design: Design
   update: UpdateCv
+  fit: Fit
 }) {
   const set = (change: Partial<Design>) =>
     update((cv) => ({ ...cv, design: { ...cv.design, ...change } }))
@@ -416,6 +420,15 @@ export function DesignPanel({
       </Group>
 
       <div className="flex flex-col gap-4 border-t border-line pt-5">
+        {fit.pages > 0 && (
+          <div className="flex items-center justify-between gap-4 text-sm">
+            <p role="status" className="min-w-0 text-mist">
+              {fit.problem ??
+                `Your CV is ${fit.pages + 1} pages. This tightens the space first, then the text.`}
+            </p>
+            <FitButton fit={fit} />
+          </div>
+        )}
         <Range
           label="Text size"
           value={design.size}

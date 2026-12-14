@@ -58,6 +58,10 @@ const QUESTIONS = [
     a: "It points out what it is sure about, and quotes your own words back: a job that ends before it starts, a long gap, a line that says “responsible for” and not what you did, an ID number on the page. You get three notes at most at a time, and no score. Dismiss a note and it stays gone.",
   },
   {
+    q: "What if it runs a few lines onto a second page?",
+    a: "Press “Fit to 1 page”. It takes out a little space, and only then makes the text smaller, never below a size that's comfortable on paper. If that isn't enough, it tells you about how many lines to cut. Two full pages are fine too, and some government jobs ask for more.",
+  },
+  {
     q: "Can I check it against a job advert?",
     a: "Yes. Paste the advert under Tips, and each line that asks for something your CV never mentions is listed with the words marked. It works by comparing words, for any job. You get no score, because only the employer knows how they choose.",
   },

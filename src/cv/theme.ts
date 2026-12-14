@@ -23,6 +23,7 @@ export function theme(design: Design) {
     onAccent,
     tint: mix(design.accent, "#ffffff", 0.9),
     margin: MARGINS[design.margin],
+    lineHeight: 1.22 + 0.16 * spacing,
     /** A gap that grows with both the text and the spacing choice. */
     gap: (ems: number) => ems * size * spacing,
     em: (ems: number) => ems * size,

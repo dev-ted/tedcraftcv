@@ -410,7 +410,7 @@ export function CvDocument({ cv, families }: { cv: Cv; families: string[] }) {
           fontFamily: families,
           color: INK,
           fontSize: cv.design.size,
-          lineHeight: 1.22 + 0.16 * cv.design.spacing,
+          lineHeight: t.lineHeight,
           padding: t.margin,
         }}
       >

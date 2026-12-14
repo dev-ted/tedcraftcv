@@ -28,6 +28,7 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 - `src/components/landing`: the landing page's working demos
 - `scripts/patch-react-pdf.mjs`: runs after install. It fixes faults in
   the PDF library that made CV-reading software join words or misread letters.
+- `src/pdf/fit.ts`: finds the gentlest tightening that saves a page, by drawing it
 - `src/pdf/reading.ts`: reads a finished PDF back and finds words that went
   missing.
 - `src/lib/security.ts`: the browser rules that block sending data out. They

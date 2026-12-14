@@ -4,7 +4,9 @@ import { FONTS, TEMPLATE_IDS, contrast, designFor, readable } from "@/cv/design"
 import type { FontId, TemplateId } from "@/cv/design"
 import { newCv, newItem, newSection } from "@/cv/model"
 import type { Cv } from "@/cv/model"
+import { sampleCv } from "@/cv/samples"
 import { renderPdf } from "./render"
+import { SOLID_JPEG } from "@/cv/photo.test"
 
 const render = (cv: Cv) => renderPdf(cv, (url) => `.${url}`)
 
@@ -151,7 +153,19 @@ function longCv() {
 }
 
 // Page breaks are where layouts lose text or never finish, so try every mix.
-const MIXES = (["left", "centre", "split", "band"] as const).flatMap((header) =>
+const MIXES = (
+  [
+    "left",
+    "centre",
+    "split",
+    "band",
+    "placard",
+    "selvedge",
+    "stub",
+    "spine",
+    "mast",
+  ] as const
+).flatMap((header) =>
   (["plain", "rule", "bar", "side"] as const).flatMap((headings) =>
     (["right", "left", "under"] as const).map((dates, i) => ({
       header,
@@ -225,6 +239,19 @@ test.each<TemplateId>(TEMPLATE_IDS)("%s keeps it all in order", async (id) => {
     at = next
   }
   expect(text).toContain("Mar 2021 – Present")
+})
+
+test("a photo adds no words", async () => {
+  const plain = sampleCv("placard")
+  const bare = (await read((await render(plain)).blob)).text
+  const withPhoto = { ...plain, photo: SOLID_JPEG }
+  const shown = (await read((await render(withPhoto)).blob)).text
+  expect(shown).toBe(bare)
+  expect(shown).not.toContain("data:image")
+  withPhoto.design = { ...withPhoto.design, header: "stub" }
+  const stub = (await read((await render(withPhoto)).blob)).text
+  expect(stub).not.toContain("data:image")
+  expect(stub).toContain(plain.person.fullName)
 })
 
 test("pale accent colours are darkened until they can be read", () => {

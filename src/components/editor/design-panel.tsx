@@ -87,6 +87,72 @@ const HEADERS: Choice<Design["header"]>[] = [
       [4, 25, 24, 2],
     ],
   },
+  {
+    value: "placard",
+    label: "Chip",
+    strong: [
+      [4, 6, 10, 10],
+      [18, 8, 18, 4],
+    ],
+    faint: [
+      [18, 16, 22, 2],
+      [4, 22, 28, 2],
+    ],
+  },
+  {
+    value: "selvedge",
+    label: "Stripes",
+    strong: [
+      [0, 1, 44, 2],
+      [0, 5, 44, 2],
+      [0, 9, 44, 2],
+    ],
+    faint: [
+      [4, 16, 24, 2],
+      [4, 21, 32, 2],
+    ],
+  },
+  {
+    value: "stub",
+    label: "Ticket",
+    strong: [
+      [4, 4, 22, 4],
+      [4, 12, 36, 1],
+      [4, 16, 2, 2],
+      [10, 16, 2, 2],
+      [16, 16, 2, 2],
+      [22, 16, 2, 2],
+      [28, 16, 2, 2],
+      [34, 16, 2, 2],
+    ],
+    faint: [
+      [4, 22, 30, 2],
+      [4, 26, 22, 2],
+    ],
+  },
+  {
+    value: "spine",
+    label: "Edge",
+    strong: [[0, 0, 4, 28]],
+    faint: [
+      [10, 6, 22, 3],
+      [10, 13, 28, 2],
+      [10, 18, 20, 2],
+    ],
+  },
+  {
+    value: "mast",
+    label: "Masthead",
+    strong: [
+      [8, 3, 28, 5],
+      [4, 12, 36, 2],
+      [4, 16, 36, 1],
+    ],
+    faint: [
+      [10, 21, 24, 2],
+      [14, 25, 16, 2],
+    ],
+  },
 ]
 
 const HEADINGS: Choice<Design["headings"]>[] = [
@@ -236,7 +302,9 @@ function Choices<T extends string>({
   return (
     <div
       className="grid gap-2"
-      style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}
+      style={{
+        gridTemplateColumns: "repeat(auto-fit, minmax(4.25rem, 1fr))",
+      }}
     >
       {options.map((option) => (
         <label

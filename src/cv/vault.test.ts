@@ -1,4 +1,5 @@
 import { expect, test } from "vitest"
+import { SOLID_JPEG } from "./photo.test"
 import { sampleCv } from "./samples"
 import { isStrongEnough, makeLock, openLock, seal, unseal } from "./vault"
 
@@ -45,6 +46,17 @@ test("the same CV and passcode never look the same twice", async () => {
   const [one, two] = [await seal(a.key, cv), await seal(a.key, cv)]
   expect(one.iv).not.toEqual(two.iv)
   expect(new Uint8Array(one.data)).not.toEqual(new Uint8Array(two.data))
+})
+
+test("a photo is sealed with the CV and is not readable without the passcode", async () => {
+  const withPhoto = { ...cv, photo: SOLID_JPEG }
+  const { lock, key } = await makeLock(PASSCODE)
+  const sealed = await seal(key, withPhoto)
+  const stored = Buffer.from(sealed.data).toString("latin1")
+  expect(stored).not.toContain("data:image")
+  expect(stored).not.toContain(SOLID_JPEG.slice(30, 60))
+  const opened = await openLock(lock, PASSCODE)
+  expect(await unseal(opened!, sealed)).toEqual(withPhoto)
 })
 
 test("an accent typed as one character or two is the same passcode", async () => {

@@ -4,6 +4,7 @@ import { TEMPLATE_IDS } from "./design"
 import { fileName, newCv, newItem, newSection } from "./model"
 import type { Cv, Section } from "./model"
 import { publicCopy, townOnly } from "./public"
+import { SOLID_JPEG } from "./photo.test"
 import { sampleCv } from "./samples"
 
 function withText(body: string, title = "Profile"): Cv {
@@ -143,6 +144,20 @@ test("a public copy can't be mistaken for the real file", () => {
   expect(fileName(withText(""), "pdf", true)).toBe(
     "Lerato-Mokoena-CV-public.pdf"
   )
+})
+
+test("a public copy leaves the photo out unless it is put back", async () => {
+  const cv = { ...sampleCv("placard"), photo: SOLID_JPEG }
+  const before = structuredClone(cv)
+  const copy = publicCopy(cv)
+  expect(copy.cv.photo).toBeUndefined()
+  expect(copy.found).toContainEqual({ kind: "photo", text: "Profile photo" })
+  expect(cv).toEqual(before)
+  const kept = publicCopy(
+    cv,
+    copy.found.filter(({ kind }) => kind === "photo")
+  )
+  expect(kept.cv.photo).toBe(SOLID_JPEG)
 })
 
 test("long text doesn't slow it down", () => {

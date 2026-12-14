@@ -2,6 +2,8 @@ import { expect, test } from "vitest"
 import { makeBackup, newToDevice, readBackup } from "./backup"
 import { TEMPLATE_IDS } from "./design"
 import { newCv } from "./model"
+import { PHOTO_BYTES } from "./photo"
+import { SOLID_JPEG } from "./photo.test"
 import { sampleCv } from "./samples"
 
 const all = TEMPLATE_IDS.map(sampleCv)
@@ -80,4 +82,33 @@ test("a job advert comes back with its CV", async () => {
   const cv = { ...sampleCv("ledger"), advert: "Pastry chef wanted" }
   const [restored] = await readBackup(makeBackup([cv]))
   expect(restored.advert).toBe("Pastry chef wanted")
+})
+
+test("a photo comes back, and a bad one refuses the whole file", async () => {
+  const cv = { ...sampleCv("placard"), photo: SOLID_JPEG }
+  const [restored] = await readBackup(makeBackup([cv]))
+  expect(restored.photo).toBe(SOLID_JPEG)
+  await expect(
+    readBackup(backup({ ...cv, photo: "data:image/svg+xml;base64,PHN2Zy8+" }))
+  ).rejects.toThrow("damaged")
+})
+
+test("several CVs with large photos still fit in one backup", async () => {
+  const bytes = new Uint8Array(PHOTO_BYTES)
+  bytes[0] = 0xff
+  bytes[1] = 0xd8
+  bytes[2] = 0xff
+  const photo = `data:image/jpeg;base64,${Buffer.from(bytes).toString("base64")}`
+  const cvs = Array.from({ length: 20 }, () => ({ ...sampleCv("stub"), photo }))
+  const saved = makeBackup(cvs)
+  expect(saved.size).toBeLessThanOrEqual(5_000_000)
+  const back = await readBackup(saved)
+  expect(back).toHaveLength(20)
+  expect(back.every((cv) => cv.photo === photo)).toBe(true)
+})
+
+test("a backup from before photos still opens", async () => {
+  const { photo: _photo, ...without } = sampleCv("ledger")
+  const [restored] = await readBackup(backup(without))
+  expect(restored.photo).toBeUndefined()
 })

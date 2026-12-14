@@ -2,11 +2,10 @@ import * as React from "react"
 import { Link } from "@tanstack/react-router"
 import { templateImage } from "@/components/template-gallery"
 import { Button } from "@/components/ui/button"
-import { TEMPLATE_IDS } from "@/cv/design"
-import type { TemplateId } from "@/cv/design"
 import { sampleCv } from "@/cv/samples"
 import { useStart } from "@/lib/use-start"
-import { CutPage } from "./cut-page"
+import { CutPage, HOME_IDS } from "./cut-page"
+import type { HomeId } from "./cut-page"
 
 // The PDF maker loads once somebody types, not when the page opens.
 const loadFirstPage = () => import("@/components/first-page")
@@ -15,7 +14,7 @@ const FirstPage = React.lazy(async () => ({
 }))
 
 /** Whose example each layout shows. */
-const PEOPLE: Record<TemplateId, string> = {
+const PEOPLE: Record<HomeId, string> = {
   ledger: "Pastry chef",
   banner: "Electrician",
   register: "Teacher",
@@ -25,7 +24,7 @@ const PEOPLE: Record<TemplateId, string> = {
 }
 
 /** A layout's example with the visitor's own name in place of the invented one. */
-function exampleFor(template: TemplateId, fullName: string) {
+function exampleFor(template: HomeId, fullName: string) {
   const cv = sampleCv(template)
   const address = fullName
     .normalize("NFD")
@@ -44,7 +43,7 @@ function exampleFor(template: TemplateId, fullName: string) {
 
 export function Hero() {
   const { start, problem } = useStart()
-  const [template, setTemplate] = React.useState<TemplateId>("ledger")
+  const [template, setTemplate] = React.useState<HomeId>("ledger")
   const [name, setName] = React.useState("")
 
   const typed = React.useDeferredValue(name.trim())
@@ -129,7 +128,7 @@ export function Hero() {
       <div className="pointer-events-none sticky bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-20 -mt-4 flex justify-center sm:bottom-5">
         <fieldset className="pointer-events-auto mx-2 flex min-w-0 [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-full border border-line bg-surface p-1 shadow-float">
           <legend className="sr-only">See an example for</legend>
-          {TEMPLATE_IDS.map((id) => (
+          {HOME_IDS.map((id) => (
             <label key={id} className="shrink-0 pressable cursor-pointer">
               <input
                 type="radio"

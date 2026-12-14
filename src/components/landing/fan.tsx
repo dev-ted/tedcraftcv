@@ -1,5 +1,6 @@
 import { templateImage } from "@/components/template-gallery"
-import { TEMPLATES, TEMPLATE_IDS } from "@/cv/design"
+import { TEMPLATES } from "@/cv/design"
+import { HOME_IDS } from "./cut-page"
 import { nth } from "@/lib/use-reveal"
 import { useStart } from "@/lib/use-start"
 
@@ -13,7 +14,7 @@ export function Fan() {
         data-reveal="deal"
         className="deal mx-auto flex max-w-[1500px] snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] gap-4 overflow-x-auto px-4 pt-10 pb-12 sm:scroll-px-8 sm:px-8 lg:justify-center lg:gap-0 lg:overflow-visible lg:pt-24 lg:pb-20"
       >
-        {TEMPLATE_IDS.map((id, i) => {
+        {HOME_IDS.map((id, i) => {
           const { name, about } = TEMPLATES[id]
           return (
             <li

@@ -1,7 +1,10 @@
 import * as React from "react"
 import { templateImage } from "@/components/template-gallery"
-import type { TemplateId } from "@/cv/design"
 import strips from "./strips.json"
+
+/** The layouts the homepage can cut into strips. A newer id is not in here. */
+export type HomeId = keyof typeof strips
+export const HOME_IDS = Object.keys(strips) as HomeId[]
 
 /** Always the same scatter, so the server and the browser draw the same one. */
 const chance = (i: number, salt: number) => {
@@ -51,7 +54,7 @@ export function CutPage({
   template,
   whole,
 }: {
-  template: TemplateId
+  template: HomeId
   whole: boolean
 }) {
   const page = React.useRef<HTMLDivElement>(null)

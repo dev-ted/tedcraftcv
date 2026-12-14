@@ -1,5 +1,6 @@
 import {
   Document,
+  Image,
   Link,
   Page,
   StyleSheet,
@@ -18,6 +19,10 @@ import type { Credential, Cv, Entry, Referee, Section } from "@/cv/model"
 import { INK, MUTED, theme } from "@/cv/theme"
 
 const SIDE = "23%"
+const PAGE = {
+  A4: { width: 595.28, height: 841.89 },
+  LETTER: { width: 612, height: 792 },
+} as const
 
 type Theme = ReturnType<typeof theme>
 
@@ -270,6 +275,224 @@ function SectionView({ section, t }: { section: Section; t: Theme }) {
   )
 }
 
+function Identity({
+  name,
+  headline,
+  t,
+  size,
+  centre,
+  grow,
+}: {
+  name: string
+  headline: string
+  t: Theme
+  size: number
+  centre?: boolean
+  grow?: boolean
+}) {
+  return (
+    <View
+      style={{
+        flex: grow ? 1 : undefined,
+        alignItems: centre ? "center" : undefined,
+      }}
+    >
+      {name && (
+        <Text
+          style={{
+            fontSize: size,
+            fontWeight: 700,
+            lineHeight: 1.22,
+            color: INK,
+            textAlign: centre ? "center" : "left",
+          }}
+        >
+          {name}
+        </Text>
+      )}
+      {headline && (
+        <Text
+          style={{
+            fontSize: t.em(1.3),
+            marginTop: t.em(0.35),
+            color: t.accent,
+            textAlign: centre ? "center" : "left",
+          }}
+        >
+          {headline}
+        </Text>
+      )}
+    </View>
+  )
+}
+
+function Lines({
+  nodes,
+  t,
+  centre,
+}: {
+  nodes: React.ReactNode
+  t: Theme
+  centre?: boolean
+}) {
+  return (
+    <View
+      style={[
+        s.wrap,
+        {
+          columnGap: t.em(1.5),
+          marginTop: t.gap(0.5),
+          justifyContent: centre ? "center" : "flex-start",
+        },
+      ]}
+    >
+      {nodes}
+    </View>
+  )
+}
+
+/** Shapes and the name block for a layout whose idea is the top of the page. */
+function ornamentHeader({
+  cv,
+  t,
+  contactLines,
+}: {
+  cv: Cv
+  t: Theme
+  contactLines: React.ReactNode
+}) {
+  const { header } = t.design
+  const name = cv.person.fullName.trim()
+  const headline = cv.person.headline.trim()
+  const photo = cv.photo
+  const chip = t.em(4.4)
+  const portrait = photo ? (
+    <Image
+      src={photo}
+      style={{ width: chip, height: chip, objectFit: "cover" }}
+    />
+  ) : null
+
+  switch (header) {
+    case "placard":
+      return (
+        <View data-field="person">
+          <View style={[s.row, { gap: t.em(0.9), alignItems: "center" }]}>
+            {portrait ?? (
+              <View
+                style={{ width: chip, height: chip, backgroundColor: t.mark }}
+              />
+            )}
+            <Identity
+              name={name}
+              headline={headline}
+              t={t}
+              size={t.em(2.45)}
+              grow
+            />
+          </View>
+          <Lines nodes={contactLines} t={t} />
+        </View>
+      )
+    case "selvedge":
+      return (
+        <View
+          data-field="person"
+          style={{
+            marginTop: -t.margin,
+            marginHorizontal: -t.margin,
+            paddingTop: t.margin,
+            paddingHorizontal: t.margin,
+          }}
+        >
+          <View style={{ position: "absolute", top: 0, left: 0, right: 0 }}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <View
+                key={i}
+                style={{
+                  height: 2.4,
+                  marginTop: i ? 2.4 : 0,
+                  backgroundColor: t.mark,
+                }}
+              />
+            ))}
+          </View>
+          <Identity name={name} headline={headline} t={t} size={t.em(2.7)} />
+          <Lines nodes={contactLines} t={t} />
+        </View>
+      )
+    case "stub": {
+      const inner = PAGE[t.design.paper].width - t.margin * 2
+      const hole = 3.2
+      const gap = 6.4
+      const count = Math.max(8, Math.floor((inner + gap) / (hole + gap)))
+      return (
+        <View data-field="person">
+          <View style={[s.row, { gap: t.em(0.9), alignItems: "flex-start" }]}>
+            <Identity
+              name={name}
+              headline={headline}
+              t={t}
+              size={t.em(2.6)}
+              grow
+            />
+            {portrait}
+          </View>
+          <View style={{ marginTop: t.gap(0.55) }}>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              {Array.from({ length: count }, (_, i) => (
+                <View
+                  key={i}
+                  style={{
+                    width: hole,
+                    height: hole,
+                    backgroundColor: t.mark,
+                  }}
+                />
+              ))}
+            </View>
+            <View
+              style={{ marginTop: 4, height: 1.6, backgroundColor: t.mark }}
+            />
+          </View>
+          <Lines nodes={contactLines} t={t} />
+        </View>
+      )
+    }
+    case "mast":
+      return (
+        <View data-field="person">
+          <Identity
+            name={name}
+            headline={headline}
+            t={t}
+            size={t.em(3.05)}
+            centre
+          />
+          <View style={{ marginTop: t.gap(0.45) }}>
+            <View style={{ height: 2.2, backgroundColor: t.mark }} />
+            <View
+              style={{ height: 0.7, marginTop: 2.4, backgroundColor: t.mark }}
+            />
+          </View>
+          <Lines nodes={contactLines} t={t} centre />
+        </View>
+      )
+    case "left":
+    case "centre":
+    case "split":
+    case "band":
+    case "spine":
+      return undefined
+    default: {
+      const exhaustive: never = header
+      return exhaustive
+    }
+  }
+}
+
 function Header({ cv, t }: { cv: Cv; t: Theme }) {
   const { person } = cv
   const { header } = t.design
@@ -338,6 +561,9 @@ function Header({ cv, t }: { cv: Cv; t: Theme }) {
       )}
     </View>
   )
+
+  const creative = ornamentHeader({ cv, t, contactLines })
+  if (creative) return creative
 
   if (split)
     return (
@@ -414,6 +640,19 @@ export function CvDocument({ cv, families }: { cv: Cv; families: string[] }) {
           padding: t.margin,
         }}
       >
+        {t.design.header === "spine" && (
+          <View
+            fixed
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 9,
+              height: PAGE[cv.design.paper].height,
+              backgroundColor: t.mark,
+            }}
+          />
+        )}
         <Header cv={cv} t={t} />
         {cv.sections.filter(sectionHasContent).map((section) => (
           <SectionView key={section.id} section={section} t={t} />

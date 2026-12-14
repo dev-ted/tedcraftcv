@@ -11,8 +11,10 @@ import {
 } from "@/components/ui/menu"
 import { PRESETS, newSection } from "@/cv/model"
 import type { Cv, Person, Preset } from "@/cv/model"
+import type { Design } from "@/cv/design"
 import type { UpdateCv } from "@/cv/use-cv"
 import { TextField } from "./fields"
+import { PhotoField } from "./photo-field"
 import { Panel, SectionEditor } from "./section-editor"
 
 export type Open = { panel?: string; item?: string }
@@ -25,9 +27,13 @@ const OWN_SECTIONS: (Preset & { label: string })[] = [
 
 const PersonPanel = React.memo(function personPanel({
   person,
+  photo,
+  header,
   update,
 }: {
   person: Person
+  photo?: string
+  header: Design["header"]
   update: UpdateCv
 }) {
   const field = (key: keyof Person) => ({
@@ -80,6 +86,7 @@ const PersonPanel = React.memo(function personPanel({
           autoComplete="url"
         />
       </div>
+      <PhotoField photo={photo} header={header} update={update} />
     </Panel>
   )
 })
@@ -123,7 +130,12 @@ export function ContentPanel({
         onValueChange={([panel]) => onOpen({ panel })}
         className="flex flex-col gap-2.5"
       >
-        <PersonPanel person={cv.person} update={update} />
+        <PersonPanel
+          person={cv.person}
+          photo={cv.photo}
+          header={cv.design.header}
+          update={update}
+        />
         {cv.sections.map((section, index) => (
           <SectionEditor
             key={section.id}

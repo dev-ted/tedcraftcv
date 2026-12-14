@@ -47,7 +47,7 @@ function wordDocument(cv: Cv) {
   const paper = PAPER[design.paper]
   const textWidth = paper.width - 2 * twips(t.margin)
   const band = design.header === "band"
-  const centred = design.header === "centre"
+  const centred = design.header === "centre" || design.header === "mast"
   // With dates on the left, everything else lines up beside them. Wide enough
   // for "Nov 2021 – Nov 2022" in Verdana, the widest of the Word fonts.
   const inset = design.dates === "left" ? twips(t.em(12.5)) : 0

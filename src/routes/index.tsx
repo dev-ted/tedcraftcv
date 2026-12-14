@@ -46,6 +46,10 @@ const QUESTIONS = [
     a: "Yes. The whole thing works on a phone, including the download and sharing the PDF straight to WhatsApp or email.",
   },
   {
+    q: "Does it work without internet?",
+    a: "Yes, after your first visit. Open your CVs once while you're online and the app keeps a copy of itself, about 3 MB, so you can write and download with no data or signal. Want it on your home screen? If your browser can do that, the Your CVs page has an “Install the app” button. If your browser is set to save data, it waits until you install it.",
+  },
+  {
     q: "What happens if I change phones or clear my browser?",
     a: "Your CVs live in this browser on this device, so they don't follow you, and clearing the browser's data deletes them. Press Back up on the Your CVs page to save them all to one file. Open that file with Restore, on this device or another, and they come back ready to edit.",
   },

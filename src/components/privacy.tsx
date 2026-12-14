@@ -1,10 +1,7 @@
 import * as React from "react"
 import { Link, useRouter } from "@tanstack/react-router"
 import {
-  Dialog,
-  DialogBackdrop,
   DialogClose,
-  DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@ui-sdk/react/dialog"
@@ -13,6 +10,8 @@ import { Mark } from "@/components/logo"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Confirm } from "@/components/ui/confirm"
+import { InstallButton } from "@/components/install"
+import { Panel, aboutClass, titleClass } from "@/components/ui/panel"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import {
   changePasscode,
@@ -96,28 +95,6 @@ export function IdleGuard() {
         <DialogClose className={buttonVariants()}>Keep going</DialogClose>
       </div>
     </Panel>
-  )
-}
-
-const titleClass = "text-lg font-semibold tracking-[-0.02em]"
-const aboutClass = "mt-2 leading-relaxed text-mist"
-
-function Panel({
-  open,
-  onClose,
-  children,
-}: {
-  open: boolean
-  onClose: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-      <DialogBackdrop className="fixed inset-0 z-50 bg-black/40 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-      <DialogContent className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[min(26rem,calc(100vw-2rem))] -translate-1/2 overflow-y-auto overscroll-contain rounded-panel border border-line bg-surface p-6 shadow-float transition-[opacity,scale] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
-        {children}
-      </DialogContent>
-    </Dialog>
   )
 }
 
@@ -211,6 +188,7 @@ export function PrivacyOptions({
           </Button>
         </>
       )}
+      <InstallButton />
       <Panel open={isChanging} onClose={() => setIsChanging(false)}>
         <PasscodeForm
           change={change}

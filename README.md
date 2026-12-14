@@ -35,5 +35,8 @@ npm run test:privacy   # builds, then proves nothing can leave the site (needs C
 - `src/pdf/fit.ts`: finds the gentlest tightening that saves a page, by drawing it
 - `src/pdf/reading.ts`: reads a finished PDF back and finds words that went
   missing.
+- `src/offline/sw.js`: keeps a copy of the app so it opens without internet.
+  `scripts/offline.ts` lists the files it needs at build time, so it only runs in
+  a build, never in `npm run dev`.
 - `src/lib/security.ts`: the browser rules that block sending data out. They
   must cover `/assets` too, because workers take their rules from their own file.

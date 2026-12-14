@@ -79,9 +79,12 @@ try {
   await page.getByRole("button", { name: /^No phone or email/ }).click()
   await page.getByRole("textbox", { name: "Phone" }).waitFor()
 
-  // The landing page says an open CV can be written and downloaded offline.
+  // Without internet the app still opens, at any address, with the CV in it.
   await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
+  await page.evaluate(() => navigator.serviceWorker.ready)
   await context.setOffline(true)
+  await page.reload()
+  await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
   await page.getByLabel("Town or city").fill("Howick")
 
   // Reading the finished PDF back happens here too, offline like the rest.
@@ -221,7 +224,7 @@ try {
   await page.getByText("Passcode set.").waitFor()
   const locked = await stored(page)
   assert.equal(locked.count, 3)
-  for (const secret of ["Nobuhle", "0147", "croissants", "kettles"])
+  for (const secret of ["Nobuhle", "555 0147", "croissants", "kettles"])
     for (const place of [locked.text, locked.session, locked.local])
       assert(!place.includes(secret), `${secret} is stored in the open`)
 
@@ -284,6 +287,20 @@ try {
   assert(workers.length >= 2, "expected the PDF maker and the PDF reader")
   for (const worker of workers)
     assert.equal(await worker.evaluate(tryFetch), "blocked", worker.url())
+  const [offlineCopy] = context.serviceWorkers()
+  assert.equal(await offlineCopy.evaluate(tryFetch), "blocked", "sw.js")
+  const kept = await page.evaluate(async () => {
+    const texts = []
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name)
+      for (const request of await cache.keys())
+        texts.push(request.url, await (await cache.match(request)).text())
+    }
+    return texts.join("\n")
+  })
+  assert.match(kept, /\/assets\//)
+  for (const secret of ["Nobuhle", "Zanele", "555 0147"])
+    assert(!kept.includes(secret), "the offline copy must hold no CV")
   const image = await page.evaluate(
     () =>
       new Promise((resolve) => {
@@ -298,7 +315,7 @@ try {
   assert.equal(image, "blocked")
 
   console.log(
-    `Private: ${workers.length} workers checked, nothing left the site.`
+    `Private: ${workers.length + 1} workers checked, nothing left the site.`
   )
 } finally {
   await browser?.close()

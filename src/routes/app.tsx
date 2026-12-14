@@ -1,5 +1,7 @@
+import * as React from "react"
 import { Outlet, createFileRoute } from "@tanstack/react-router"
 import { Mark } from "@/components/logo"
+import { keepOffline } from "@/components/install"
 import { LockScreen } from "@/components/privacy"
 import { Button } from "@/components/ui/button"
 import { isLocked, startShared } from "@/cv/store"
@@ -14,6 +16,7 @@ export const Route = createFileRoute("/app")({
 
 /** While locked no other page is drawn, and the store has no key to read for one. */
 function App() {
+  React.useEffect(keepOffline, [])
   return Route.useRouteContext().isLocked ? <LockScreen /> : <Outlet />
 }
 

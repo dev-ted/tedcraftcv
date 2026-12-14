@@ -1,8 +1,10 @@
 {
+  "id": "/app",
   "name": "tedcraftcv",
   "short_name": "tedcraftcv",
   "description": "Write your CV and download the PDF. Nothing leaves your device.",
   "start_url": "/app",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",

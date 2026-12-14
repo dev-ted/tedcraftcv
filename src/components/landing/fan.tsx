@@ -1,8 +1,17 @@
 import { templateImage } from "@/components/template-gallery"
 import { TEMPLATES } from "@/cv/design"
-import { HOME_IDS } from "./cut-page"
 import { nth } from "@/lib/use-reveal"
 import { useStart } from "@/lib/use-start"
+
+/** The layouts shown on the homepage. */
+export const HOME_IDS = [
+  "ledger",
+  "banner",
+  "register",
+  "margin",
+  "timeline",
+  "compact",
+] as const
 
 /** The six layouts, dealt out like a hand of cards. On a phone they slide sideways. */
 export function Fan() {

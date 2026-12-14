@@ -97,7 +97,7 @@ const QUESTIONS = [
 ]
 
 const heading =
-  "text-[clamp(40px,11vw,60px)] leading-[0.92] font-semibold tracking-[-0.05em] lg:text-[84px]"
+  "font-display text-[clamp(38px,10.4vw,56px)] leading-[1.02] tracking-[-0.045em] lg:text-[76px]"
 const lede = "max-w-[40ch] text-lg leading-relaxed sm:text-xl"
 const section =
   "mx-auto w-full max-w-[1240px] scroll-mt-20 px-4 py-20 sm:px-8 sm:py-32"
@@ -339,7 +339,7 @@ function Closing() {
             maxLength={60}
             placeholder="Your name"
             autoComplete="name"
-            className="mt-4 block w-full border-b-4 border-ink bg-transparent pb-3 text-[clamp(52px,14vw,190px)] leading-none font-semibold tracking-[-0.06em] caret-teal transition-colors outline-none placeholder:text-ink/20 focus:border-teal"
+            className="mt-4 block w-full border-b-2 border-ink bg-transparent pb-3 font-display text-[clamp(52px,14vw,170px)] leading-none tracking-[-0.05em] caret-teal transition-colors outline-none placeholder:text-ink/20 focus:border-teal"
           />
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button type="submit" size="lg">

@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/instrument-sans/wdth.css";
 @import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource/marcellus";
 
 /* Follows data-color-scheme on <html>, falling back to the device. */
 @custom-variant dark {
@@ -39,7 +40,6 @@
     0 4px 16px light-dark(rgb(0 0 0 / 0.04), transparent);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-mesh: cubic-bezier(0.45, 0, 0.55, 1);
   /* Answers and panels open by height where the browser can. */
   interpolate-size: allow-keywords;
 }
@@ -52,6 +52,7 @@
 
 @theme inline {
   --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Marcellus", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --color-ink: var(--ink);
@@ -244,158 +245,121 @@ details[open]::details-content {
 }
 
 /*
- * Colour moving behind the first page. Each patch is already soft, so only its
- * transform changes and the graphics card does the work: no blur to redraw.
+ * The first page comes up out of a press. The press holds to the bottom of the
+ * screen while the page scrolls, so scrolling is what pulls the page through.
+ * The picture is 14 units wide and its slot is 7.4, the width of the page. Above
+ * the slot's front edge, 0.8 units down, the picture is cut away to show it.
  */
-.mesh {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: min(1250px, 150svh);
-  overflow: hidden;
-  pointer-events: none;
+.feed {
+  --page: min(740px, 100vw - 3rem, 82svh);
+  --u: calc(var(--page) / 7.4);
+  position: relative;
 }
-/* Fades into the page at both ends. Cheaper to draw than a mask that moves. */
-.mesh::after {
+/* The page's own light on the dark behind it. */
+.feed::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    var(--canvas),
-    color-mix(in srgb, var(--canvas) 72%, transparent) 8%,
-    color-mix(in srgb, var(--canvas) 25%, transparent) 17%,
-    color-mix(in srgb, var(--canvas) 0%, transparent) 28%,
-    color-mix(in srgb, var(--canvas) 0%, transparent) 60%,
-    var(--canvas)
-  );
-}
-.mesh span {
-  --colour: var(--teal);
-  position: absolute;
-  width: max(70vw, 620px);
-  aspect-ratio: 1;
-  border-radius: 50%;
+  inset: -45svh 0 0;
+  z-index: -1;
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--colour) var(--strength, 55%), transparent),
-    color-mix(
-        in oklab,
-        var(--colour) calc(var(--strength, 55%) / 2.6),
-        transparent
-      )
-      48%,
+    light-dark(#fff, rgb(255 255 255 / 0.1)),
     transparent
   );
-  animation: mesh-a 19s var(--ease-mesh) infinite alternate;
-  will-change: transform;
+  height: 130svh;
 }
-.mesh span:nth-child(1) {
-  top: 8%;
-  left: -22%;
+.feed-page {
+  position: relative;
+  width: var(--page);
+  aspect-ratio: 210 / 297;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  background: #fff;
+  box-shadow: 0 0 40px light-dark(rgb(0 0 0 / 0.12), transparent);
+  animation: feed 1500ms var(--ease-out);
 }
-.mesh span:nth-child(2) {
-  --colour: var(--coral);
-  --strength: 42%;
-  top: 22%;
-  right: -26%;
-  animation: mesh-b 23s var(--ease-mesh) infinite alternate;
-}
-.mesh span:nth-child(3) {
-  --colour: #5eead4;
-  --strength: 60%;
-  top: -18%;
-  left: 30%;
-  animation: mesh-c 17s var(--ease-mesh) infinite alternate;
-}
-.mesh span:nth-child(4) {
-  --colour: #fbbf77;
-  --strength: 45%;
-  top: 46%;
-  left: 12%;
-  animation: mesh-d 21s var(--ease-mesh) infinite alternate;
-}
-/* Teal keeps left and coral right: where they cross, they turn to mud. */
-@keyframes mesh-a {
+@keyframes feed {
   from {
-    transform: translate(-8%, 20%) scale(0.9);
-  }
-  to {
-    transform: translate(22%, -16%) scale(1.15);
+    transform: translateY(min(60%, 50svh));
   }
 }
-@keyframes mesh-b {
-  from {
-    transform: translate(6%, 22%) scale(1.1);
-  }
-  to {
-    transform: translate(-10%, -26%) scale(0.9);
+.press {
+  position: sticky;
+  bottom: 0;
+  width: calc(var(--u) * 14);
+  height: max(var(--u) * 2.6, 150px);
+  margin: calc(var(--u) * -0.8) calc(50% - var(--u) * 7) 0;
+  pointer-events: none;
+  background: image-set(
+      url("/press-light-small.webp") 1x,
+      url("/press-light.webp") 2x
+    )
+    top / 100% auto no-repeat;
+  @variant dark {
+    background-image: image-set(
+      url("/press-dark-small.webp") 1x,
+      url("/press-dark.webp") 2x
+    );
   }
 }
-@keyframes mesh-c {
-  from {
-    transform: translate(-46%, 4%) scale(0.85);
-  }
-  to {
-    transform: translate(2%, 16%) scale(1.1);
-  }
+/* Shade where the page goes in, and the press fading into the dark. */
+.press::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--u) * -0.1);
+  left: calc(var(--u) * 3.3);
+  width: var(--page);
+  height: calc(var(--u) * 0.9);
+  background: linear-gradient(
+    transparent,
+    light-dark(rgb(0 0 0 / 0.13), rgb(0 0 0 / 0.28))
+  );
 }
-@keyframes mesh-d {
-  from {
-    transform: translate(40%, 6%) scale(0.8);
-  }
-  to {
-    transform: translate(78%, -30%) scale(1.05);
+.press::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--canvas) 0%, transparent),
+    var(--canvas) 82%
+  );
+}
+.press-keys {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  translate: -50%;
+}
+/* Wide enough for the keys to sit on the front of the lid. */
+@media (width >= 48rem) {
+  .press-keys {
+    top: calc(var(--u) * 1.93);
+    bottom: auto;
+    translate: -50% -50%;
   }
 }
 
-/* Two words of the headline. Both ends stay dark enough to read on the mesh. */
-.ink-gradient {
+/* Headline lettering that catches the light along its top. */
+.silver {
   /* Room for the tails of g and p, which the gradient would otherwise cut. */
-  margin: -0.05em -0.06em -0.2em;
-  padding: 0.05em 0.06em 0.2em;
+  margin-bottom: -0.2em;
+  padding-bottom: 0.2em;
   color: transparent;
-  /* The turn from teal to coral falls in the space between the words. */
   background: linear-gradient(
-      100deg,
-      light-dark(#115e59, #2dd4bf),
-      light-dark(#0a8277, #99f6e4) 48%,
-      light-dark(#cf3a46, #ff8f8c) 56%,
-      light-dark(#d9572b, #ffc58a)
+      light-dark(#171717, #fff) 30%,
+      light-dark(#666, #a3a3a3) 88%
     )
     text;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 @media (forced-colors: active) {
-  .ink-gradient {
+  .silver {
     color: CanvasText;
   }
-}
-
-/* A line cut out of a printed page. --away runs from 1, loose, to 0, in place. */
-.strip,
-.rule {
-  --away: 1;
-  position: absolute;
-  background-color: #fff;
-  background-repeat: no-repeat;
-}
-.rule {
-  transform: scaleX(calc(1 - var(--away)));
-  transform-origin: left;
-}
-.strip {
-  transform: translate(
-      calc(var(--x) * var(--away) * 1cqw),
-      calc(var(--y) * var(--away) * 1cqw)
-    )
-    rotate(calc(var(--r) * var(--away) * 1deg));
-  transition: box-shadow 200ms ease;
-  will-change: transform;
-}
-.strip[data-loose] {
-  z-index: 1;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.05),
-    0 6px 18px rgb(0 0 0 / 0.13);
 }
 
 /* Things that arrive when they are scrolled to. See use-reveal.ts. */
@@ -457,10 +421,5 @@ details[open]::details-content {
     transition-property:
       opacity, color, background-color, border-color !important;
     animation: none !important;
-  }
-  .strip,
-  .rule {
-    --away: 0 !important;
-    box-shadow: none !important;
   }
 }

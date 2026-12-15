@@ -16,6 +16,6 @@ export default [
     },
   },
   {
-    ignores: ["eslint.config.js", ".prettierrc", ".output", ".vercel", ".claude", "dist", "src/routeTree.gen.ts", "src/offline/sw.js"],
+    ignores: ["promo", "eslint.config.js", ".prettierrc", ".output", ".vercel", ".claude", "dist", "src/routeTree.gen.ts", "src/offline/sw.js"],
   },
 ]

@@ -16,7 +16,7 @@ import type { Draft, Goes, Part } from "@/import/sort"
 
 const PERSON: [keyof Person, string][] = [
   ["fullName", "Full name"],
-  ["headline", "Your work, in a few words"],
+  ["headline", "Job title"],
   ["phone", "Phone"],
   ["email", "Email"],
   ["location", "Town or city"],

@@ -54,33 +54,43 @@ const PersonPanel = React.memo(function personPanel({
           .join(", ") || "Your name and how to reach you"
       }
     >
-      <TextField {...field("fullName")} label="Full name" autoComplete="name" />
+      <TextField
+        {...field("fullName")}
+        label="Full name"
+        placeholder="Naledi Mokoena"
+        autoComplete="name"
+      />
       <TextField
         {...field("headline")}
-        label="Your work, in a few words"
+        label="Job title"
+        placeholder="Pastry chef"
         autoComplete="organization-title"
       />
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-3">
         <TextField
           {...field("phone")}
           label="Phone"
+          placeholder="082 555 0143"
           type="tel"
           autoComplete="tel"
         />
         <TextField
           {...field("email")}
           label="Email"
+          placeholder="naledi@example.com"
           type="email"
           autoComplete="email"
         />
         <TextField
           {...field("location")}
           label="Town or city"
+          placeholder="Durban"
           autoComplete="address-level2"
         />
         <TextField
           {...field("link")}
-          label="Website, if useful"
+          label="Website"
+          placeholder="naledi.co.za"
           inputMode="url"
           autoCapitalize="none"
           autoComplete="url"

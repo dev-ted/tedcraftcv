@@ -32,6 +32,15 @@ import type { UpdateCv } from "@/cv/use-cv"
 import { TextAreaField, TextField } from "./fields"
 import { ItemFields, addLabel, itemName } from "./item-fields"
 
+/** What a section's box shows before anything is typed in it. */
+const EXAMPLES: Record<string, string> = {
+  Profile:
+    "Pastry chef with nine years in hotel kitchens. I run the early shift and train new staff.",
+  Skills: "Food safety\nStock control\nTraining new staff",
+  Languages: "isiZulu\nEnglish",
+  Awards: "Employee of the year, 2023",
+}
+
 /** An icon and what goes in the section, shown until something does. */
 function describe(section: Section): [Icon: LucideIcon, prompt: string] {
   switch (section.kind) {
@@ -325,6 +334,7 @@ export const SectionEditor = React.memo(function sectionEditor({
       <TextField
         id={`${section.id}-title`}
         label="Heading"
+        placeholder="Skills"
         value={section.title}
         onChange={(title) => onChange({ ...section, title })}
       />
@@ -346,6 +356,7 @@ export const SectionEditor = React.memo(function sectionEditor({
                 ? "Two or three sentences: what you do, how long you've done it, and what you want next."
                 : undefined
           }
+          placeholder={EXAMPLES[section.title]}
           value={section.body}
           onChange={(body) => onChange({ ...section, body })}
         />

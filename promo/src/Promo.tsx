@@ -18,35 +18,36 @@ export const Promo = () => {
       timing={linearTiming({ durationInFrames: 0.5 * fps })}
     />
   );
+  // In frames, so that each fade's middle lands on a bar of the 120 BPM music.
   return (
     <>
       <Audio name="Music" src={staticFile("music.wav")} />
       <TransitionSeries name="Scenes">
-        <TransitionSeries.Sequence name="Opening" durationInFrames={3.3 * fps}>
+        <TransitionSeries.Sequence name="Opening" durationInFrames={127}>
           <Opening />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Press" durationInFrames={6.6 * fps}>
+        <TransitionSeries.Sequence name="Press" durationInFrames={195}>
           <Press />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Layouts" durationInFrames={5 * fps}>
+        <TransitionSeries.Sequence name="Layouts" durationInFrames={135}>
           <Layouts />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Write" durationInFrames={5.6 * fps}>
+        <TransitionSeries.Sequence name="Write" durationInFrames={195}>
           <Write />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Private" durationInFrames={5.3 * fps}>
+        <TransitionSeries.Sequence name="Private" durationInFrames={135}>
           <Private />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Download" durationInFrames={4 * fps}>
+        <TransitionSeries.Sequence name="Download" durationInFrames={135}>
           <Download />
         </TransitionSeries.Sequence>
         {cut}
-        <TransitionSeries.Sequence name="Closing" durationInFrames={4.4 * fps}>
+        <TransitionSeries.Sequence name="Closing" durationInFrames={158}>
           <Closing />
         </TransitionSeries.Sequence>
       </TransitionSeries>

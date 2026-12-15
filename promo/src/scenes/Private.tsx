@@ -11,11 +11,11 @@ export const Private = () => (
       }}
     >
       <div style={{ ...silver, fontSize: 150 }}>
-        <Rise at={16}>No account.</Rise>
-        <Rise at={34}>No sign-in.</Rise>
-        <Rise at={52}>Nothing uploaded.</Rise>
+        <Rise at={14}>No account.</Rise>
+        <Rise at={26}>No sign-in.</Rise>
+        <Rise at={38}>Nothing uploaded.</Rise>
       </div>
-      <Rise at={78}>
+      <Rise at={54}>
         <p style={{ margin: "56px 0 0", fontSize: 54, color: mist }}>
           Your CV stays on your phone or computer.
         </p>

@@ -21,7 +21,7 @@ const Window = () => {
         boxShadow: "0 40px 120px rgba(0,0,0,0.6)",
         transformOrigin: "50% 0%",
         translate: interpolate(frame, [18, 58], ["0px 320px", "0px 0px"], t),
-        scale: interpolate(frame, [18, 170], [0.96, 1.03], {
+        scale: interpolate(frame, [18, 195], [0.96, 1.03], {
           ...t,
           easing: undefined,
         }),

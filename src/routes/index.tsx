@@ -352,20 +352,7 @@ function Closing() {
       <div className="border-t border-ink/15">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-8 gap-y-5 px-4 py-6 text-sm sm:px-8">
           <Logo />
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link to="/app" className="underline-offset-4 hover:underline">
-              Your CVs
-            </Link>
-            {LINKS.map(({ href, label }) => (
-              <a
-                key={href}
-                href={href}
-                className="underline-offset-4 hover:underline"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
+          <p className="text-mist">© {new Date().getFullYear()} tedcraftcv</p>
           <p className="text-mist">
             Created by{" "}
             <a
@@ -376,7 +363,6 @@ function Closing() {
               ted.code
             </a>
           </p>
-          <ThemeToggle />
         </div>
       </div>
     </footer>

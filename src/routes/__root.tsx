@@ -1,13 +1,12 @@
 import {
   HeadContent,
-  Link,
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router"
-import { Mark } from "@/components/logo"
+import { NotFound } from "@/components/not-found"
 import { IdleGuard } from "@/components/privacy"
 import { themeScript } from "@/components/theme-toggle"
-import { buttonVariants } from "@/components/ui/button"
+import { Toaster } from "@/components/ui/toaster"
 import appCss from "../styles.css?url"
 
 export const Route = createRootRoute({
@@ -42,22 +41,7 @@ export const Route = createRootRoute({
     ],
     scripts: [{ children: themeScript }],
   }),
-  notFoundComponent: () => (
-    <main className="grid min-h-svh place-items-center p-6 text-center">
-      <div className="flex flex-col items-center">
-        <Mark className="size-14" />
-        <h1 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
-          There's no page here
-        </h1>
-        <p className="mt-2 text-mist">
-          The link may be old, or missing a letter.
-        </p>
-        <Link to="/app" className={buttonVariants({ className: "mt-6" })}>
-          Go to your CVs
-        </Link>
-      </div>
-    </main>
-  ),
+  notFoundComponent: NotFound,
   shellComponent: RootDocument,
 })
 
@@ -81,6 +65,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         {children}
         <IdleGuard />
+        <Toaster />
         <Scripts />
       </body>
     </html>

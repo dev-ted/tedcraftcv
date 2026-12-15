@@ -61,10 +61,11 @@ try {
   await page.getByRole("link", { name: "Write your CV" }).click()
   await page.getByRole("button", { name: /with Ledger/ }).click()
   await page.getByLabel("Full name").fill("Nobuhle Dlamini")
-  await page.getByLabel("Your work, in a few words").fill("Pastry chef")
+  await page.getByLabel("Job title").fill("Pastry chef")
   await page.getByRole("button", { name: /^Work/ }).click()
   await page.getByRole("button", { name: "Add a job" }).click()
-  await page.getByLabel("Job title").fill("Pastry chef")
+  // About you has a Job title too; the new job's comes after it.
+  await page.getByLabel("Job title").last().fill("Pastry chef")
   await page.getByLabel("Details").fill("Baked 400 croissants a day")
   await page.getByRole("button", { name: "Edit Pastry chef" }).waitFor()
   await page.getByText("Saved on this device").waitFor()

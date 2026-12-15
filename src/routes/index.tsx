@@ -366,6 +366,16 @@ function Closing() {
               </a>
             ))}
           </nav>
+          <p className="text-mist">
+            Created by{" "}
+            <a
+              href="https://frontendted.co.za"
+              rel="noopener noreferrer"
+              className="text-ink underline-offset-4 hover:underline"
+            >
+              ted.code
+            </a>
+          </p>
           <ThemeToggle />
         </div>
       </div>

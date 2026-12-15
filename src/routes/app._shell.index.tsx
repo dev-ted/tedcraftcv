@@ -7,13 +7,12 @@ import {
   PlusIcon,
   Trash2Icon,
 } from "lucide-react"
-import { cn } from "cn"
 import { BackupButtons } from "@/components/backup"
-import type { BackupNews } from "@/components/backup"
 import { PrivacyOptions } from "@/components/privacy"
 import { FirstPage } from "@/components/first-page"
 import { TemplateGallery } from "@/components/template-gallery"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { toast } from "@/components/ui/toaster"
 import { Confirm } from "@/components/ui/confirm"
 import { Hint } from "@/components/ui/hint"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
@@ -40,6 +39,12 @@ export const Route = createFileRoute("/app/_shell/")({
 })
 
 const edited = new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium" })
+/** Long news, like where a backup went, stays up long enough to read. */
+const tell = ({ text, failed }: { text: string; failed?: boolean }) =>
+  (failed ? toast.error : toast.success)(text, {
+    duration: text.length > 60 ? 10_000 : 5000,
+  })
+
 const displayName = (cv: Cv) => cv.person.fullName.trim() || "Untitled CV"
 
 function CvList() {
@@ -48,7 +53,6 @@ function CvList() {
   const [deleting, setDeleting] = React.useState<Cv>()
   const [confirming, setConfirming] = React.useState(false)
 
-  const [news, setNews] = React.useState<BackupNews>()
   const bringIn = (
     <Link
       to="/app/import"
@@ -64,7 +68,7 @@ function CvList() {
     <BackupButtons
       cvs={cvs.filter(cvHasContent)}
       onNews={(latest) => {
-        setNews(latest)
+        tell(latest)
         void router.invalidate()
       }}
     />
@@ -73,21 +77,10 @@ function CvList() {
     <PrivacyOptions
       hasPasscode={isPrivate}
       onNews={(text) => {
-        setNews({ text })
+        tell({ text })
         void router.invalidate()
       }}
     />
-  )
-  const newsLine = (
-    <p
-      role="status"
-      className={cn(
-        "max-w-[72ch] not-empty:mt-4",
-        news?.failed ? "text-danger" : "text-mist"
-      )}
-    >
-      {news?.text}
-    </p>
   )
 
   if (!cvs.length)
@@ -111,7 +104,6 @@ function CvList() {
           </p>
         </div>
         {privacy}
-        {newsLine}
         <TemplateGallery className="mt-8 sm:mt-10" />
       </>
     )
@@ -135,7 +127,6 @@ function CvList() {
         </div>
       </div>
       {privacy}
-      {newsLine}
 
       <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
         <li className="flex flex-col">
@@ -191,6 +182,7 @@ function CvList() {
                     onClick={async () => {
                       await duplicateCv(cv)
                       await router.invalidate()
+                      toast.success(`Copy made of ${displayName(cv)}`)
                     }}
                   >
                     <CopyIcon /> Duplicate
@@ -221,6 +213,7 @@ function CvList() {
           if (deleting) await deleteCv(deleting.id)
           setConfirming(false)
           await router.invalidate()
+          if (deleting) toast.success(`${displayName(deleting)} deleted`)
         }}
       >
         “{deleting && displayName(deleting)}” is only on this device. Once it's

@@ -423,3 +423,68 @@ details[open]::details-content {
     animation: none !important;
   }
 }
+
+/* Messages after an action, stacked at the bottom, clear of the phone tab bar. */
+[data-slot="toast-region"] {
+  position: fixed;
+  inset: auto 0 calc(env(safe-area-inset-bottom) + 92px);
+  z-index: 60;
+  width: min(24rem, 100vw - 2rem);
+  height: var(--toast-front-height);
+  margin: 0 auto;
+  translate: none;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  @media (width >= 64rem) {
+    bottom: 1.5rem;
+  }
+}
+[data-slot="toast-region"][data-expanded] {
+  height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 8px);
+}
+[data-slot="toast"] {
+  --y: calc(var(--toast-index) * -8px);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: calc(100 - var(--toast-index));
+  overflow: hidden;
+  height: var(--toast-height);
+  translate: var(--toast-swipe-x, 0px)
+    calc(var(--y) + var(--toast-swipe-y, 0px));
+  scale: calc(1 - var(--toast-index) * 0.05);
+  transition-property: translate, scale, opacity, height;
+  transition-duration: 350ms;
+  transition-timing-function: var(--ease-out);
+  user-select: none;
+}
+[data-slot="toast"]:not([data-front], [data-expanded]) {
+  height: var(--toast-front-height);
+}
+[data-slot="toast"][data-expanded] {
+  --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 8px));
+  scale: 1;
+}
+[data-slot="toast"][data-starting-style] {
+  transition: none;
+}
+[data-slot="toast"][data-starting-style][data-front] {
+  --y: calc(100% + 1rem);
+  opacity: 0;
+}
+[data-slot="toast"]:is(
+  [data-starting-style]:not([data-front]),
+  [data-ending-style]
+) {
+  opacity: 0;
+}
+[data-slot="toast"][data-swiping] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="toast"] {
+    transition-property: opacity;
+  }
+}

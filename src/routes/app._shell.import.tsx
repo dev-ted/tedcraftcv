@@ -1,4 +1,5 @@
 import * as React from "react"
+import { toast } from "@/components/ui/toaster"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { FileUpIcon } from "lucide-react"
 import { cn } from "cn"
@@ -66,6 +67,7 @@ function Import() {
         const cv = toCv(draft)
         await saveCvs([cv])
         await navigate({ to: "/app/$id", params: { id: cv.id } })
+        toast.success("Your CV is in. Check it over, then make it yours.")
       }}
     />
   )

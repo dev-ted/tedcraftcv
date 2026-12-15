@@ -27,6 +27,7 @@ import { PageView } from "@/components/editor/page-view"
 import { Mark } from "@/components/logo"
 import { TabBar, tabClass } from "@/components/tab-bar"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { toast } from "@/components/ui/toaster"
 import { Hint } from "@/components/ui/hint"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import { Segmented } from "@/components/ui/segmented"
@@ -180,7 +181,16 @@ function useOutput(cv: Cv, onTrouble: () => void) {
   return {
     output,
     download: (type: "pdf" | "docx", publicCv?: Cv) =>
-      make(type, saveFile, publicCv),
+      make(
+        type,
+        (file) => {
+          saveFile(file)
+          toast.success(
+            `${type === "pdf" ? "PDF" : "Word file"} saved to your downloads`
+          )
+        },
+        publicCv
+      ),
     share: () => make("pdf", (file) => navigator.share({ files: [file] })),
   }
 }

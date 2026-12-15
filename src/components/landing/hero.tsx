@@ -45,13 +45,9 @@ function exampleFor(template: HomeId, fullName: string) {
 export function Hero() {
   const { start, problem } = useStart()
   const [template, setTemplate] = React.useState<HomeId>("ledger")
+  const [under, setUnder] = React.useState<HomeId>()
   const [name, setName] = React.useState("")
-
   const typed = React.useDeferredValue(name.trim())
-  const cv = React.useMemo(
-    () => (typed ? exampleFor(template, typed) : undefined),
-    [template, typed]
-  )
 
   return (
     <section className="relative isolate overflow-clip">
@@ -102,23 +98,10 @@ export function Hero() {
       </div>
 
       <div className="feed pt-[clamp(1rem,4.5svh,2.5rem)] sm:pt-[3.5svh]">
-        <div
-          key={template}
-          role="img"
-          aria-label={`An example CV for a ${PEOPLE[template].toLowerCase()}`}
-          className="feed-page"
-        >
-          <img
-            src={templateImage(template)}
-            alt=""
-            fetchPriority="high"
-            className="size-full"
-          />
-          {cv && (
-            <React.Suspense>
-              <FirstPage cv={cv} />
-            </React.Suspense>
-          )}
+        {/* The last page stays put until the new one has fed up over it. */}
+        <div className="grid *:[grid-area:1/1]">
+          {under && <Page key={under} id={under} name={typed} hidden />}
+          <Page key={template} id={template} name={typed} />
         </div>
         <div className="press">
           <fieldset className="press-keys pointer-events-auto flex max-w-[calc(100vw-1rem)] min-w-0 [scrollbar-width:none] gap-0.5 overflow-x-auto rounded-full border border-ink/10 bg-paper/80 p-1">
@@ -130,7 +113,10 @@ export function Hero() {
                   name="hero-layout"
                   className="peer sr-only"
                   checked={template === id}
-                  onChange={() => setTemplate(id)}
+                  onChange={() => {
+                    setUnder(template)
+                    setTemplate(id)
+                  }}
                 />
                 <span className="flex h-10 items-center rounded-full px-4 text-sm font-medium text-mist transition-colors peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-[-3px] peer-focus-visible:outline-teal hover:text-ink peer-checked:hover:text-paper">
                   {PEOPLE[id]}
@@ -141,5 +127,42 @@ export function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+function Page({
+  id,
+  name,
+  hidden,
+}: {
+  id: HomeId
+  name: string
+  hidden?: boolean
+}) {
+  const cv = React.useMemo(
+    () => (name ? exampleFor(id, name) : undefined),
+    [id, name]
+  )
+  return (
+    <div
+      role={hidden ? undefined : "img"}
+      aria-hidden={hidden}
+      aria-label={
+        hidden ? undefined : `An example CV for a ${PEOPLE[id].toLowerCase()}`
+      }
+      className="feed-page"
+    >
+      <img
+        src={templateImage(id)}
+        alt=""
+        fetchPriority="high"
+        className="size-full"
+      />
+      {cv && (
+        <React.Suspense>
+          <FirstPage cv={cv} />
+        </React.Suspense>
+      )}
+    </div>
   )
 }

@@ -86,11 +86,12 @@ export function Hero() {
               Watch it land on the page below. It's free, with no account to
               make.
               <br />
+              Have a CV already?{" "}
               <Link
                 to="/app/import"
                 className="inline-block text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:decoration-ink"
               >
-                I have a CV already
+                Add it here
               </Link>
             </p>
           )}
